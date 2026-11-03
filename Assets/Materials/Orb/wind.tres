@@ -1,0 +1,25 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://b51dq8tpck6r0"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x7bjt"]
+resource_local_to_scene = true
+render_priority = 1
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.44, 0.44, 0.44, 1)
+grow = true
+grow_amount = 0.025
+stencil_mode = 3
+stencil_flags = 1
+stencil_compare = 5
+metadata/_stencil_owned = true
+
+[resource]
+next_pass = SubResource("StandardMaterial3D_x7bjt")
+blend_mode = 1
+shading_mode = 0
+albedo_color = Color(0.86, 0.86, 0.86, 1)
+grow_amount = 0.344
+stencil_mode = 1
+stencil_flags = 2
+stencil_color = Color(0.44, 0.44, 0.44, 1)
+stencil_outline_thickness = 0.025

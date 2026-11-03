@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://bim83dp2vei8a"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u0ya7"]
+shading_mode = 0
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+albedo_color = Color(1, 0.92300004, 0.23000002, 1)
+disable_receive_shadows = true
+
+[node name="Arrow" type="Node3D" unique_id=1774883313]
+
+[node name="Front" type="CSGCylinder3D" parent="." unique_id=1962239603]
+transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 0, -1, 0)
+cast_shadow = 0
+gi_mode = 0
+radius = 0.325
+height = 0.75
+cone = true
+material = SubResource("StandardMaterial3D_u0ya7")
+
+[node name="Front2" type="CSGCylinder3D" parent="." unique_id=408211751]
+transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0)
+cast_shadow = 0
+gi_mode = 0
+radius = 0.125
+height = 1.5
+material = SubResource("StandardMaterial3D_u0ya7")

@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://dsem4j5yyh38b"]
+
+[ext_resource type="PackedScene" uid="uid://ctbrge51vf3dm" path="res://Scenes/Structures/Door/door.tscn" id="1_ene5s"]
+[ext_resource type="PackedScene" uid="uid://5511vypscht8" path="res://Scenes/Structures/Bridge/bridge.tscn" id="2_knj3r"]
+[ext_resource type="PackedScene" uid="uid://d2wfvyra6q6jg" path="res://Scenes/Structures/Colune/colune.tscn" id="3_kf807"]
+[ext_resource type="PackedScene" uid="uid://debrkshsctau0" path="res://Scenes/Structures/Wall/wall.tscn" id="4_ipuvi"]
+
+[node name="Structures" type="Node3D" unique_id=1159375540]
+
+[node name="Door" parent="." unique_id=109811425 instance=ExtResource("1_ene5s")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0.37684965, 16.77195)
+
+[node name="Bridge" parent="." unique_id=263554299 instance=ExtResource("2_knj3r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.37125158, 0, 2)
+distance = 4
+remnant_element = 3
+
+[node name="Colune" parent="." unique_id=1425063179 instance=ExtResource("3_kf807")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.5055082, 0.5, -4)
+size = Vector3(2, 5, 2)
+
+[node name="Colune2" parent="." unique_id=1271529154 instance=ExtResource("3_kf807")]
+transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, 20, 0.5, 10)
+size = Vector3(2, 6, 2)
+
+[node name="Wall" parent="." unique_id=327320984 instance=ExtResource("4_ipuvi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.468, 0.5, 0.595)
+wall_x = 6.0
+remnant_element = 2

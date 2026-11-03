@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://cajrdq5in8rka"]
+
+[ext_resource type="Script" uid="uid://c8yiubd865td7" path="res://Scenes/Components/Knock/knock_area.gd" id="1_gxgnl"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_u0ya7"]
+resource_local_to_scene = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_u0ya7"]
+
+[node name="KnockArea" type="Area3D" unique_id=130169943 node_paths=PackedStringArray("collision")]
+script = ExtResource("1_gxgnl")
+direction = Vector3(0, 1, 0)
+collision = NodePath("Collision")
+
+[node name="Collision" type="CollisionShape3D" parent="." unique_id=1801022545]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.53446686, 0)
+shape = SubResource("BoxShape3D_u0ya7")
+debug_color = Color(1, 1, 1, 1)
+
+[node name="Debug" type="MeshInstance3D" parent="." unique_id=1335525570]
+visible = false
+mesh = SubResource("BoxMesh_u0ya7")

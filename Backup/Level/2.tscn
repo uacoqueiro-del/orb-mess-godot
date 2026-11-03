@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://bia88qafx4kdj"]
+
+[ext_resource type="PackedScene" uid="uid://5511vypscht8" path="res://Scenes/Structures/Bridge/bridge.tscn" id="1_3ksfh"]
+[ext_resource type="Material" uid="uid://dqq0l7dxrwbev" path="res://Assets/Materials/block_material.tres" id="1_f8ykt"]
+[ext_resource type="PackedScene" uid="uid://debrkshsctau0" path="res://Scenes/Structures/Wall/wall.tscn" id="2_f8ykt"]
+[ext_resource type="PackedScene" uid="uid://d2wfvyra6q6jg" path="res://Scenes/Structures/Colune/colune.tscn" id="3_smq8s"]
+[ext_resource type="PackedScene" uid="uid://587xpfpq0t0r" path="res://Resources/Areas/Win/area_win.tscn" id="4_0nuh4"]
+[ext_resource type="PackedScene" uid="uid://c7078np1a3tfe" path="res://Resources/Areas/Kill/area_kill.tscn" id="5_ufx65"]
+[ext_resource type="PackedScene" uid="uid://dn4ax1cp4jjte" path="res://Scenes/Structures/Altar/altar.tscn" id="6_10gt7"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_blpqv"]
+size = Vector3(100, 1, 100)
+
+[node name="Map" type="Node3D" unique_id=250505862]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 17)
+
+[node name="Floor" type="CSGBox3D" parent="." unique_id=1399449570]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
+use_collision = true
+size = Vector3(11, 1, 11)
+material = ExtResource("1_f8ykt")
+
+[node name="Floor4" type="CSGBox3D" parent="." unique_id=1904447252]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 3.5, -16)
+use_collision = true
+size = Vector3(6, 8, 17)
+material = ExtResource("1_f8ykt")
+
+[node name="Floor2" type="CSGBox3D" parent="." unique_id=440502441]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -33)
+use_collision = true
+size = Vector3(5, 1, 21)
+material = ExtResource("1_f8ykt")
+
+[node name="Floor3" type="CSGBox3D" parent="." unique_id=1311255941]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, -46)
+use_collision = true
+size = Vector3(5, 8, 5)
+material = ExtResource("1_f8ykt")
+
+[node name="Bridge" parent="." unique_id=263554299 instance=ExtResource("1_3ksfh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -15)
+distance = 8
+width = 5
+
+[node name="Wall" parent="." unique_id=327320984 instance=ExtResource("2_f8ykt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -32)
+wall_x = 5.0
+
+[node name="Colune" parent="." unique_id=1425063179 instance=ExtResource("3_smq8s")]
+transform = Transform3D(0.9999952, 0.00023444319, 0.0030920361, -0.00022517679, 0.99999547, -0.0029885052, -0.003092725, 0.0029877927, 0.9999907, 0, 0.45626402, -42)
+size = Vector3(3, 7, 3)
+
+[node name="AreaWin" parent="." unique_id=1745516170 instance=ExtResource("4_0nuh4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, -46)
+
+[node name="AreaKill" parent="." unique_id=1857359625 instance=ExtResource("5_ufx65")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.5, -17)
+
+[node name="CollisionShape3D" parent="AreaKill" index="0" unique_id=717532607]
+shape = SubResource("BoxShape3D_blpqv")
+
+[node name="OrbArea" parent="." unique_id=225865121 node_paths=PackedStringArray("connected_structure") instance=ExtResource("6_10gt7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -6)
+connected_structure = NodePath("../Bridge")
+
+[node name="OrbArea2" parent="." unique_id=1105313803 node_paths=PackedStringArray("connected_structure") instance=ExtResource("6_10gt7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -28)
+connected_structure = NodePath("../Wall")
+
+[node name="OrbArea3" parent="." unique_id=374539939 node_paths=PackedStringArray("connected_structure") instance=ExtResource("6_10gt7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -38)
+connected_structure = NodePath("../Colune")
+
+[editable path="AreaKill"]

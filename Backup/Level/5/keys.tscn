@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Scenes/Structures/Key/key_place.tscn" id="1_j4tu3"]
+
+[node name="Keys" type="Node3D" unique_id=1129234413]
+
+[node name="KeyPlace2" parent="." unique_id=835630597 instance=ExtResource("1_j4tu3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.403348, 5.5, -4)
+
+[node name="KeyPlace3" parent="." unique_id=2047402301 instance=ExtResource("1_j4tu3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 6.5, 10)
+
+[node name="KeyPlace" parent="." unique_id=1980088938 instance=ExtResource("1_j4tu3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.124824, 0.5164075, 6.7791157)

@@ -1,0 +1,105 @@
+[gd_scene format=3 uid="uid://kbn6kqjpqdvd"]
+
+[ext_resource type="PackedScene" uid="uid://hbytywji4ik6" path="res://Scenes/Structures/Generator/gerador.tscn" id="1_fr57c"]
+[ext_resource type="PackedScene" uid="uid://ctbrge51vf3dm" path="res://Scenes/Structures/Door/door.tscn" id="2_b8rgb"]
+[ext_resource type="PackedScene" uid="uid://debrkshsctau0" path="res://Scenes/Structures/Wall/wall.tscn" id="3_s3of3"]
+[ext_resource type="PackedScene" uid="uid://5511vypscht8" path="res://Scenes/Structures/Bridge/bridge.tscn" id="4_1w2sx"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1w2sx"]
+resource_local_to_scene = true
+size = Vector3(4, 4, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_jxhg7"]
+resource_local_to_scene = true
+size = Vector3(4, 4, 1)
+
+[sub_resource type="Gradient" id="Gradient_pjcdu"]
+offsets = PackedFloat32Array(0, 0.31967214, 0.6885246, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 0.9333334, 0, 1, 1, 0, 0, 0.6431373, 0.46, 0, 0, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_mkvl2"]
+gradient = SubResource("Gradient_pjcdu")
+
+[sub_resource type="Curve" id="Curve_f0ryr"]
+_limits = [-200.0, 200.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_arba8"]
+curve = SubResource("Curve_f0ryr")
+
+[sub_resource type="Curve" id="Curve_ipgv1"]
+_data = [Vector2(0.5, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_2t48w"]
+curve = SubResource("Curve_ipgv1")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_e8jll"]
+resource_local_to_scene = true
+emission_shape_scale = Vector3(4, 4, 1)
+emission_shape = 3
+emission_box_extents = Vector3(0.5, 0.5, 0.5)
+direction = Vector3(0, 1, 0)
+spread = 90.0
+initial_velocity_min = 15.0
+initial_velocity_max = 30.0
+linear_accel_curve = SubResource("CurveTexture_arba8")
+scale_min = 1.5
+scale_max = 3.0
+scale_curve = SubResource("CurveTexture_2t48w")
+color_ramp = SubResource("GradientTexture1D_mkvl2")
+
+[node name="TesteScene" type="Node3D" unique_id=1043177117]
+
+[node name="Generator" parent="." unique_id=1944407600 instance=ExtResource("1_fr57c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.527745, 0, 1.393064)
+consume_rate = 5.0
+current_element = 0
+
+[node name="Generator2" parent="." unique_id=1328192133 instance=ExtResource("1_fr57c")]
+consume_rate = 5.0
+current_element = 0
+
+[node name="Generator3" parent="." unique_id=1271049834 instance=ExtResource("1_fr57c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4310353, 0, -2.1365938)
+consume_rate = 5.0
+current_element = 0
+
+[node name="Door" parent="." unique_id=109811425 node_paths=PackedStringArray("connected_intective") instance=ExtResource("2_b8rgb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.1308827, 0, 0)
+connected_intective = [NodePath("../Generator2"), NodePath("../Generator"), NodePath("../Generator3")]
+
+[node name="Wall" parent="." unique_id=327320984 instance=ExtResource("3_s3of3")]
+transform = Transform3D(-0.99999994, 0, -8.742277e-08, 0, 1, 0, 8.742277e-08, 0, -0.99999994, 2.2355223, 1.330811, -5.719433)
+rotation_fixed = 180.0
+
+[node name="FSM" parent="Wall" index="0" unique_id=673382153 node_paths=PackedStringArray("current_state")]
+current_state = NodePath("Fire")
+
+[node name="GPUParticlesCollisionBox3D" type="GPUParticlesCollisionBox3D" parent="Wall/FSM" index="5" unique_id=1366449742]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5542908, 0.26856136, -7.5203276)
+size = Vector3(13.565491, 2, 15.777771)
+
+[node name="CollisionShape3D" parent="Wall/Model/StaticBody3D" parent_id_path=PackedInt32Array(327320984, 361846295) index="0" unique_id=2145974819]
+shape = SubResource("BoxShape3D_1w2sx")
+disabled = true
+
+[node name="Wall" parent="Wall/Model" parent_id_path=PackedInt32Array(327320984, 503886177) index="1" unique_id=195167573]
+visible = false
+mesh = SubResource("BoxMesh_jxhg7")
+
+[node name="FireExplosionVfx" parent="Wall/Model/Element/Fire" parent_id_path=PackedInt32Array(327320984, 258101788) index="0" unique_id=1326927303]
+process_material = SubResource("ParticleProcessMaterial_e8jll")
+
+[node name="DebrisVfx" parent="Wall/Model/Element/Fire" parent_id_path=PackedInt32Array(327320984, 258101788) index="1" unique_id=299852076]
+amount = 16
+
+[node name="Bridge" parent="." unique_id=263554299 instance=ExtResource("4_1w2sx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.178374, 0, 0)
+
+[node name="FSM" parent="Bridge" index="0" unique_id=23577122 node_paths=PackedStringArray("current_state")]
+current_state = NodePath("Default")
+
+[editable path="Wall"]
+[editable path="Bridge"]

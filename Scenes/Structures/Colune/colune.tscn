@@ -1,0 +1,601 @@
+[gd_scene format=3 uid="uid://d2wfvyra6q6jg"]
+
+[ext_resource type="Script" uid="uid://cj3fgey841y15" path="res://Scenes/Structures/Colune/colune.gd" id="1_eifwl"]
+[ext_resource type="Script" uid="uid://vpclglbofpdi" path="res://Scenes/Components/FSM/finite_state_machine.gd" id="2_84jry"]
+[ext_resource type="PackedScene" uid="uid://cajrdq5in8rka" path="res://Scenes/Components/Knock/knock_area.tscn" id="2_i8ttc"]
+[ext_resource type="Script" uid="uid://b1wdqbskg60q0" path="res://Scenes/Components/State/Structure/Colune/colune_default_state.gd" id="3_5duad"]
+[ext_resource type="Script" uid="uid://bx3fkaw3dxn43" path="res://Scenes/Components/State/Structure/Colune/colune_plant_state.gd" id="4_i8ttc"]
+[ext_resource type="Script" uid="uid://by1o3ebe3ldwy" path="res://Scenes/Components/State/Structure/Colune/colune_fire_state.gd" id="5_ntaxs"]
+[ext_resource type="Script" uid="uid://cjrftnsyvwl33" path="res://Scenes/Components/State/Structure/Colune/colune_water_state.gd" id="6_62khr"]
+[ext_resource type="Script" uid="uid://djiv13l7lrr50" path="res://Scenes/Components/State/Structure/Colune/colune_wind_state.gd" id="7_dfn4i"]
+[ext_resource type="Material" uid="uid://dqq0l7dxrwbev" path="res://Assets/Materials/block_material.tres" id="8_62khr"]
+[ext_resource type="Texture2D" uid="uid://du2xawhdq6www" path="res://Assets/icon.svg" id="9_ntaxs"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dfn4i"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+albedo_color = Color(1, 0.892, 0.45999998, 0.39215687)
+
+[sub_resource type="PrismMesh" id="PrismMesh_u0ya7"]
+resource_local_to_scene = true
+lightmap_size_hint = Vector2i(24, 66)
+left_to_right = 0.0
+size = Vector3(2, 4, 2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dtglo"]
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+albedo_color = Color(0, 0.67, 0.15633334, 1)
+
+[sub_resource type="Gradient" id="Gradient_u3kbb"]
+offsets = PackedFloat32Array(0, 0.21311475, 0.5081967, 0.75409836, 1)
+colors = PackedColorArray(1, 0.896, 0.48000002, 1, 1, 0.75, 0, 1, 1, 0, 0, 1, 0.11, 0, 0, 0.7647059, 0.11, 0, 0, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_u3kbb"]
+gradient = SubResource("Gradient_u3kbb")
+
+[sub_resource type="Curve" id="Curve_ddaag"]
+_limits = [-200.0, 200.0, 0.0, 1.0]
+_data = [Vector2(0, 2.2471924), 0.0, 130.14166, 0, 0, Vector2(0.8175675, 65.16855), 215.20161, 215.20161, 0, 0, Vector2(1, 200), 718.38184, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_1df5h"]
+curve = SubResource("Curve_ddaag")
+
+[sub_resource type="Curve" id="Curve_i7m8e"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.516854), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_ashne"]
+curve = SubResource("Curve_i7m8e")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_5duad"]
+resource_local_to_scene = true
+emission_shape_scale = Vector3(2, 5, 2)
+emission_shape = 3
+emission_box_extents = Vector3(0.55, 0.5, 0.55)
+direction = Vector3(0, 1, 0)
+spread = 0.0
+initial_velocity_min = 0.099999994
+initial_velocity_max = 0.099999994
+gravity = Vector3(0, 0, 0)
+linear_accel_min = 0.09999776
+linear_accel_max = 0.19999775
+linear_accel_curve = SubResource("CurveTexture_1df5h")
+scale_min = 0.5
+scale_max = 0.5
+scale_curve = SubResource("CurveTexture_ashne")
+color_ramp = SubResource("GradientTexture1D_u3kbb")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mkvl2"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_i8ttc"]
+material = SubResource("StandardMaterial3D_mkvl2")
+size = Vector3(0.65, 0.65, 0.65)
+
+[sub_resource type="Gradient" id="Gradient_pjcdu"]
+offsets = PackedFloat32Array(0, 0.31967214, 0.6885246, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 0.9333334, 0, 1, 1, 0, 0, 0.6431373, 0.46, 0, 0, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_mkvl2"]
+gradient = SubResource("Gradient_pjcdu")
+
+[sub_resource type="Curve" id="Curve_f0ryr"]
+_limits = [-200.0, 200.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_arba8"]
+curve = SubResource("Curve_f0ryr")
+
+[sub_resource type="Curve" id="Curve_ipgv1"]
+_data = [Vector2(0.5, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_2t48w"]
+curve = SubResource("Curve_ipgv1")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_jl317"]
+resource_local_to_scene = true
+emission_shape_scale = Vector3(4, 4, 1)
+emission_shape = 3
+emission_box_extents = Vector3(0.5, 0.5, 0.5)
+direction = Vector3(0, 1, 0)
+spread = 90.0
+initial_velocity_min = 5.0
+initial_velocity_max = 12.5
+linear_accel_curve = SubResource("CurveTexture_arba8")
+scale_min = 0.75
+scale_max = 1.5
+scale_curve = SubResource("CurveTexture_2t48w")
+color_ramp = SubResource("GradientTexture1D_mkvl2")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ashne"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_fthd4"]
+material = SubResource("StandardMaterial3D_ashne")
+radial_segments = 12
+rings = 4
+
+[sub_resource type="Curve" id="Curve_rsm1w"]
+_data = [Vector2(0.5, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_f0ryr"]
+curve = SubResource("Curve_rsm1w")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_q63lo"]
+resource_local_to_scene = true
+emission_shape_scale = Vector3(4, 4, 1)
+emission_shape = 3
+emission_box_extents = Vector3(0.5, 0.5, 0.5)
+use_rotation_3d = true
+rotation_3d_min = Vector3(-90, -90, -90)
+rotation_3d_max = Vector3(90, 90, 90)
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 7.5
+initial_velocity_max = 15.0
+gravity = Vector3(0, -19.6, 0)
+scale_min = 0.25
+scale_max = 0.5
+scale_curve = SubResource("CurveTexture_f0ryr")
+collision_mode = 1
+collision_friction = 0.1
+collision_bounce = 0.3
+collision_use_scale = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_0fwgq"]
+
+[sub_resource type="Gradient" id="Gradient_f0ryr"]
+colors = PackedColorArray(1, 1, 1, 0.7294118, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_rsm1w"]
+gradient = SubResource("Gradient_f0ryr")
+
+[sub_resource type="Curve" id="Curve_ht71n"]
+_limits = [0.0, 10.0, 0.0, 1.0]
+_data = [Vector2(0, 0.5617981), 0.0, 6.966292, 0, 1, Vector2(1, 7.5280905), 6.966292, 0.0, 1, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_fp8w4"]
+curve = SubResource("Curve_ht71n")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_2tqgx"]
+resource_local_to_scene = true
+direction = Vector3(0, 0, 0)
+spread = 0.0
+gravity = Vector3(0, 0, 0)
+scale_curve = SubResource("CurveTexture_fp8w4")
+color_ramp = SubResource("GradientTexture1D_rsm1w")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yex4w"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_di68c"]
+material = SubResource("StandardMaterial3D_yex4w")
+radial_segments = 32
+rings = 12
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ntaxs"]
+albedo_color = Color(0.14999998, 0.5608331, 1, 1)
+
+[sub_resource type="Gradient" id="Gradient_w2n1g"]
+colors = PackedColorArray(1, 1, 1, 0.61960787, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_y4xsf"]
+gradient = SubResource("Gradient_w2n1g")
+
+[sub_resource type="Curve" id="Curve_bj4ml"]
+_limits = [0.0, 1.5, 0.0, 1.0]
+_data = [Vector2(0, 0.77528095), 0.0, 0.0, 0, 0, Vector2(1, 1.5), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_8rbo4"]
+curve = SubResource("Curve_bj4ml")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_62khr"]
+resource_local_to_scene = true
+gravity = Vector3(0, 0, 0)
+use_scale_3d = true
+scale_3d_min = Vector3(1, 0.2, 1)
+scale_3d_max = Vector3(1, 0.2, 1)
+scale_curve = SubResource("CurveTexture_8rbo4")
+color_ramp = SubResource("GradientTexture1D_y4xsf")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i8ttc"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+
+[sub_resource type="TorusMesh" id="TorusMesh_dfn4i"]
+material = SubResource("StandardMaterial3D_i8ttc")
+inner_radius = 0.75
+outer_radius = 1.5
+rings = 12
+ring_segments = 6
+
+[sub_resource type="Gradient" id="Gradient_fp8w4"]
+offsets = PackedFloat32Array(0, 0.40983605, 0.60655737, 1)
+colors = PackedColorArray(0, 0.83333325, 1, 0.8980392, 0, 0.5333333, 1, 0.84705883, 1, 1, 1, 0.7411765, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ashne"]
+gradient = SubResource("Gradient_fp8w4")
+
+[sub_resource type="Curve" id="Curve_w2n1g"]
+_data = [Vector2(0, 0.50561804), 0.0, 0.0, 0, 0, Vector2(1, 0.8988764), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_yex4w"]
+curve = SubResource("Curve_w2n1g")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_i8ttc"]
+resource_local_to_scene = true
+particle_flag_align_y = true
+emission_shape_scale = Vector3(0.75, 0.1, 0.75)
+emission_shape = 3
+emission_box_extents = Vector3(1, 1, 1)
+direction = Vector3(0, 1, 0)
+spread = 7.5
+initial_velocity_min = 3.0
+initial_velocity_max = 3.0
+scale_curve = SubResource("CurveTexture_yex4w")
+color_ramp = SubResource("GradientTexture1D_ashne")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bj4ml"]
+transparency = 1
+shading_mode = 2
+vertex_color_use_as_albedo = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_ntaxs"]
+material = SubResource("StandardMaterial3D_bj4ml")
+radius = 0.325
+height = 0.75
+radial_segments = 12
+rings = 4
+
+[sub_resource type="Gradient" id="Gradient_i8ttc"]
+offsets = PackedFloat32Array(0, 0.33488372, 0.6511628, 1)
+colors = PackedColorArray(0.14819999, 0.42198, 0.78, 1, 0.19, 0.6355002, 1, 0.7647059, 1, 1, 1, 0.5529412, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_2t48w"]
+gradient = SubResource("Gradient_i8ttc")
+
+[sub_resource type="Curve" id="Curve_ntaxs"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.64730287, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_mkvl2"]
+curve = SubResource("Curve_ntaxs")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_dtglo"]
+particle_flag_align_y = true
+direction = Vector3(0, 1, 0)
+spread = 10.0
+initial_velocity_min = 10.0
+initial_velocity_max = 15.0
+scale_min = 0.79999995
+scale_max = 1.1
+scale_curve = SubResource("CurveTexture_mkvl2")
+color_ramp = SubResource("GradientTexture1D_2t48w")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wt34f"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_62khr"]
+material = SubResource("StandardMaterial3D_wt34f")
+size = Vector3(0.1, 1, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_62khr"]
+resource_local_to_scene = true
+size = Vector3(3, 5, 3)
+
+[sub_resource type="Gradient" id="Gradient_ht71n"]
+colors = PackedColorArray(1, 1, 1, 0.7490196, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_0r6d0"]
+gradient = SubResource("Gradient_ht71n")
+
+[sub_resource type="Curve" id="Curve_fp8w4"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.34831464), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_xpmix"]
+curve = SubResource("Curve_fp8w4")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ntaxs"]
+resource_local_to_scene = true
+emission_shape_scale = Vector3(1.5, 1, 1.5)
+emission_shape = 3
+emission_box_extents = Vector3(0.5, 0.5, 0.5)
+direction = Vector3(0, 1, 0)
+spread = 0.0
+initial_velocity_min = 7.5
+initial_velocity_max = 12.5
+gravity = Vector3(0, 0, 0)
+damping_min = 5.0
+damping_max = 5.0
+scale_min = 0.79999995
+scale_max = 0.79999995
+scale_curve = SubResource("CurveTexture_xpmix")
+color_ramp = SubResource("GradientTexture1D_0r6d0")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_62khr"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_u0ya7"]
+material = SubResource("StandardMaterial3D_62khr")
+radius = 0.1
+height = 0.4
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_dfn4i"]
+resource_local_to_scene = true
+direction = Vector3(0, 1, 0)
+spread = 0.0
+initial_velocity_min = 6.0
+initial_velocity_max = 6.0
+gravity = Vector3(0, 0, 0)
+use_scale_3d = true
+scale_3d_min = Vector3(1, 0.2, 1)
+scale_3d_max = Vector3(1, 0.2, 1)
+scale_curve = SubResource("CurveTexture_8rbo4")
+color_ramp = SubResource("GradientTexture1D_y4xsf")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ht71n"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+
+[sub_resource type="TorusMesh" id="TorusMesh_jl317"]
+material = SubResource("StandardMaterial3D_ht71n")
+rings = 12
+ring_segments = 6
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dfn4i"]
+resource_local_to_scene = true
+size = Vector3(2, 5, 2)
+
+[node name="Colune" type="Node3D" unique_id=1425063179 node_paths=PackedStringArray("colune_mesh", "ramp_mesh", "plant_mesh", "fire_vfx", "water_mesh", "wind_area", "fsm", "visual", "remnant_sprite")]
+script = ExtResource("1_eifwl")
+size = Vector3(2, 4, 2)
+colune_mesh = NodePath("Pivot/Colune")
+ramp_mesh = NodePath("Pivot/Ramp")
+plant_mesh = NodePath("Pivot/Plant/PlantMesh")
+fire_vfx = NodePath("Pivot/Fire/FireVFX")
+water_mesh = NodePath("Pivot/Water/WaterMesh")
+wind_area = NodePath("Pivot/Wind/WindArea")
+fsm = NodePath("FSM")
+visual = NodePath("Pivot/Visual")
+remnant_sprite = NodePath("Pivot/RemnantElement")
+metadata/_custom_type_script = "uid://fryw5cc1dijj"
+
+[node name="FSM" type="Node" parent="." unique_id=1322079726 node_paths=PackedStringArray("current_state")]
+script = ExtResource("2_84jry")
+current_state = NodePath("Default")
+metadata/_custom_type_script = "uid://vpclglbofpdi"
+
+[node name="Default" type="Node" parent="FSM" unique_id=1663922957]
+script = ExtResource("3_5duad")
+metadata/_custom_type_script = "uid://b1wdqbskg60q0"
+
+[node name="Plant" type="Node" parent="FSM" unique_id=822254892 node_paths=PackedStringArray("plant_mesh")]
+script = ExtResource("4_i8ttc")
+plant_mesh = NodePath("../../Pivot/Plant/PlantMesh")
+metadata/_custom_type_script = "uid://bx3fkaw3dxn43"
+
+[node name="Fire" type="Node" parent="FSM" unique_id=625821342 node_paths=PackedStringArray("fsm", "fire_vfxs", "colune_mesh", "ramp_mesh")]
+script = ExtResource("5_ntaxs")
+fsm = NodePath("..")
+fire_vfxs = [NodePath("../../Pivot/Fire/FireVFX"), NodePath("../../Pivot/Fire/FireExplosionVfx"), NodePath("../../Pivot/Fire/DebrisVfx"), NodePath("../../Pivot/Fire/WaveVfx")]
+colune_mesh = NodePath("../../Pivot/Colune")
+ramp_mesh = NodePath("../../Pivot/Ramp")
+metadata/_custom_type_script = "uid://by1o3ebe3ldwy"
+
+[node name="Water" type="Node" parent="FSM" unique_id=1801782610 node_paths=PackedStringArray("fsm", "water_mesh", "water_area", "water_vfx")]
+script = ExtResource("6_62khr")
+fsm = NodePath("..")
+water_mesh = NodePath("../../Pivot/Water/WaterMesh")
+water_area = NodePath("../../Pivot/Water/WaterArea")
+water_vfx = [NodePath("../../Pivot/Water/WaterSplashVfx")]
+metadata/_custom_type_script = "uid://cjrftnsyvwl33"
+
+[node name="Wind" type="Node" parent="FSM" unique_id=1032295885 node_paths=PackedStringArray("wind_vfxs", "wind_area")]
+script = ExtResource("7_dfn4i")
+wind_vfxs = [NodePath("../../Pivot/Wind/WindVfx"), NodePath("../../Pivot/Wind/WindVfxCircle")]
+wind_area = NodePath("../../Pivot/Wind/WindArea")
+metadata/_custom_type_script = "uid://djiv13l7lrr50"
+
+[node name="Pivot" type="Node3D" parent="." unique_id=2121658559]
+
+[node name="Visual" type="CSGBox3D" parent="Pivot" unique_id=726598520]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 1)
+size = Vector3(1.6, 4, 2.4)
+material = SubResource("StandardMaterial3D_dfn4i")
+
+[node name="Colune" type="CSGBox3D" parent="Pivot" unique_id=386394106]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+use_collision = true
+size = Vector3(2, 4, 2)
+material = ExtResource("8_62khr")
+
+[node name="Ramp" type="CSGMesh3D" parent="Pivot" unique_id=1996248460]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 2, 0)
+visible = false
+mesh = SubResource("PrismMesh_u0ya7")
+material = ExtResource("8_62khr")
+
+[node name="Plant" type="Node3D" parent="Pivot" unique_id=1884813979]
+
+[node name="PlantMesh" type="CSGBox3D" parent="Pivot/Plant" unique_id=991666131 groups=["Plant Vine"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.05, 1)
+visible = false
+collision_layer = 2
+collision_mask = 2
+size = Vector3(1.2, 4.1, 0.2)
+material = SubResource("StandardMaterial3D_dtglo")
+
+[node name="Fire" type="Node3D" parent="Pivot" unique_id=1440962854]
+
+[node name="FireVFX" type="GPUParticles3D" parent="Pivot/Fire" unique_id=1137364110]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+gi_mode = 0
+emitting = false
+amount = 16
+lifetime = 1.5
+fixed_fps = 60
+local_coords = true
+draw_order = 3
+process_material = SubResource("ParticleProcessMaterial_5duad")
+draw_pass_1 = SubResource("BoxMesh_i8ttc")
+
+[node name="FireExplosionVfx" type="GPUParticles3D" parent="Pivot/Fire" unique_id=1562965091]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+emitting = false
+amount = 12
+lifetime = 0.55
+one_shot = true
+explosiveness = 0.95
+fixed_fps = 60
+process_material = SubResource("ParticleProcessMaterial_jl317")
+draw_pass_1 = SubResource("SphereMesh_fthd4")
+
+[node name="DebrisVfx" type="GPUParticles3D" parent="Pivot/Fire" unique_id=74193642]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+emitting = false
+amount = 12
+lifetime = 2.0
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 60
+process_material = SubResource("ParticleProcessMaterial_q63lo")
+draw_pass_1 = SubResource("BoxMesh_0fwgq")
+
+[node name="WaveVfx" type="GPUParticles3D" parent="Pivot/Fire" unique_id=1155952324]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+emitting = false
+amount = 1
+lifetime = 0.33
+one_shot = true
+use_fixed_seed = true
+seed = 1
+fixed_fps = 60
+process_material = SubResource("ParticleProcessMaterial_2tqgx")
+draw_pass_1 = SubResource("SphereMesh_di68c")
+
+[node name="Water" type="Node3D" parent="Pivot" unique_id=2038058403]
+
+[node name="WaterMesh" type="CSGBox3D" parent="Pivot/Water" unique_id=501331630 groups=["Plant Vine"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.05, 1)
+visible = false
+size = Vector3(1.2, 4.1, 0.5)
+material = SubResource("StandardMaterial3D_ntaxs")
+
+[node name="WaterVfxCircle" type="GPUParticles3D" parent="Pivot/Water" unique_id=2184529]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24542034, 1.9320855)
+visible = false
+emitting = false
+amount = 2
+use_fixed_seed = true
+seed = 1
+fixed_fps = 60
+draw_order = 3
+process_material = SubResource("ParticleProcessMaterial_62khr")
+draw_pass_1 = SubResource("TorusMesh_dfn4i")
+
+[node name="WaterVfx" type="GPUParticles3D" parent="Pivot/Water" unique_id=2026237770]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24572515, 1.853389)
+visible = false
+emitting = false
+amount = 128
+lifetime = 0.5
+use_fixed_seed = true
+seed = 1
+fixed_fps = 60
+draw_order = 3
+process_material = SubResource("ParticleProcessMaterial_i8ttc")
+draw_pass_1 = SubResource("SphereMesh_ntaxs")
+
+[node name="WaterSplashVfx" type="GPUParticles3D" parent="Pivot/Water" unique_id=1236514055]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
+emitting = false
+amount = 48
+lifetime = 1.5
+one_shot = true
+explosiveness = 0.7
+randomness = 0.5
+fixed_fps = 60
+process_material = SubResource("ParticleProcessMaterial_dtglo")
+draw_pass_1 = SubResource("BoxMesh_62khr")
+
+[node name="WaterArea" parent="Pivot/Water" unique_id=130169943 instance=ExtResource("2_i8ttc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
+size = Vector3(3, 5, 3)
+force = 1000.0
+
+[node name="Collision" parent="Pivot/Water/WaterArea" index="0" unique_id=1801022545]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("BoxShape3D_62khr")
+disabled = true
+
+[node name="Wind" type="Node3D" parent="Pivot" unique_id=1562005801]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5064473)
+
+[node name="WindVfx" type="GPUParticles3D" parent="Pivot/Wind" unique_id=40846788]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.29495925, 3.0282707)
+emitting = false
+amount = 28
+lifetime = 0.8
+use_fixed_seed = true
+seed = 1
+fixed_fps = 60
+draw_order = 3
+process_material = SubResource("ParticleProcessMaterial_ntaxs")
+draw_pass_1 = SubResource("SphereMesh_u0ya7")
+
+[node name="WindVfxCircle" type="GPUParticles3D" parent="Pivot/Wind" unique_id=347437785]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2536952, 3.0282707)
+emitting = false
+amount = 2
+lifetime = 0.8
+use_fixed_seed = true
+seed = 1
+fixed_fps = 60
+draw_order = 3
+process_material = SubResource("ParticleProcessMaterial_dfn4i")
+draw_pass_1 = SubResource("TorusMesh_jl317")
+
+[node name="WindArea" parent="Pivot/Wind" unique_id=159024428 instance=ExtResource("2_i8ttc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3)
+size = Vector3(2, 5, 2)
+force = 350.0
+
+[node name="Collision" parent="Pivot/Wind/WindArea" index="0" unique_id=1801022545]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("BoxShape3D_dfn4i")
+disabled = true
+
+[node name="RemnantElement" type="Sprite3D" parent="Pivot" unique_id=80896846]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.49562, 3)
+visible = false
+cast_shadow = 0
+billboard = 1
+double_sided = false
+texture = ExtResource("9_ntaxs")
+
+[editable path="Pivot/Water/WaterArea"]
+[editable path="Pivot/Wind/WindArea"]

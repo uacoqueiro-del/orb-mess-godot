@@ -1,0 +1,58 @@
+[gd_scene format=3]
+
+[node name="Blocks" type="Node3D" unique_id=1207041212]
+
+[node name="Floor" type="CSGBox3D" parent="." unique_id=61905295]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.5, 0, 3.4833374)
+use_collision = true
+size = Vector3(6, 1, 19)
+
+[node name="Floor9" type="CSGBox3D" parent="." unique_id=754490790]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.5, 0, 9.983337)
+use_collision = true
+size = Vector3(6, 1, 4)
+
+[node name="Floor2" type="CSGBox3D" parent="." unique_id=1119712587]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 9.5)
+use_collision = true
+size = Vector3(9, 1, 8)
+
+[node name="Brick" type="CSGBox3D" parent="." unique_id=1001195313]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 2.5, 3)
+use_collision = true
+size = Vector3(7, 6, 21)
+
+[node name="Brick2" type="CSGBox3D" parent="." unique_id=1804638586]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.5, 2.5, 9.75)
+use_collision = true
+size = Vector3(5, 8, 6)
+
+[node name="Floor3" type="CSGBox3D" parent="." unique_id=782642472]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 17.5)
+use_collision = true
+size = Vector3(3, 1, 8)
+
+[node name="Floor4" type="CSGBox3D" parent="." unique_id=1552189003]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.352417, 1.5, 16.02633)
+use_collision = true
+size = Vector3(1, 2, 0.5)
+
+[node name="Floor5" type="CSGBox3D" parent="." unique_id=1719282547]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.361227, 1.5, 16.02633)
+use_collision = true
+size = Vector3(1, 2, 0.5)
+
+[node name="Floor6" type="CSGBox3D" parent="." unique_id=1882737289]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 0, -4.513153)
+use_collision = true
+size = Vector3(10, 1, 3)
+
+[node name="Floor7" type="CSGBox3D" parent="." unique_id=1897455451]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3.9503946)
+use_collision = true
+size = Vector3(7, 1, 5)
+
+[node name="Floor8" type="CSGBox3D" parent="." unique_id=1469034575]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0, -4)
+use_collision = true
+size = Vector3(6, 1, 3)

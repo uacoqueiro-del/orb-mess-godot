@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cb3ldscq7hw2y"]
+
+[ext_resource type="Script" uid="uid://cen05ljtjv0dk" path="res://Scripts/OrbLose/orb_lose_system.gd" id="1_8b02p"]
+
+[node name="OrbLoseSystem" type="Node" unique_id=90287258]
+script = ExtResource("1_8b02p")

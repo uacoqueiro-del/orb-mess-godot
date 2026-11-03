@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://dn4ax1cp4jjte"]
+
+[ext_resource type="Script" uid="uid://dtk5atlxquu6n" path="res://Scenes/Structures/Altar/altar.gd" id="1_x7bjt"]
+[ext_resource type="Texture2D" uid="uid://bqanupa66eo8k" path="res://Assets/Textures/start.png" id="2_ekjpp"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_ekjpp"]
+size = Vector3(2, 3, 2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d1qq2"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+albedo_color = Color(1, 0.8666667, 0, 0.2901961)
+disable_receive_shadows = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_d6ypf"]
+size = Vector3(2, 3, 2)
+
+[sub_resource type="Gradient" id="Gradient_d1qq2"]
+offsets = PackedFloat32Array(0.01438849, 1)
+colors = PackedColorArray(1, 0.9586667, 0.69, 1, 1, 0.91066664, 0.32999998, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_mkvl2"]
+gradient = SubResource("Gradient_d1qq2")
+
+[sub_resource type="Curve" id="Curve_c4655"]
+_data = [Vector2(0, 0.39325845), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_g7f3n"]
+curve = SubResource("Curve_c4655")
+
+[sub_resource type="Curve" id="Curve_6a400"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.24719107), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_2t48w"]
+curve = SubResource("Curve_6a400")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_u0ya7"]
+particle_flag_align_y = true
+emission_shape_scale = Vector3(3, 0.1, 3)
+emission_shape = 3
+emission_box_extents = Vector3(0.5, 0.5, 0.5)
+direction = Vector3(0, 1, 0)
+spread = 0.0
+initial_velocity_min = 0.5
+initial_velocity_max = 1.5
+gravity = Vector3(0, 0, 0)
+attractor_interaction_enabled = false
+scale_min = 0.14999999
+scale_max = 0.35
+scale_curve = SubResource("CurveTexture_2t48w")
+color_ramp = SubResource("GradientTexture1D_mkvl2")
+emission_curve = SubResource("CurveTexture_g7f3n")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ashne"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+albedo_texture = ExtResource("2_ekjpp")
+billboard_mode = 1
+billboard_keep_scale = true
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_yex4w"]
+lightmap_size_hint = Vector2i(12, 12)
+material = SubResource("StandardMaterial3D_ashne")
+orientation = 2
+
+[node name="OrbArea" type="Node3D" unique_id=225865121 node_paths=PackedStringArray("visual", "vfx")]
+script = ExtResource("1_x7bjt")
+visual = NodePath("Pivot/Visual")
+vfx = NodePath("Pivot/Vfx")
+
+[node name="Pivot" type="Node3D" parent="." unique_id=801461934]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+
+[node name="Visual" type="CSGMesh3D" parent="Pivot" unique_id=1469533673]
+visible = false
+cast_shadow = 0
+gi_mode = 0
+mesh = SubResource("BoxMesh_ekjpp")
+material = SubResource("StandardMaterial3D_d1qq2")
+
+[node name="Detec" type="Area3D" parent="Pivot" unique_id=1028214188]
+unique_name_in_owner = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pivot/Detec" unique_id=1777387166]
+shape = SubResource("BoxShape3D_d6ypf")
+debug_color = Color(1, 0.8000001, 0, 1)
+
+[node name="Vfx" type="GPUParticles3D" parent="Pivot" unique_id=2039452530]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.4345376, 0)
+cast_shadow = 0
+gi_mode = 0
+lifetime = 2.0
+randomness = 0.7
+fixed_fps = 60
+process_material = SubResource("ParticleProcessMaterial_u0ya7")
+draw_pass_1 = SubResource("PlaneMesh_yex4w")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Pivot" unique_id=708553723]
+light_color = Color(1, 0.9813334, 0.44, 1)
+light_bake_mode = 0
+omni_range = 4.0

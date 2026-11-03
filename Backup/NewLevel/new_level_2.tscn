@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://cnq24fnbnagvd"]
+
+[ext_resource type="Script" uid="uid://cq3w3lmeqxr1g" path="res://Scenes/Levels/level_scene.gd" id="1_1hfts"]
+[ext_resource type="PackedScene" uid="uid://bia88qafx4kdj" path="res://Backup/Level/2.tscn" id="2_1hfts"]
+[ext_resource type="Script" uid="uid://cen05ljtjv0dk" path="res://Scripts/OrbLose/orb_lose_system.gd" id="2_peotx"]
+[ext_resource type="PackedScene" uid="uid://c8loi7d8brhpa" path="res://Scenes/Entity/Player/player.tscn" id="4_vbn0t"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_e87hb"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_hein2"]
+sky_material = SubResource("ProceduralSkyMaterial_e87hb")
+
+[sub_resource type="Environment" id="Environment_fu47q"]
+background_mode = 2
+sky = SubResource("Sky_hein2")
+glow_enabled = true
+
+[node name="NewLevel2" type="Node3D" unique_id=1462730675]
+script = ExtResource("1_1hfts")
+continue_scene_uid = "uid://dx53gao7jdu0o"
+
+[node name="Map" parent="." unique_id=250505862 instance=ExtResource("2_1hfts")]
+
+[node name="OrbLoseSystem" type="Node" parent="." unique_id=2142662775]
+script = ExtResource("2_peotx")
+countdown_lose_timer = 5
+metadata/_custom_type_script = "uid://cen05ljtjv0dk"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1138419748]
+environment = SubResource("Environment_fu47q")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1939690017]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Player" parent="." unique_id=1400774147 instance=ExtResource("4_vbn0t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2457695, 15.216591)
+elements_inventory = Dictionary[int, int]({
+1: 0,
+2: 3,
+3: 0,
+4: 0
+})

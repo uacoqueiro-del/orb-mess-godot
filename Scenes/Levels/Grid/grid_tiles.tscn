@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://d2pl0aw2fywdc"]
+
+[ext_resource type="Texture2D" uid="uid://dkpovnmrixprw" path="res://Assets/Textures/Light/texture_08.png" id="1_ddfo5"]
+[ext_resource type="Texture2D" uid="uid://cc8eq626rgev3" path="res://Assets/Textures/Light/texture_12.png" id="2_hpuvj"]
+[ext_resource type="Texture2D" uid="uid://b525jfnmmb2ef" path="res://Assets/Textures/Light/texture_09.png" id="3_66sjx"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dtglo"]
+albedo_texture = ExtResource("1_ddfo5")
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_u0ya7"]
+material = SubResource("StandardMaterial3D_dtglo")
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_ddfo5"]
+data = PackedVector3Array(-0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, -0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wt34f"]
+albedo_texture = ExtResource("2_hpuvj")
+uv1_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_dtglo"]
+material = SubResource("StandardMaterial3D_wt34f")
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_hpuvj"]
+data = PackedVector3Array(-0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, -0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pa7ms"]
+albedo_texture = ExtResource("3_66sjx")
+uv1_triplanar = true
+
+[sub_resource type="PrismMesh" id="PrismMesh_u0ya7"]
+material = SubResource("StandardMaterial3D_pa7ms")
+left_to_right = 0.0
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_66sjx"]
+data = PackedVector3Array(-0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, -0.5)
+
+[node name="GridTiles" type="Node3D" unique_id=1945317488]
+
+[node name="block_1" type="MeshInstance3D" parent="." unique_id=1660853275]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
+mesh = SubResource("BoxMesh_u0ya7")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="block_1" unique_id=1438873959]
+disable_mode = 1
+input_ray_pickable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="block_1/StaticBody3D" unique_id=1834929492]
+shape = SubResource("ConcavePolygonShape3D_ddfo5")
+
+[node name="wall_1" type="MeshInstance3D" parent="." unique_id=2040149233]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5253284, 0, -1)
+mesh = SubResource("BoxMesh_dtglo")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="wall_1" unique_id=535810450]
+disable_mode = 1
+input_ray_pickable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="wall_1/StaticBody3D" unique_id=12470766]
+shape = SubResource("ConcavePolygonShape3D_hpuvj")
+
+[node name="stair_1" type="MeshInstance3D" parent="." unique_id=206492473]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7137003, 0, -1)
+mesh = SubResource("PrismMesh_u0ya7")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="stair_1" unique_id=2109390287]
+disable_mode = 1
+input_ray_pickable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="stair_1/StaticBody3D" unique_id=1974070100]
+shape = SubResource("ConcavePolygonShape3D_66sjx")

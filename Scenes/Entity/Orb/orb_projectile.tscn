@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://cro31qm6l4muc"]
+
+[ext_resource type="Script" uid="uid://dp1a5rvj8afyu" path="res://Scenes/Entity/Orb/orb_projectile.gd" id="1_cx87q"]
+[ext_resource type="Material" uid="uid://b51dq8tpck6r0" path="res://Assets/Materials/Orb/wind.tres" id="2_hx8pd"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_vcwqd"]
+resource_local_to_scene = true
+material = ExtResource("2_hx8pd")
+radial_segments = 12
+rings = 6
+
+[node name="OrbProjectile" type="Node3D" unique_id=456814554 node_paths=PackedStringArray("orb_mesh")]
+script = ExtResource("1_cx87q")
+orb_mesh = NodePath("Orb")
+
+[node name="Orb" type="MeshInstance3D" parent="." unique_id=1556366792]
+unique_name_in_owner = true
+mesh = SubResource("SphereMesh_vcwqd")

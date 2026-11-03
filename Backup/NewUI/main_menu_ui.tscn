@@ -1,0 +1,286 @@
+[gd_scene format=3 uid="uid://d0th6ldob5i3x"]
+
+[ext_resource type="Script" uid="uid://c16a5qf6w644f" path="res://Scenes/Menus/ui_manager.gd" id="1_ru58j"]
+[ext_resource type="Script" uid="uid://cfas0mr3e8e8p" path="res://Scenes/Menus/Main/main_menu.gd" id="2_y4u07"]
+[ext_resource type="Texture2D" uid="uid://dwjtms7pjtjc4" path="res://Assets/Logo_OrbMess - transparente.png" id="3_cjuum"]
+[ext_resource type="Script" uid="uid://bjtx0gasso3si" path="res://Scenes/Menus/Level Select/level_select.gd" id="3_up22a"]
+[ext_resource type="Script" uid="uid://dw5fkaunuarp1" path="res://Scenes/Menus/level_button.gd" id="4_up22a"]
+[ext_resource type="Texture2D" uid="uid://d07esxfarji70" path="res://Assets/Fundo GDR.png" id="6_qq1t5"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_u0ya7"]
+font_size = 98
+
+[sub_resource type="LabelSettings" id="LabelSettings_dtglo"]
+font_size = 64
+
+[sub_resource type="LabelSettings" id="LabelSettings_vv6hr"]
+font_size = 82
+
+[node name="MainMenuUI" type="CanvasLayer" unique_id=1861573789 node_paths=PackedStringArray("main_menu", "level_select", "back_button")]
+script = ExtResource("1_ru58j")
+main_menu = NodePath("MainMenu")
+level_select = NodePath("LevelSelect")
+back_button = NodePath("Misc/Back")
+
+[node name="MainMenu" type="Control" parent="." unique_id=417935079 node_paths=PackedStringArray("ui_manager")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_y4u07")
+level_1_uid = "uid://bqnk3g7luuys3"
+ui_manager = NodePath("..")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainMenu" unique_id=716936296]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="MainMenu/VBoxContainer" unique_id=650943184]
+custom_minimum_size = Vector2(500, 350)
+layout_mode = 2
+texture = ExtResource("3_cjuum")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="MainMenu/VBoxContainer" unique_id=581337562]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+text = "ORB MESS"
+label_settings = SubResource("LabelSettings_u0ya7")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Start" type="Button" parent="MainMenu/VBoxContainer" unique_id=1999890695]
+custom_minimum_size = Vector2(350, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 48
+text = "Start"
+
+[node name="Level Select" type="Button" parent="MainMenu/VBoxContainer" unique_id=1073960801]
+custom_minimum_size = Vector2(350, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 48
+text = "Level Select"
+
+[node name="Credits" type="Button" parent="MainMenu/VBoxContainer" unique_id=646624081]
+custom_minimum_size = Vector2(350, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 48
+text = "Credits"
+
+[node name="LevelSelect" type="Control" parent="." unique_id=24016373 node_paths=PackedStringArray("ui_manager", "grid")]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3_up22a")
+ui_manager = NodePath("..")
+grid = NodePath("VBoxContainer/PanelContainer/MarginContainer/GridContainer")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="LevelSelect" unique_id=1318983578]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Select Your Level" type="Label" parent="LevelSelect/VBoxContainer" unique_id=1067292847]
+layout_mode = 2
+text = "SELECT YOUR LEVEL"
+label_settings = SubResource("LabelSettings_dtglo")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PanelContainer" type="PanelContainer" parent="LevelSelect/VBoxContainer" unique_id=919329992]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="MarginContainer" type="MarginContainer" parent="LevelSelect/VBoxContainer/PanelContainer" unique_id=1894225108]
+layout_mode = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="GridContainer" type="GridContainer" parent="LevelSelect/VBoxContainer/PanelContainer/MarginContainer" unique_id=548332422]
+layout_mode = 2
+theme_override_constants/h_separation = 32
+theme_override_constants/v_separation = 32
+columns = 3
+
+[node name="Lv1" type="Button" parent="LevelSelect/VBoxContainer/PanelContainer/MarginContainer/GridContainer" unique_id=529023552]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Level 1"
+script = ExtResource("4_up22a")
+level_scene_uid = "uid://bqnk3g7luuys3"
+
+[node name="Lv2" type="Button" parent="LevelSelect/VBoxContainer/PanelContainer/MarginContainer/GridContainer" unique_id=1521834836]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Level 2"
+script = ExtResource("4_up22a")
+level_scene_uid = "uid://cnq24fnbnagvd"
+
+[node name="Lv3" type="Button" parent="LevelSelect/VBoxContainer/PanelContainer/MarginContainer/GridContainer" unique_id=1015180637]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Level 3"
+script = ExtResource("4_up22a")
+level_scene_uid = "uid://dx53gao7jdu0o"
+
+[node name="Lv4" type="Button" parent="LevelSelect/VBoxContainer/PanelContainer/MarginContainer/GridContainer" unique_id=569330427]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Level 4"
+script = ExtResource("4_up22a")
+level_scene_uid = "uid://dweh7y40w8rib"
+
+[node name="Lv5" type="Button" parent="LevelSelect/VBoxContainer/PanelContainer/MarginContainer/GridContainer" unique_id=1566998279]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Level 5"
+script = ExtResource("4_up22a")
+level_scene_uid = "uid://c0njfxmsy70mo"
+
+[node name="Lv6" type="Button" parent="LevelSelect/VBoxContainer/PanelContainer/MarginContainer/GridContainer" unique_id=1601938775]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+disabled = true
+text = "Soon..."
+
+[node name="CreditsScreen" type="Control" parent="." unique_id=1189949201]
+unique_name_in_owner = true
+visible = false
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CreditsScreen" unique_id=531178562]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="CreditsScreen/VBoxContainer" unique_id=1848174441]
+layout_mode = 2
+text = "CREDITS"
+label_settings = SubResource("LabelSettings_vv6hr")
+horizontal_alignment = 1
+
+[node name="GridContainer" type="GridContainer" parent="CreditsScreen/VBoxContainer" unique_id=998433947]
+layout_mode = 2
+theme_override_constants/h_separation = 112
+columns = 3
+
+[node name="Programmers" type="Label" parent="CreditsScreen/VBoxContainer/GridContainer" unique_id=1617261538]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 32
+text = "Programação:
+Ulisses
+Giovanni Teixeira​
+"
+
+[node name="Artistas" type="Label" parent="CreditsScreen/VBoxContainer/GridContainer" unique_id=974797403]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 32
+text = "Artistas:
+Djalma Andrade​
+Gabriel Souza​ 
+Pedro Miró​"
+
+[node name="Designers" type="Label" parent="CreditsScreen/VBoxContainer/GridContainer" unique_id=882712171]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 32
+text = "Design:
+Giovanni Teixeira​
+Djalma Andrade​
+Gabriel Souza"
+
+[node name="Misc" type="Control" parent="." unique_id=958756702]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+
+[node name="Back" type="Button" parent="Misc" unique_id=747066420]
+visible = false
+layout_mode = 1
+offset_right = 119.0
+offset_bottom = 75.0
+theme_override_font_sizes/font_size = 48
+text = "Back"
+
+[node name="Visual" type="Control" parent="." unique_id=1350566114]
+z_index = -10
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TextureRect" type="TextureRect" parent="Visual" unique_id=1190389696]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("6_qq1t5")
+expand_mode = 3
+stretch_mode = 5
+
+[connection signal="pressed" from="MainMenu/VBoxContainer/Start" to="MainMenu" method="_on_start_pressed"]
+[connection signal="pressed" from="MainMenu/VBoxContainer/Level Select" to="MainMenu" method="_on_level_select_pressed"]
+[connection signal="pressed" from="MainMenu/VBoxContainer/Credits" to="MainMenu" method="_on_credits_pressed"]
+[connection signal="pressed" from="Misc/Back" to="." method="back_button_pressed"]

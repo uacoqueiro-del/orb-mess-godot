@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c5bvy8kutcrjx"]
+
+[ext_resource type="Script" uid="uid://vpclglbofpdi" path="res://Scenes/Components/FSM/finite_state_machine.gd" id="1_6c0nw"]
+
+[node name="FSM" type="Node" unique_id=93944293]
+script = ExtResource("1_6c0nw")

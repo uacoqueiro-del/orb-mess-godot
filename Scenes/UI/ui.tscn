@@ -1,0 +1,121 @@
+[gd_scene format=3 uid="uid://c087n6cv66j01"]
+
+[ext_resource type="Script" path="res://Scenes/UI/ui.gd" id="1_ahcct"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_bdruc"]
+font_size = 64
+outline_size = 12
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Ui" type="Control" unique_id=1351292862]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_ahcct")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1131087790]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_top = 22
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_bottom = 22
+
+[node name="Label" type="Label" parent="MarginContainer" unique_id=982424207]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+label_settings = SubResource("LabelSettings_bdruc")
+
+[node name="MobileMode" type="CheckButton" parent="." unique_id=240319816]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 44.0
+offset_bottom = 24.0
+scale = Vector2(2.9752994, 2.9752994)
+
+[node name="MobileControls" type="Control" parent="." unique_id=955078248]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VirtualJoystick" type="VirtualJoystick" parent="MobileControls" unique_id=470468790]
+layout_mode = 0
+offset_left = 89.0
+offset_top = 595.0
+offset_right = 129.0
+offset_bottom = 635.0
+action_left = &"A"
+action_right = &"D"
+action_up = &"W"
+action_down = &"S"
+
+[node name="JoystickContainer" type="MarginContainer" parent="MobileControls" unique_id=1363854089]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="JoyStickGrid" type="GridContainer" parent="MobileControls/JoystickContainer" unique_id=2035124148]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+columns = 3
+
+[node name="FL" type="Button" parent="MobileControls/JoystickContainer/JoyStickGrid" unique_id=26950685]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+
+[node name="Front" type="Button" parent="MobileControls/JoystickContainer/JoyStickGrid" unique_id=1228978696]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+
+[node name="FR" type="Button" parent="MobileControls/JoystickContainer/JoyStickGrid" unique_id=1603464547]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+
+[node name="Left" type="Button" parent="MobileControls/JoystickContainer/JoyStickGrid" unique_id=35962655]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+
+[node name="Empty" type="Button" parent="MobileControls/JoystickContainer/JoyStickGrid" unique_id=546115783]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+disabled = true
+
+[node name="Right" type="Button" parent="MobileControls/JoystickContainer/JoyStickGrid" unique_id=1361364183]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+
+[node name="BL" type="Button" parent="MobileControls/JoystickContainer/JoyStickGrid" unique_id=446193092]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+
+[node name="Back" type="Button" parent="MobileControls/JoystickContainer/JoyStickGrid" unique_id=889592229]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+
+[node name="BR" type="Button" parent="MobileControls/JoystickContainer/JoyStickGrid" unique_id=1501698167]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+
+[connection signal="toggled" from="MobileMode" to="." method="_on_mobile_mode_toggled"]

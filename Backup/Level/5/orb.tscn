@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Scenes/Structures/Altar/altar.tscn" id="1_y3eub"]
+
+[node name="OrbAreas" type="Node3D" unique_id=727554599]
+
+[node name="OrbArea1" parent="." unique_id=225865121 node_paths=PackedStringArray("connected_structure") instance=ExtResource("1_y3eub")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.514214, 1.511864, 3.6486604)
+connected_structure = NodePath("")
+
+[node name="OrbArea4" parent="." unique_id=228134347 node_paths=PackedStringArray("connected_structure") instance=ExtResource("1_y3eub")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.514214, 1.511864, -2.8960707)
+connected_structure = NodePath("")
+
+[node name="OrbArea3" parent="." unique_id=1275317964 node_paths=PackedStringArray("connected_structure") instance=ExtResource("1_y3eub")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.553207, 1.511864, 9.858526)
+connected_structure = NodePath("")
+
+[node name="OrbArea6" parent="." unique_id=1543563746 node_paths=PackedStringArray("connected_structure") instance=ExtResource("1_y3eub")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.49235678, 1.4942572, 6.4148808)
+connected_structure = NodePath("")
+
+[node name="OrbArea7" parent="." unique_id=1727452114 node_paths=PackedStringArray("connected_structure") instance=ExtResource("1_y3eub")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3639355, 1.1707764, -4.014928)
+connected_structure = NodePath("")

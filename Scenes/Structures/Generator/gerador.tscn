@@ -1,0 +1,106 @@
+[gd_scene format=3 uid="uid://hbytywji4ik6"]
+
+[ext_resource type="Script" uid="uid://dj76xmuvkj2lb" path="res://Scenes/Structures/Generator/gerador.gd" id="1_i4wb4"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_u0ya7"]
+viewport_path = NodePath("Visual/Biilboard/SubViewport")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i4wb4"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.17, 0.17, 0.17, 0.8745098)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nh16c"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0, 1, 0.0666666, 0.6431373)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+corner_detail = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dtglo"]
+albedo_color = Color(0.51, 0.51, 0.51, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_u0ya7"]
+material = SubResource("StandardMaterial3D_dtglo")
+size = Vector3(1, 1, 0.75)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i4wb4"]
+resource_local_to_scene = true
+shading_mode = 0
+albedo_color = Color(1, 0, 0, 1)
+grow_amount = 0.1
+
+[sub_resource type="SphereMesh" id="SphereMesh_u0ya7"]
+resource_local_to_scene = true
+material = SubResource("StandardMaterial3D_i4wb4")
+radius = 0.25
+height = 0.5
+radial_segments = 32
+rings = 16
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_u0ya7"]
+radius = 1.5
+
+[node name="Generator" type="Node3D" unique_id=1944407600]
+script = ExtResource("1_i4wb4")
+consume_rate = 2.5
+current_state = null
+
+[node name="Visual" type="Node3D" parent="." unique_id=340546404]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+
+[node name="Biilboard" type="Sprite3D" parent="Visual" unique_id=1834043008]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5297401, 0)
+billboard = 1
+texture = SubResource("ViewportTexture_u0ya7")
+
+[node name="SubViewport" type="SubViewport" parent="Visual/Biilboard" unique_id=1695470770]
+transparent_bg = true
+
+[node name="ProgressBar" type="ProgressBar" parent="Visual/Biilboard/SubViewport" unique_id=92563607]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 30)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -2.0
+offset_top = -13.5
+offset_right = 2.0
+offset_bottom = 13.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/background = SubResource("StyleBoxFlat_i4wb4")
+theme_override_styles/fill = SubResource("StyleBoxFlat_nh16c")
+max_value = 1.0
+
+[node name="Body" type="MeshInstance3D" parent="Visual" unique_id=1511356110]
+mesh = SubResource("BoxMesh_u0ya7")
+
+[node name="Light" type="MeshInstance3D" parent="Visual" unique_id=675266980]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+mesh = SubResource("SphereMesh_u0ya7")
+
+[node name="Detec" type="Area3D" parent="Visual" unique_id=1804269067]
+unique_name_in_owner = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Visual/Detec" unique_id=994342274]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("SphereShape3D_u0ya7")
+debug_color = Color(0, 0.85000014, 1, 0.7921569)

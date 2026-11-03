@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://c17wdaea3dpf6"]
+
+[ext_resource type="Script" uid="uid://gscdjrlh07gf" path="res://Scenes/UI/selection_menu_ui.gd" id="1_fofc6"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_u0ya7"]
+font_size = 98
+outline_size = 28
+outline_color = Color(0.18, 0.18, 0.18, 1)
+
+[node name="SelectionMenuUi" type="CanvasLayer" unique_id=637315559 node_paths=PackedStringArray("title", "menu_button", "win_lose_button")]
+process_mode = 3
+script = ExtResource("1_fofc6")
+title = NodePath("UI/VBoxContainer/Title")
+menu_button = NodePath("UI/VBoxContainer/HBoxContainer/Menu")
+win_lose_button = NodePath("UI/VBoxContainer/HBoxContainer/ContinueRestart")
+
+[node name="UI" type="Control" parent="." unique_id=859160429]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI" unique_id=1390871637]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -368.5
+offset_top = -106.5
+offset_right = 368.5
+offset_bottom = 106.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 48
+
+[node name="Title" type="Label" parent="UI/VBoxContainer" unique_id=2000136503]
+layout_mode = 2
+text = "YOU WIN/LOSE!"
+label_settings = SubResource("LabelSettings_u0ya7")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/VBoxContainer" unique_id=1435331927]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 38
+alignment = 1
+
+[node name="Menu" type="Button" parent="UI/VBoxContainer/HBoxContainer" unique_id=1340019575]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Menu"
+
+[node name="ContinueRestart" type="Button" parent="UI/VBoxContainer/HBoxContainer" unique_id=154620574]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Continue/Restart"

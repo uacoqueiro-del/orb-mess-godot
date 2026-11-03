@@ -1,0 +1,14 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dqq0l7dxrwbev"]
+
+[ext_resource type="Texture2D" uid="uid://dei3riw2gtoy5" path="res://Assets/Textures/dark_rock_ao_4k.jpg" id="1_3tnn5"]
+[ext_resource type="Texture2D" uid="uid://v1bh8naq20lc" path="res://Assets/Textures/dark_rock_normal_opengl.png" id="2_tpjuq"]
+
+[resource]
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+albedo_color = Color(0.23, 0.23, 0.23, 1)
+albedo_texture = ExtResource("1_3tnn5")
+albedo_texture_force_srgb = true
+normal_texture = ExtResource("2_tpjuq")
+uv1_scale = Vector3(0.2, 0.2, 0.2)
+uv1_triplanar = true

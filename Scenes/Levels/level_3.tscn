@@ -1,0 +1,138 @@
+[gd_scene format=3 uid="uid://bf22rjn14oeky"]
+
+[ext_resource type="Script" uid="uid://whfttyopcx1v" path="res://Scenes/Levels/level_scene.gd" id="1_sy7oa"]
+[ext_resource type="PackedScene" uid="uid://cipni70exchc6" path="res://Scenes/Levels/level_4.tscn" id="2_md4x4"]
+[ext_resource type="PackedScene" uid="uid://c8loi7d8brhpa" path="res://Scenes/Entity/Player/player.tscn" id="2_rc141"]
+[ext_resource type="PackedScene" uid="uid://5511vypscht8" path="res://Scenes/Structures/Bridge/bridge.tscn" id="2_yy6i0"]
+[ext_resource type="PackedScene" uid="uid://debrkshsctau0" path="res://Scenes/Structures/Wall/wall.tscn" id="3_167vu"]
+[ext_resource type="PackedScene" uid="uid://c7078np1a3tfe" path="res://Resources/Areas/Kill/area_kill.tscn" id="3_yy6i0"]
+[ext_resource type="PackedScene" uid="uid://587xpfpq0t0r" path="res://Resources/Areas/Win/area_win.tscn" id="4_167vu"]
+[ext_resource type="PackedScene" uid="uid://d2wfvyra6q6jg" path="res://Scenes/Structures/Colune/colune.tscn" id="4_x1k1j"]
+[ext_resource type="PackedScene" uid="uid://dn4ax1cp4jjte" path="res://Scenes/Structures/Altar/altar.tscn" id="7_167vu"]
+[ext_resource type="PackedScene" uid="uid://cb3ldscq7hw2y" path="res://Scripts/OrbLose/orb_lose_system.tscn" id="8_x1k1j"]
+[ext_resource type="PackedScene" uid="uid://dds5s5jx5lt6p" path="res://Scenes/Structures/Key/key_place.tscn" id="9_4ahh4"]
+[ext_resource type="PackedScene" uid="uid://ctbrge51vf3dm" path="res://Scenes/Structures/Door/door.tscn" id="10_dl55b"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_xgxfi"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_b2ers"]
+sky_material = SubResource("ProceduralSkyMaterial_xgxfi")
+
+[sub_resource type="Environment" id="Environment_5f3p6"]
+background_mode = 2
+sky = SubResource("Sky_b2ers")
+glow_enabled = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_167vu"]
+size = Vector3(100, 1, 100)
+
+[node name="Level3" type="Node3D" unique_id=1877316007]
+script = ExtResource("1_sy7oa")
+continue_scene = ExtResource("2_md4x4")
+
+[node name="OrbLoseSystem" parent="." unique_id=90287258 instance=ExtResource("8_x1k1j")]
+countdown_lose_timer = 10
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1025953361]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=978466471]
+environment = SubResource("Environment_5f3p6")
+
+[node name="Player" parent="." unique_id=1400774147 instance=ExtResource("2_rc141")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 14)
+acel = 20.0
+elements_inventory = Dictionary[int, int]({
+1: 0,
+2: 0,
+3: 3,
+4: 0
+})
+
+[node name="Map" type="Node3D" parent="." unique_id=559217166]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 17)
+
+[node name="Floor" type="CSGBox3D" parent="Map" unique_id=1260222287]
+use_collision = true
+size = Vector3(11, 1, 11)
+
+[node name="Floor4" type="CSGBox3D" parent="Map" unique_id=986800474]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 1)
+use_collision = true
+size = Vector3(5, 1, 5)
+
+[node name="Floor2" type="CSGBox3D" parent="Map" unique_id=488237484]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -16)
+use_collision = true
+size = Vector3(5, 1, 21)
+
+[node name="Floor6" type="CSGBox3D" parent="Map" unique_id=1438505983]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 2, -23)
+use_collision = true
+size = Vector3(5, 5, 15)
+
+[node name="Floor7" type="CSGBox3D" parent="Map" unique_id=476627596]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 6, -16)
+use_collision = true
+size = Vector3(5, 3, 1)
+
+[node name="Floor5" type="CSGBox3D" parent="Map" unique_id=1718414955]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0, -23.5)
+use_collision = true
+size = Vector3(8, 1, 6)
+
+[node name="Floor8" type="CSGBox3D" parent="Map" unique_id=986651780]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, -17)
+use_collision = true
+size = Vector3(7, 1, 3)
+
+[node name="Floor3" type="CSGBox3D" parent="Map" unique_id=1407678625]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 8, -28.5)
+use_collision = true
+size = Vector3(5, 7, 4)
+
+[node name="Bridge" parent="Map" unique_id=263554299 instance=ExtResource("2_yy6i0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -11)
+distance = 10
+width = 5
+
+[node name="Wall" parent="Map" unique_id=327320984 instance=ExtResource("3_167vu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -16)
+wall_x = 5.0
+
+[node name="Colune" parent="Map" unique_id=1425063179 instance=ExtResource("4_x1k1j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 4.456264, -26)
+size = Vector3(2, 7, 2)
+
+[node name="AreaWin" parent="Map" unique_id=1745516170 instance=ExtResource("4_167vu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 1, -17)
+
+[node name="AreaKill" parent="Map" unique_id=1313018948 instance=ExtResource("3_yy6i0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.5, -17)
+
+[node name="CollisionShape3D" parent="Map/AreaKill" index="0" unique_id=717532607]
+shape = SubResource("BoxShape3D_167vu")
+
+[node name="OrbArea" parent="Map" unique_id=225865121 node_paths=PackedStringArray("connected_structure") instance=ExtResource("7_167vu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 2, 1)
+connected_structure = NodePath("../Bridge")
+
+[node name="OrbArea2" parent="Map" unique_id=1250905782 node_paths=PackedStringArray("connected_structure") instance=ExtResource("7_167vu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -12)
+connected_structure = NodePath("../Wall")
+
+[node name="OrbArea3" parent="Map" unique_id=1304053376 node_paths=PackedStringArray("connected_structure") instance=ExtResource("7_167vu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 6, -23)
+connected_structure = NodePath("../Colune")
+
+[node name="KeyPlace" parent="." unique_id=835630597 instance=ExtResource("9_4ahh4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 11.5, -12)
+
+[node name="Door" parent="." unique_id=109811425 instance=ExtResource("10_dl55b")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 13, 0.5, 0)
+keys_needed = 1
+
+[editable path="Map/AreaKill"]
