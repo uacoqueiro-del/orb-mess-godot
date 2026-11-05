@@ -17,14 +17,15 @@ size = Vector3(100, 1, 100)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 17)
 
 [node name="Floor" type="CSGBox3D" parent="." unique_id=1376066390]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
 use_collision = true
-size = Vector3(11, 1, 11)
+size = Vector3(5, 1, 9)
 material = ExtResource("1_5m4nk")
 
 [node name="Floor4" type="CSGBox3D" parent="." unique_id=1145720378]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0, 1)
 use_collision = true
-size = Vector3(5, 1, 5)
+size = Vector3(8, 1, 5)
 material = ExtResource("1_5m4nk")
 
 [node name="Floor2" type="CSGBox3D" parent="." unique_id=235389840]
@@ -52,7 +53,7 @@ size = Vector3(8, 1, 6)
 material = ExtResource("1_5m4nk")
 
 [node name="Floor8" type="CSGBox3D" parent="." unique_id=1147844700]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, -17)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, 1)
 use_collision = true
 size = Vector3(7, 1, 3)
 material = ExtResource("1_5m4nk")
@@ -77,7 +78,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 4.456264, -26)
 size = Vector3(2, 7, 2)
 
 [node name="AreaWin" parent="." unique_id=1745516170 instance=ExtResource("4_ud676")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 1, -17)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 1, 1)
 
 [node name="AreaKill" parent="." unique_id=1529081169 instance=ExtResource("5_6f7pb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.5, -17)
@@ -86,7 +87,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.5, -17)
 shape = SubResource("BoxShape3D_167vu")
 
 [node name="OrbArea" parent="." unique_id=225865121 node_paths=PackedStringArray("connected_structure") instance=ExtResource("6_bhm4d")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 2, 1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 2, 0.12987518)
 connected_structure = NodePath("../Bridge")
 
 [node name="OrbArea2" parent="." unique_id=475529912 node_paths=PackedStringArray("connected_structure") instance=ExtResource("6_bhm4d")]
@@ -101,7 +102,7 @@ connected_structure = NodePath("../Colune")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.013538, 11.625, -28.665915)
 
 [node name="Door" parent="." unique_id=109811425 instance=ExtResource("8_5m4nk")]
-transform = Transform3D(-0.027546901, 0, 0.9996206, 0, 1, 0, -0.9996206, 0, -0.027546901, 13.349478, 0.5227668, -16.9511)
+transform = Transform3D(-0.027546901, 0, 0.9996206, 0, 1, 0, -0.9996206, 0, -0.027546901, 13.349478, 0.5227668, 1.0489006)
 keys_needed = 1
 
 [editable path="AreaKill"]

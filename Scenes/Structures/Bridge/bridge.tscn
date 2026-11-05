@@ -37,7 +37,7 @@ albedo_color = Color(0.030000044, 0.6, 0, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_yex4w"]
 material = SubResource("StandardMaterial3D_u3kbb")
-size = Vector3(2, 0.5, 9)
+size = Vector3(5, 0.5, 19)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_u3kbb"]
 resource_local_to_scene = true
@@ -220,9 +220,8 @@ plant_mesh = NodePath("../../Elements/Plant/PlantMesh")
 plant_collision = NodePath("../../Elements/Plant/PlantMesh/StaticBody3D/PlantCollision")
 metadata/_custom_type_script = "uid://cwk4pwboxwsj7"
 
-[node name="Fire" type="Node" parent="FSM" unique_id=284554754 node_paths=PackedStringArray("fire_vfx", "fire_mesh")]
+[node name="Fire" type="Node" parent="FSM" unique_id=284554754 node_paths=PackedStringArray("fire_mesh")]
 script = ExtResource("5_pgfha")
-fire_vfx = NodePath("../../Elements/Fire/FireVFX")
 fire_mesh = NodePath("../../Elements/Fire/FireMesh")
 metadata/_custom_type_script = "uid://cwk4pwboxwsj7"
 
@@ -293,6 +292,7 @@ disabled = true
 [node name="FireVFX" type="GPUParticles3D" parent="Elements/Fire" unique_id=2065835984]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78929996, 0)
+visible = false
 gi_mode = 0
 emitting = false
 amount = 128
@@ -336,6 +336,7 @@ emitting = false
 amount = 128
 lifetime = 0.6
 fixed_fps = 60
+visibility_aabb = AABB(-8, -8, -8, 16, 16, 16)
 process_material = SubResource("ParticleProcessMaterial_u3kbb")
 draw_pass_1 = SubResource("SphereMesh_i7m8e")
 

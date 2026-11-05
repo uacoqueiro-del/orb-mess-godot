@@ -223,9 +223,6 @@ script = ExtResource("1_wpwoo")
 plant_ray_cast_node = NodePath("Pivot/PlantRayCasts")
 ground_ray = NodePath("Pivot/RayGround")
 selection_element_ui = NodePath("CanvasLayer/UI/MarginContainer/SelectionElement")
-speed = 4.0
-acel = 12.0
-dcel = 20.0
 
 [node name="Collision" type="CollisionShape3D" parent="." unique_id=340804206]
 shape = SubResource("CapsuleShape3D_u0ya7")
