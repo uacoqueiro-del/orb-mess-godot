@@ -27,19 +27,26 @@ func get_player():
 
 func connect_signals():
 	if player:
-		player.on_elements_inventory_changed.connect(player_orb_changed)
+		player.on_keys_changed.connect(player_key_changed)
+		#player.on_elements_inventory_changed.connect(player_orb_changed)
 	Global.on_state_changed.connect(game_state_changed)
 
 func game_state_changed(state:Global.GAME_STATE):
 	pass
 
-func player_orb_changed():
-	var total := 0
-	for element_type in player.elements_inventory:
-		var amount = player.elements_inventory.get(element_type)
-		total += amount
-	if total <= 0:
+func player_key_changed():
+	var total = get_tree().get_nodes_in_group("Key").size()
+	var current = player.keys
+	if current == total:
 		start_losing_countdown()
+
+#func player_orb_changed():
+	#var total := 0
+	#for element_type in player.elements_inventory:
+		#var amount = player.elements_inventory.get(element_type)
+		#total += amount
+	#if total <= 0:
+		#start_losing_countdown()
 
 func start_losing_countdown():
 	if player_orb_state == PLAYER_ORB_STATE.NoOrbs: return

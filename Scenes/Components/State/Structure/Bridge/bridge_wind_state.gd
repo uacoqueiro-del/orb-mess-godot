@@ -12,8 +12,9 @@ func enter():
 		wind_vfx.emitting = true
 	if wind_area:
 		wind_area.collision.disabled = false
-	await get_tree().create_timer(5+bridge.distance/2).timeout
-	get_parent().change_state_by_element(Global.ELEMENTAL_STATE.Default)
+	if not bridge.remnant_element == Global.ELEMENTAL_STATE.Wind:
+		await get_tree().create_timer(5+bridge.distance/2).timeout
+		get_parent().change_state_by_element(Global.ELEMENTAL_STATE.Default)
 	
 func exit():
 	if wind_vfx:

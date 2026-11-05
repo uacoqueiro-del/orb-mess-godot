@@ -4,10 +4,6 @@ extends CharacterBody3D
 @export var plant_ray_cast_node:Node3D
 @export var ground_ray:RayCast3D
 @export var selection_element_ui:Control
-@export var speed:= 10.0
-@export var acel:= 50.0
-@export var dcel:= 50.0
-
 @onready var animation_player: AnimationPlayer = %AnimationPlayer
 
 @export var elements_inventory:Dictionary[Global.ELEMENTAL_STATE,int] = {
@@ -16,6 +12,10 @@ extends CharacterBody3D
 	Global.ELEMENTAL_STATE.Water: 1,
 	Global.ELEMENTAL_STATE.Wind: 1,
 }
+
+const speed:= 250.0
+const water_impulse:= 375.0
+const lava_impulse:= 450.0
 
 signal on_keys_changed
 signal on_elements_inventory_changed
@@ -67,18 +67,12 @@ func _physics_process(delta: float) -> void:
 
 func moviment_logic(delta:float):
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
-	
-	if Global.game_state == Global.GAME_STATE.Default:
-		if direction:
-			velocity.x = move_toward(velocity.x, direction.x * speed, acel * delta) 
-			velocity.z = move_toward(velocity.z, direction.z * speed, acel * delta)
-				
-		else:
-			velocity.x = move_toward(velocity.x, 0, dcel * delta)
-			velocity.z = move_toward(velocity.z, 0, dcel * delta)
+	if Global.game_state == Global.GAME_STATE.Default and direction:
+		velocity.x = direction.x * speed * delta
+		velocity.z = direction.z * speed * delta
 	else:
-		velocity.x = move_toward(velocity.x, 0, dcel * delta)
-		velocity.z = move_toward(velocity.z, 0, dcel * delta)
+		velocity.x = 0
+		velocity.z = 0
 
 func gravity_logic(delta:float):
 	if not is_colliding_with_vine:
@@ -94,20 +88,23 @@ func gravity_logic(delta:float):
 func detec_ground(delta:float):
 	if ground_ray.is_colliding():
 		var collider = ground_ray.get_collider() as Node3D
-		var groups := collider.get_groups()
-		if groups.has('Water'):
-			if collider is WaterLogic:
-				water_force = collider.direction.normalized() * collider.force * delta
-				velocity += water_force * .7
-			else:
-				water_force = Vector3.ZERO
-		if groups.has('Lava'):
+		if collider.is_in_group('Water'):
+			water_force = water_force.move_toward(collider.direction.normalized() * water_impulse * delta,water_impulse * delta * .1)
+			velocity += water_force
+		elif collider.is_in_group('Lava'):
 			if touched_lava and not touched_lava_iframe:
 				Global.lose()
 			else:
 				touched_lava_iframe = true
 				touched_lava = true
-				velocity.y += 300 * delta
+				velocity.y += lava_impulse * delta
+		else:
+			water_force = water_force.move_toward(Vector3.ZERO,water_impulse * delta * .05)
+			velocity += water_force
+	else:
+		water_force = water_force.move_toward(Vector3.ZERO,water_impulse * delta * .05)
+		velocity += water_force
+
 
 func detec_plant_vine():
 	for ray in all_plant_ray_cast:

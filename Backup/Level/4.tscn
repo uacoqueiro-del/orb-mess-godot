@@ -13,7 +13,7 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_jv26f"]
 size = Vector3(100, 1, 100)
 
-[node name="Map" type="Node3D" unique_id=155997113]
+[node name="Map2" type="Node3D" unique_id=155997113]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 17)
 
 [node name="Floor" type="CSGBox3D" parent="." unique_id=1260969854]
@@ -63,6 +63,7 @@ wall_x = 5.0
 [node name="Colune" parent="." unique_id=1425063179 instance=ExtResource("3_g2r4b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45626402, -45)
 size = Vector3(2, 7, 2)
+remnant_element = 4
 
 [node name="AreaWin" parent="." unique_id=1745516170 instance=ExtResource("4_kra1f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 1, -4)

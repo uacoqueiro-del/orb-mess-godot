@@ -23,7 +23,6 @@ continue_scene_uid = "uid://c0njfxmsy70mo"
 
 [node name="OrbLoseSystem" type="Node" parent="." unique_id=2142662775]
 script = ExtResource("3_upucf")
-countdown_lose_timer = 10
 metadata/_custom_type_script = "uid://cen05ljtjv0dk"
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1138419748]
