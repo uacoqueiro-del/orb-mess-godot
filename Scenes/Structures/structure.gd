@@ -36,14 +36,11 @@ func update_remnant_element() -> void:
 			remnant_sprite.hide()
 		Global.ELEMENTAL_STATE.Plant:
 			remnant_sprite.show()
-			remnant_sprite.modulate = Global.ELEMENT_COLOR.Plant
 		Global.ELEMENTAL_STATE.Fire:
 			remnant_sprite.show()
-			remnant_sprite.modulate = Global.ELEMENT_COLOR.Fire
 		Global.ELEMENTAL_STATE.Water:
 			remnant_sprite.show()
-			remnant_sprite.modulate = Global.ELEMENT_COLOR.Water
 		Global.ELEMENTAL_STATE.Wind:
 			remnant_sprite.show()
-			remnant_sprite.modulate = Global.ELEMENT_COLOR.Wind
-	remnant_sprite.modulate.a = .6
+	remnant_sprite.texture = Global.get_texture_by_element(remnant_element)
+	remnant_sprite.modulate.a = .8

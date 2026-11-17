@@ -59,14 +59,18 @@ func start_losing_countdown():
 		await countdown_ui.tree_entered
 	countdown_ui.set_timer_label(countdown_lose_timer,0.0)
 	for i in countdown_lose_timer:
-		if Global.game_state == Global.GAME_STATE.Win or Global.game_state == Global.GAME_STATE.Lose: return
+		if Global.game_state == Global.GAME_STATE.Win or Global.game_state == Global.GAME_STATE.Lose:
+			countdown_ui.set_audio(false)
+			return
 		var current_countdown = abs(i-countdown_lose_timer)
 		var countdown_value = float(current_countdown)/float(countdown_lose_timer)
 		countdown_ui.timer_label.text = str(current_countdown)
 		countdown_ui.set_timer_label(current_countdown,countdown_value)
 		countdown_ui.play_pulse_animation()
 		await get_tree().create_timer(1).timeout
-	if Global.game_state == Global.GAME_STATE.Win or Global.game_state == Global.GAME_STATE.Lose: return
+	if Global.game_state == Global.GAME_STATE.Win or Global.game_state == Global.GAME_STATE.Lose: 
+		countdown_ui.set_audio(false)
+		return
 	countdown_ui.set_timer_label(0,0)
 	Global.lose()
 	

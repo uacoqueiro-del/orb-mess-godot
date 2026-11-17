@@ -2,8 +2,12 @@
 
 [ext_resource type="Script" uid="uid://dga1pjhgtue1o" path="res://Scenes/Entity/Player/player.gd" id="1_wpwoo"]
 [ext_resource type="Script" uid="uid://bdpq2uqj65pq1" path="res://Scenes/Entity/Player/player_ui.gd" id="2_2go01"]
-[ext_resource type="Texture2D" uid="uid://du2xawhdq6www" path="res://Assets/icon.svg" id="2_i5q2c"]
+[ext_resource type="PackedScene" uid="uid://dskxk57y1el8k" path="res://Assets/Player_OrbMess.glb" id="2_iaii1"]
+[ext_resource type="Texture2D" uid="uid://cb22esfglcnl4" path="res://Assets/Plant Orb.png" id="3_gxo5a"]
 [ext_resource type="Script" uid="uid://bahngsajofdts" path="res://Scenes/UI/element_button.gd" id="4_10twy"]
+[ext_resource type="Texture2D" uid="uid://nbp3epk8jsen" path="res://Assets/Fire orb.png" id="5_iaii1"]
+[ext_resource type="Texture2D" uid="uid://b3rw3x1kuxieo" path="res://Assets/Water Orb.png" id="6_2du46"]
+[ext_resource type="Texture2D" uid="uid://dfq7k2fgncqpf" path="res://Assets/Wind Orb.png" id="7_078to"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_u0ya7"]
 
@@ -97,6 +101,117 @@ corner_radius_top_right = 3
 corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iaii1"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.101960786, 0.101960786, 0.101960786, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="LabelSettings" id="LabelSettings_wt34f"]
+font_size = 32
+font_color = Color(1, 1, 0.6509804, 1)
+
+[sub_resource type="Animation" id="Animation_2du46"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("UI/Tutorial/Label:visible_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("UI/Tutorial:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_078to"]
+resource_name = "start"
+length = 10.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("UI/Tutorial/Label:visible_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("UI/Tutorial:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 5, 9.933333),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("UI/Tutorial")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 10),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"show"
+}, {
+"args": [],
+"method": &"hide"
+}]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("..")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 5),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [false],
+"method": &"set_move"
+}, {
+"args": [true],
+"method": &"set_move"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4osmd"]
+_data = {
+&"RESET": SubResource("Animation_2du46"),
+&"start": SubResource("Animation_078to")
+}
 
 [sub_resource type="Animation" id="Animation_i5q2c"]
 length = 0.001
@@ -214,15 +329,17 @@ _data = {
 &"win": SubResource("Animation_10twy")
 }
 
-[node name="Player" type="CharacterBody3D" unique_id=1400774147 node_paths=PackedStringArray("plant_ray_cast_node", "ground_ray", "selection_element_ui") groups=["Player"]]
+[node name="Player" type="CharacterBody3D" unique_id=1400774147 node_paths=PackedStringArray("plant_ray_cast_node", "model_pivot", "ground_ray", "selection_element_ui", "ui_animation") groups=["Player"]]
 collision_layer = 3
 collision_mask = 3
 floor_constant_speed = true
 floor_max_angle = 1.394518
 script = ExtResource("1_wpwoo")
 plant_ray_cast_node = NodePath("Pivot/PlantRayCasts")
+model_pivot = NodePath("Pivot/Player_OrbMess")
 ground_ray = NodePath("Pivot/RayGround")
 selection_element_ui = NodePath("CanvasLayer/UI/MarginContainer/SelectionElement")
+ui_animation = NodePath("CanvasLayer/UiAnimation")
 
 [node name="Collision" type="CollisionShape3D" parent="." unique_id=340804206]
 shape = SubResource("CapsuleShape3D_u0ya7")
@@ -238,7 +355,11 @@ collision_mask = 2
 debug_shape_custom_color = Color(1, 1, 1, 1)
 debug_shape_thickness = 5
 
+[node name="Player_OrbMess" parent="Pivot" unique_id=1520788309 instance=ExtResource("2_iaii1")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0.13892305, 0)
+
 [node name="Model" type="Node3D" parent="Pivot" unique_id=833943891]
+visible = false
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Pivot/Model" unique_id=83420008]
 mesh = SubResource("CapsuleMesh_u0ya7")
@@ -371,13 +492,12 @@ theme_override_constants/separation = 12
 alignment = 1
 
 [node name="Plant" type="Button" parent="CanvasLayer/UI/MarginContainer/SelectionElement" unique_id=1074749552]
-self_modulate = Color(0, 1, 0.13333344, 1)
 custom_minimum_size = Vector2(110, 110)
 layout_mode = 2
 focus_mode = 0
 focus_behavior_recursive = 1
 mouse_default_cursor_shape = 2
-icon = ExtResource("2_i5q2c")
+icon = ExtResource("3_gxo5a")
 flat = true
 icon_alignment = 1
 expand_icon = true
@@ -396,13 +516,12 @@ label_settings = SubResource("LabelSettings_u0ya7")
 vertical_alignment = 2
 
 [node name="Fire" type="Button" parent="CanvasLayer/UI/MarginContainer/SelectionElement" unique_id=288283037]
-self_modulate = Color(1, 0.25, 0, 1)
 custom_minimum_size = Vector2(110, 110)
 layout_mode = 2
 focus_mode = 0
 focus_behavior_recursive = 1
 mouse_default_cursor_shape = 2
-icon = ExtResource("2_i5q2c")
+icon = ExtResource("5_iaii1")
 flat = true
 icon_alignment = 1
 expand_icon = true
@@ -421,13 +540,12 @@ label_settings = SubResource("LabelSettings_u0ya7")
 vertical_alignment = 2
 
 [node name="Water" type="Button" parent="CanvasLayer/UI/MarginContainer/SelectionElement" unique_id=764596883]
-self_modulate = Color(0, 0.3833332, 1, 1)
 custom_minimum_size = Vector2(110, 110)
 layout_mode = 2
 focus_mode = 0
 focus_behavior_recursive = 1
 mouse_default_cursor_shape = 2
-icon = ExtResource("2_i5q2c")
+icon = ExtResource("6_2du46")
 flat = true
 icon_alignment = 1
 expand_icon = true
@@ -446,13 +564,12 @@ label_settings = SubResource("LabelSettings_u0ya7")
 vertical_alignment = 2
 
 [node name="Wind" type="Button" parent="CanvasLayer/UI/MarginContainer/SelectionElement" unique_id=1713087747]
-self_modulate = Color(0.48, 0.48, 0.48, 1)
 custom_minimum_size = Vector2(110, 110)
 layout_mode = 2
 focus_mode = 0
 focus_behavior_recursive = 1
 mouse_default_cursor_shape = 2
-icon = ExtResource("2_i5q2c")
+icon = ExtResource("7_078to")
 flat = true
 icon_alignment = 1
 expand_icon = true
@@ -524,8 +641,38 @@ action_right = &"D"
 action_up = &"W"
 action_down = &"S"
 
+[node name="Tutorial" type="PanelContainer" parent="CanvasLayer/UI" unique_id=653729446]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_behavior_recursive = 1
+mouse_filter = 2
+mouse_behavior_recursive = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_iaii1")
+
+[node name="Label" type="Label" parent="CanvasLayer/UI/Tutorial" unique_id=1772230170]
+layout_mode = 2
+size_flags_horizontal = 4
+focus_behavior_recursive = 1
+mouse_behavior_recursive = 1
+text = "Use your elemental orbs to pass through the structures
+ and collect all the relics to unlock access to the gate,
+ allowing you to reach the portal!"
+label_settings = SubResource("LabelSettings_wt34f")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="UiAnimation" type="AnimationPlayer" parent="CanvasLayer" unique_id=236896029]
+libraries/ = SubResource("AnimationLibrary_4osmd")
+
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1576811025]
 unique_name_in_owner = true
 libraries/ = SubResource("AnimationLibrary_10twy")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=313284414]
 
 [connection signal="toggled" from="CanvasLayer/UI/MarginContainer/MobileMode" to="CanvasLayer/UI" method="_on_mobile_mode_toggled"]

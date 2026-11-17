@@ -37,7 +37,7 @@ albedo_color = Color(0.030000044, 0.6, 0, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_yex4w"]
 material = SubResource("StandardMaterial3D_u3kbb")
-size = Vector3(5, 0.5, 19)
+size = Vector3(5, 0.5, 11)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_u3kbb"]
 resource_local_to_scene = true
@@ -242,6 +242,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.49562, 0)
 visible = false
 cast_shadow = 0
 modulate = Color(0.478, 0.478, 0.478, 0.6)
+pixel_size = 0.005
 billboard = 1
 double_sided = false
 texture = ExtResource("8_8rbo4")
@@ -348,5 +349,7 @@ force = 125.0
 [node name="Collision" parent="Elements/Wind/KnockArea" index="0" unique_id=1801022545]
 shape = SubResource("BoxShape3D_8rbo4")
 disabled = true
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=643455218]
 
 [editable path="Elements/Wind/KnockArea"]

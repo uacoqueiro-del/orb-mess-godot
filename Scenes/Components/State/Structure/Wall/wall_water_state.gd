@@ -4,6 +4,7 @@ extends WallDefaultState
 
 @export var water_vfx:GPUParticles3D
 @export var water_area:KnockArea
+var audio = null
 
 func enter():
 	if water_area:

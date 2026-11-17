@@ -7,6 +7,7 @@ extends WallDefaultState
 #@export var fire_vfxs:Array[GPUParticles3D] = []
 
 func enter():
+	SoundSystem.play_global_sound(SoundSystem.SOUND_ID.FireExplosion,-30,1.2)
 	fsm.can_change_state = false
 	if wall_mesh:
 		wall_mesh.use_collision = false
