@@ -9,6 +9,7 @@ extends ColuneDefaultState
 @export var ramp_mesh:CSGMesh3D
 
 func enter():
+	SoundSystem.play_global_sound(SoundSystem.SOUND_ID.FireExplosion,-25)
 	fsm.can_change_state = false
 	colune_mesh.hide()
 	ramp_mesh.use_collision = true

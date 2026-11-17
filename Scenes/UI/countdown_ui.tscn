@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ba0uibfjwk1fb"]
 
 [ext_resource type="Script" uid="uid://bq020um4totej" path="res://Scenes/UI/countdown_ui.gd" id="1_5khdt"]
+[ext_resource type="AudioStream" uid="uid://bq8l1v6cwr1b0" path="res://Assets/Sounds/clock-tick-tock.mp3" id="2_lhb7m"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_u0ya7"]
 font_size = 48
@@ -92,10 +93,11 @@ _data = {
 &"pulse": SubResource("Animation_lhb7m")
 }
 
-[node name="Layer" type="CanvasLayer" unique_id=31017183 node_paths=PackedStringArray("timer_label", "animation")]
+[node name="Layer" type="CanvasLayer" unique_id=31017183 node_paths=PackedStringArray("timer_label", "animation", "audio")]
 script = ExtResource("1_5khdt")
 timer_label = NodePath("UI/MarginContainer/Timer")
 animation = NodePath("Animation")
+audio = NodePath("Audio")
 
 [node name="UI" type="Control" parent="." unique_id=1127868794]
 layout_mode = 3
@@ -132,3 +134,8 @@ metadata/_edit_use_anchors_ = true
 
 [node name="Animation" type="AnimationPlayer" parent="." unique_id=1397895684]
 libraries/ = SubResource("AnimationLibrary_8nglo")
+
+[node name="Audio" type="AudioStreamPlayer" parent="." unique_id=292781361]
+stream = ExtResource("2_lhb7m")
+autoplay = true
+parameters/looping = true

@@ -756,7 +756,7 @@ vertex_color_is_srgb = true
 material = SubResource("StandardMaterial3D_wt34f")
 size = Vector3(0.1, 1, 1)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_fthd4"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_dfn4i"]
 resource_local_to_scene = true
 size = Vector3(3, 5, 3)
 
@@ -823,7 +823,7 @@ material = SubResource("StandardMaterial3D_ht71n")
 rings = 12
 ring_segments = 6
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_q63lo"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_jl317"]
 resource_local_to_scene = true
 size = Vector3(2, 5, 2)
 
@@ -1020,7 +1020,7 @@ force = 1000.0
 
 [node name="Collision" parent="Pivot/Water/WaterArea" index="0" unique_id=1801022545]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
-shape = SubResource("BoxShape3D_fthd4")
+shape = SubResource("BoxShape3D_dfn4i")
 disabled = true
 
 [node name="Wind" type="Node3D" parent="Pivot" unique_id=1562005801]
@@ -1057,13 +1057,14 @@ force = 350.0
 
 [node name="Collision" parent="Pivot/Wind/WindArea" index="0" unique_id=1801022545]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
-shape = SubResource("BoxShape3D_q63lo")
+shape = SubResource("BoxShape3D_jl317")
 disabled = true
 
 [node name="RemnantElement" type="Sprite3D" parent="Pivot" unique_id=80896846]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.49562, 3)
 visible = false
 cast_shadow = 0
+pixel_size = 0.005
 billboard = 1
 double_sided = false
 texture = ExtResource("9_ntaxs")

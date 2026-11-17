@@ -7,6 +7,7 @@ extends BridgeDefaultState
 
 
 func enter():
+	SoundSystem.play_global_sound(SoundSystem.SOUND_ID.PlantSpawn,0,.9)
 	if plant_mesh:
 		plant_mesh.show()
 	if plant_collision:

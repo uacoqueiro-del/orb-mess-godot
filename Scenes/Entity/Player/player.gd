@@ -1,10 +1,13 @@
 class_name Player
 extends CharacterBody3D
 
+@export var show_ui_tutorial:= false
 @export var plant_ray_cast_node:Node3D
+@export var model_pivot:Node3D
 @export var ground_ray:RayCast3D
 @export var selection_element_ui:Control
 @onready var animation_player: AnimationPlayer = %AnimationPlayer
+@export var ui_animation: AnimationPlayer
 
 @export var elements_inventory:Dictionary[Global.ELEMENTAL_STATE,int] = {
 	Global.ELEMENTAL_STATE.Plant: 1,
@@ -50,7 +53,10 @@ var all_plant_ray_cast:Array[RayCast3D]= []
 var water_force:= Vector3.ZERO
 var input_dir := Vector2.ZERO
 
+var can_move:= true
+
 func _ready() -> void:
+	start_ui_tutorial()
 	mobile_mode = Global.player_in_mobile_mode
 	Global.on_state_changed.connect(on_game_state_changed)
 	for ray in plant_ray_cast_node.get_children():
@@ -58,12 +64,20 @@ func _ready() -> void:
 			all_plant_ray_cast.append(ray)
 
 func _physics_process(delta: float) -> void:
-	input_dir = Input.get_vector("A", "D", "W", "S")
+	if can_move:
+		input_dir = Input.get_vector("A", "D", "W", "S")
 	detec_plant_vine()
 	gravity_logic(delta)
 	moviment_logic(delta)
 	detec_ground(delta)
 	move_and_slide()
+
+func start_ui_tutorial():
+	if show_ui_tutorial:
+		ui_animation.play("start")
+
+func rotate_pivot(delta:float):
+	pass
 
 func moviment_logic(delta:float):
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
@@ -81,9 +95,9 @@ func gravity_logic(delta:float):
 	else:
 		if input_dir.is_zero_approx():
 			if not is_on_floor():
-				velocity.y = speed * 40 * delta * -1
+				velocity.y = speed * delta * -1
 		else:
-			velocity.y = speed * 80 * delta
+			velocity.y = speed * delta
 
 func detec_ground(delta:float):
 	if ground_ray.is_colliding():
@@ -126,3 +140,6 @@ func on_game_state_changed(state):
 	var state_name:= Global.get_game_state_string().to_lower() as String
 	if not animation_player.has_animation(state_name): return
 	animation_player.play(state_name)
+
+func set_move(value:bool):
+	can_move = value

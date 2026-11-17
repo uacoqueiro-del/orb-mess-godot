@@ -53,7 +53,7 @@ func _process(delta: float) -> void:
 func update_keys():
 	var total_keys := get_tree().get_nodes_in_group('Key').size()
 	if total_keys > 0:
-		key_label.text = "Keys %s/%s"%[player.keys,total_keys]
+		key_label.text = "Relics %s/%s"%[player.keys,total_keys]
 	else:
 		key_label.hide()
 

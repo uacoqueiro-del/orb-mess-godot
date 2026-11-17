@@ -75,7 +75,7 @@ albedo_color = Color(0.32, 0.25514668, 0.115200005, 1)
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dtglo"]
 shading_mode = 0
 vertex_color_use_as_albedo = true
-albedo_color = Color(1, 0.90000004, 0, 1)
+albedo_color = Color(1, 0.8509804, 0, 1)
 
 [node name="KeyPlace" type="Node3D" unique_id=835630597 node_paths=PackedStringArray("key_model", "animation", "detec_area") groups=["Key"]]
 script = ExtResource("1_gy4ww")
@@ -103,17 +103,7 @@ material = SubResource("StandardMaterial3D_u0ya7")
 [node name="KeyModel" type="Node3D" parent="Pivot" unique_id=1102609720]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 
-[node name="CSGBox3D" type="CSGBox3D" parent="Pivot/KeyModel" unique_id=1865602053]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.29977918, 0, 0)
-size = Vector3(0.2, 0.2, 0.2)
-material = SubResource("StandardMaterial3D_dtglo")
-
-[node name="CSGBox3D3" type="CSGBox3D" parent="Pivot/KeyModel" unique_id=1781580307]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2951498, -0.05597961, 0)
-size = Vector3(0.2, 0.28847656, 0.1)
-material = SubResource("StandardMaterial3D_dtglo")
-
 [node name="CSGBox3D2" type="CSGBox3D" parent="Pivot/KeyModel" unique_id=1677387577]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.004332632, 0, 0)
-size = Vector3(0.4, 0.15, 0.15)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.004332632, 0.26046133, -0.076611355)
+size = Vector3(0.4, 1, 0.4)
 material = SubResource("StandardMaterial3D_dtglo")

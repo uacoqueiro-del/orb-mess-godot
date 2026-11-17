@@ -7,6 +7,12 @@ var game_state := GAME_STATE.Default:
 	set(value):
 		game_state = value
 		on_state_changed.emit(game_state)
+const ELEMENT_TEXTURE := {
+	Plant = "uid://cb22esfglcnl4",
+	Fire = "uid://nbp3epk8jsen",
+	Water = "uid://b3rw3x1kuxieo",
+	Wind = "uid://dfq7k2fgncqpf",
+}
 const ELEMENT_COLOR := {
 	Plant = Color(0.0, 0.863, 0.133, 1.0),
 	Fire = Color(1.0, 0.251, 0.0, 1.0),
@@ -69,3 +75,16 @@ func is_element_counter(element_user:ELEMENTAL_STATE,element_target:ELEMENTAL_ST
 		else:
 			return false
 		
+
+func get_texture_by_element(element:ELEMENTAL_STATE) -> Texture2D:
+	match element:
+		ELEMENTAL_STATE.Plant:
+			return load(ELEMENT_TEXTURE.Plant) as Texture2D
+		ELEMENTAL_STATE.Fire:
+			return load(ELEMENT_TEXTURE.Fire) as Texture2D
+		ELEMENTAL_STATE.Water:
+			return load(ELEMENT_TEXTURE.Water) as Texture2D
+		ELEMENTAL_STATE.Wind:
+			return load(ELEMENT_TEXTURE.Wind) as Texture2D
+		_:
+			return null

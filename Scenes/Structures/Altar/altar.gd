@@ -33,6 +33,7 @@ func selected_element(state:Global.ELEMENTAL_STATE):
 	SoundSystem.play_global_sound(SoundSystem.SOUND_ID.UsingOrb)
 	OrbSystem.spawm_orb(state,player.global_position,connected_structure.global_position)
 	player.reduce_elements(state)
+	await get_tree().create_timer(.5).timeout
 	connected_structure.fsm.change_state_by_element(state)
 
 func on_body_entered(body:Node3D):

@@ -204,6 +204,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/separation = 24
 
 [node name="Label" type="Label" parent="CreditsScreen/VBoxContainer" unique_id=1848174441]
 layout_mode = 2
@@ -211,10 +212,21 @@ text = "CREDITS"
 label_settings = SubResource("LabelSettings_vv6hr")
 horizontal_alignment = 1
 
-[node name="GridContainer" type="GridContainer" parent="CreditsScreen/VBoxContainer" unique_id=998433947]
+[node name="Credits" type="Label" parent="CreditsScreen/VBoxContainer" unique_id=802240137]
 layout_mode = 2
-theme_override_constants/h_separation = 112
-columns = 3
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 32
+text = "Djalma Andrade - Art/GDR
+Gabriel Souze - Art/Desing
+Pedro Miró - Art
+Giovanni Teixeira - Programming/Design
+Ulisses - Programming"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GridContainer" type="VBoxContainer" parent="CreditsScreen/VBoxContainer" unique_id=643409321]
+visible = false
+layout_mode = 2
 
 [node name="Programmers" type="Label" parent="CreditsScreen/VBoxContainer/GridContainer" unique_id=1617261538]
 layout_mode = 2

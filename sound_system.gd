@@ -1,20 +1,54 @@
 extends Node
 
 
-enum SOUND_ID {CollectedKey, UsingOrb, DoorOpening }
+enum SOUND_ID { 
+	CollectedKey, UsingOrb, DoorOpening, 
+	FireExplosion, FireLavaSound,
+	PlantSpawn, 
+	WaterFlow, WaterSplash 
+	}
 const SOUND_INSTANCE := {
 	SOUND_ID.CollectedKey : preload("uid://dma6j1a1egdvd"),
 	SOUND_ID.UsingOrb : preload("uid://cjmx0bjx0h60k"),
 	SOUND_ID.DoorOpening : preload("uid://ds8rpoy5nnpfy"),
+	
+	SOUND_ID.FireExplosion : preload("uid://d22pieruxxfrw"),
+	SOUND_ID.FireLavaSound : preload("uid://bt3jey2cbkstp"),
+	
+	SOUND_ID.PlantSpawn : preload("uid://dfnq5alptqva6"),
+	
+	SOUND_ID.WaterFlow : preload("uid://or2ktdxhor4c"),
+	SOUND_ID.WaterSplash : preload("uid://od3tns7ldeo1"),
 }
 
-func play_global_sound(id:SOUND_ID):
+func play_3d_sound(at:Node3D,id:SOUND_ID,loop:bool = false,volume:float = 0.0, pitch:float = 1.0) -> AudioStreamPlayer3D:
+	var audio := AudioStreamPlayer3D.new()
+	get_tree().current_scene.call_deferred("add_child",audio)
+	if loop:
+		var sound = SOUND_INSTANCE[id] as AudioStreamMP3
+		if not sound: return
+		sound.loop = true
+		audio.stream = sound.duplicate_deep()
+	else:
+		audio.stream = SOUND_INSTANCE[id]
+	audio.volume_db = volume
+	audio.pitch_scale = pitch
+	if not audio.is_inside_tree():
+		await audio.tree_entered
+	audio.play()
+	if not loop:
+		await audio.finished
+		audio.call_deferred("queue_free")
+	return audio
+
+func play_global_sound(id:SOUND_ID,volume:float = -7.5, pitch:float = 1.0):
 	var audio := AudioStreamPlayer.new()
 	get_tree().current_scene.call_deferred("add_child",audio)
 	audio.stream = SOUND_INSTANCE[id]
-	audio.volume_db = -7.5
+	audio.volume_db = volume
+	audio.pitch_scale = pitch
 	if not audio.is_inside_tree():
-		await  audio.tree_entered
+		await audio.tree_entered
 	audio.play()
 	await audio.finished
 	audio.call_deferred("queue_free")
