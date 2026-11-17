@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dds5s5jx5lt6p"]
 
 [ext_resource type="Script" uid="uid://bav5lqnskgubm" path="res://Scenes/Structures/Key/key_place.gd" id="1_gy4ww"]
+[ext_resource type="PackedScene" uid="uid://dya81boyenopr" path="res://Assets/Key.glb" id="2_mfg5t"]
 
 [sub_resource type="Animation" id="Animation_gy4ww"]
 length = 0.001
@@ -105,5 +106,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 
 [node name="CSGBox3D2" type="CSGBox3D" parent="Pivot/KeyModel" unique_id=1677387577]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.004332632, 0.26046133, -0.076611355)
+visible = false
 size = Vector3(0.4, 1, 0.4)
 material = SubResource("StandardMaterial3D_dtglo")
+
+[node name="Key2" parent="Pivot/KeyModel" unique_id=490246845 instance=ExtResource("2_mfg5t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.4650879, 0)
