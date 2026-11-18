@@ -11,6 +11,8 @@
 [ext_resource type="Script" uid="uid://xqf1ox4ji8ke" path="res://Scenes/Structures/Bridge/water_logic.gd" id="8_d6ypf"]
 [ext_resource type="PackedScene" uid="uid://cajrdq5in8rka" path="res://Scenes/Components/Knock/knock_area.tscn" id="8_gihvm"]
 [ext_resource type="PackedScene" uid="uid://bim83dp2vei8a" path="res://Scenes/Structures/Misc/arrow_indicator.tscn" id="8_qsb63"]
+[ext_resource type="Shader" uid="uid://bu6cay6w7roab" path="res://Scenes/Structures/Bridge/lava.gdshader" id="10_y4xsf"]
+[ext_resource type="Shader" uid="uid://crd8qxkf4mjx8" path="res://Scenes/Structures/Bridge/water.gdshader" id="12_we6xl"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u0ya7"]
 transparency = 1
@@ -37,7 +39,7 @@ albedo_color = Color(0.030000044, 0.6, 0, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_yex4w"]
 material = SubResource("StandardMaterial3D_u3kbb")
-size = Vector3(5, 0.5, 11)
+size = Vector3(2, 0.5, 9)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_u3kbb"]
 resource_local_to_scene = true
@@ -91,48 +93,27 @@ vertex_color_use_as_albedo = true
 [sub_resource type="BoxMesh" id="BoxMesh_wt34f"]
 material = SubResource("StandardMaterial3D_qsb63")
 
-[sub_resource type="Gradient" id="Gradient_pgfha"]
-offsets = PackedFloat32Array(0, 0.33561644, 0.65068495, 0.7671233)
-colors = PackedColorArray(0.53, 0, 0, 1, 1, 0, 0, 1, 0.8833333, 1, 0, 1, 1, 1, 1, 1)
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cjuum"]
+render_priority = 0
+shader = ExtResource("10_y4xsf")
+shader_parameter/lava_color = Color(0.8, 0.08, 0.01, 1)
+shader_parameter/hot_color = Color(1, 0.4, 0.03, 1)
+shader_parameter/core_color = Color(1, 0.9, 0.25, 1)
+shader_parameter/emission_strength = 2.0
+shader_parameter/movement_speed = 0.25
+shader_parameter/scale = 2.0
+shader_parameter/contrast = 1.5
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_famb7"]
-noise_type = 3
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_d6ypf"]
-width = 256
-height = 256
-generate_mipmaps = false
-noise = SubResource("FastNoiseLite_famb7")
-color_ramp = SubResource("Gradient_pgfha")
-seamless = true
-normalize = false
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8rbo4"]
-resource_local_to_scene = true
-vertex_color_use_as_albedo = true
-vertex_color_is_srgb = true
-albedo_texture = SubResource("NoiseTexture2D_d6ypf")
-uv1_scale = Vector3(0.5, 1, 0.5)
-uv1_triplanar = true
-
-[sub_resource type="Gradient" id="Gradient_d6ypf"]
-offsets = PackedFloat32Array(0, 0.30136988, 0.760274, 0.84931505)
-colors = PackedColorArray(0, 0.3279999, 0.82, 1, 0, 0.39999986, 1, 1, 0.5, 0.95000005, 1, 1, 1, 1, 1, 1)
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_i7m8e"]
-width = 256
-height = 256
-generate_mipmaps = false
-noise = SubResource("FastNoiseLite_famb7")
-color_ramp = SubResource("Gradient_d6ypf")
-seamless = true
-normalize = false
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ddaag"]
-resource_local_to_scene = true
-albedo_texture = SubResource("NoiseTexture2D_i7m8e")
-uv1_scale = Vector3(0.5, 1, 0.5)
-uv1_triplanar = true
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_y4xsf"]
+render_priority = 0
+shader = ExtResource("12_we6xl")
+shader_parameter/water_color = Color(0.039600004, 0.39115998, 0.66, 1)
+shader_parameter/wave_color = Color(0.37120003, 0.55935997, 0.64, 1)
+shader_parameter/flow_direction = Vector3(0, 0, -1)
+shader_parameter/flow_speed = 0.542000025745
+shader_parameter/wave_frequency = 3.51600011951
+shader_parameter/wave_width = 0.02400000044148
+shader_parameter/wave_strength = 0.6750000320625
 
 [sub_resource type="Gradient" id="Gradient_ddaag"]
 colors = PackedColorArray(1, 1, 1, 0.7607843, 1, 1, 1, 0)
@@ -185,7 +166,7 @@ height = 1.5
 radial_segments = 12
 rings = 6
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_8rbo4"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_we6xl"]
 resource_local_to_scene = true
 size = Vector3(2, 2, 9)
 
@@ -309,7 +290,7 @@ visible = false
 collision_layer = 2
 collision_mask = 2
 size = Vector3(2, 1, 9)
-material = SubResource("StandardMaterial3D_8rbo4")
+material = SubResource("ShaderMaterial_cjuum")
 script = ExtResource("8_d6ypf")
 start_node = NodePath("../../../Start")
 end_node = NodePath("../../../End")
@@ -322,7 +303,7 @@ visible = false
 collision_layer = 2
 collision_mask = 2
 size = Vector3(2, 1, 9)
-material = SubResource("StandardMaterial3D_ddaag")
+material = SubResource("ShaderMaterial_y4xsf")
 script = ExtResource("8_d6ypf")
 start_node = NodePath("../../../Start")
 end_node = NodePath("../../../End")
@@ -347,7 +328,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 force = 125.0
 
 [node name="Collision" parent="Elements/Wind/KnockArea" index="0" unique_id=1801022545]
-shape = SubResource("BoxShape3D_8rbo4")
+shape = SubResource("BoxShape3D_we6xl")
 disabled = true
 
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=643455218]

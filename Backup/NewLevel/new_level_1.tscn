@@ -20,6 +20,7 @@ glow_enabled = true
 [node name="NewLevel1" type="Node3D" unique_id=1462730675]
 script = ExtResource("1_yi17q")
 continue_scene_uid = "uid://cnq24fnbnagvd"
+level_count = 1
 
 [node name="OrbLoseSystem" type="Node" parent="." unique_id=2142662775]
 script = ExtResource("1_w46uj")

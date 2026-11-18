@@ -7,6 +7,7 @@ extends BridgeDefaultState
 
 
 func enter():
+	SoundSystem.play_3d_sound(fire_mesh,SoundSystem.SOUND_ID.FireLavaSound,true)
 	#if fire_vfx:
 		#fire_vfx.emitting = true
 	if fire_mesh:

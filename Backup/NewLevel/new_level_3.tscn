@@ -20,6 +20,7 @@ glow_enabled = true
 [node name="NewLevel3" type="Node3D" unique_id=1462730675]
 script = ExtResource("1_gum1u")
 continue_scene_uid = "uid://dweh7y40w8rib"
+level_count = 3
 
 [node name="Map" parent="." unique_id=533462439 instance=ExtResource("2_gum1u")]
 

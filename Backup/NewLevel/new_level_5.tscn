@@ -30,6 +30,7 @@ size = Vector3(100, 1, 100)
 
 [node name="NewLevel5" type="Node3D" unique_id=1462730675]
 script = ExtResource("1_btxur")
+level_count = 5
 
 [node name="OrbLoseSystem" type="Node" parent="." unique_id=2142662775]
 script = ExtResource("2_eivl6")

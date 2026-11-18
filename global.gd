@@ -21,6 +21,7 @@ const ELEMENT_COLOR := {
 }
 const SELECTION_MENU_UI_SCN := preload("uid://c17wdaea3dpf6")
 
+var levels_unlock:Array[int] = [1] 
 var player_in_mobile_mode:= false
 
 signal on_state_changed(state:GAME_STATE)
@@ -88,3 +89,7 @@ func get_texture_by_element(element:ELEMENTAL_STATE) -> Texture2D:
 			return load(ELEMENT_TEXTURE.Wind) as Texture2D
 		_:
 			return null
+
+func unlock_level(level:int):
+	if not levels_unlock.has(level):
+		levels_unlock.append(level)
