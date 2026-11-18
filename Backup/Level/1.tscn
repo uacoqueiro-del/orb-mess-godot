@@ -54,7 +54,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45626402, -32)
 size = Vector3(2, 7, 2)
 
 [node name="AreaWin" parent="." unique_id=1745516170 instance=ExtResource("4_065u8")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 1, -2)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -13, 1, -2)
 
 [node name="AreaKill" parent="." unique_id=488280202 instance=ExtResource("5_gf6kr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.5, -17)
