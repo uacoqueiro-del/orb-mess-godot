@@ -1,4 +1,0 @@
-[gd_resource type="AudioBusLayout" format=3 uid="uid://b65k7sys75yxn"]
-
-[resource]
-bus/0/bypass_fx = true
