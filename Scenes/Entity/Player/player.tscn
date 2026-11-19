@@ -188,7 +188,7 @@ tracks/1/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_wfu16"]
 _data = {
 &"RESET": SubResource("Animation_4osmd"),
-&"dead": SubResource("Animation_nbshm"),
+&"lose": SubResource("Animation_nbshm"),
 &"walk": SubResource("Animation_gfrdd"),
 &"win": SubResource("Animation_wfu16")
 }

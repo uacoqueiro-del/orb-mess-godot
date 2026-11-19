@@ -3,19 +3,8 @@
 [ext_resource type="Script" uid="uid://cen05ljtjv0dk" path="res://Scripts/OrbLose/orb_lose_system.gd" id="1_w46uj"]
 [ext_resource type="Script" uid="uid://cq3w3lmeqxr1g" path="res://Scenes/Levels/level_scene.gd" id="1_yi17q"]
 [ext_resource type="PackedScene" uid="uid://dg8hyojalwcfr" path="res://Backup/Level/1.tscn" id="2_yi17q"]
+[ext_resource type="Environment" uid="uid://7m0utbm17jah" path="res://Resources/environment.tres" id="3_e87hb"]
 [ext_resource type="PackedScene" uid="uid://c8loi7d8brhpa" path="res://Scenes/Entity/Player/player.tscn" id="3_vg5hv"]
-
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_e87hb"]
-sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-
-[sub_resource type="Sky" id="Sky_hein2"]
-sky_material = SubResource("ProceduralSkyMaterial_e87hb")
-
-[sub_resource type="Environment" id="Environment_fu47q"]
-background_mode = 2
-sky = SubResource("Sky_hein2")
-glow_enabled = true
 
 [node name="NewLevel1" type="Node3D" unique_id=1462730675]
 script = ExtResource("1_yi17q")
@@ -27,7 +16,7 @@ script = ExtResource("1_w46uj")
 metadata/_custom_type_script = "uid://cen05ljtjv0dk"
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1138419748]
-environment = SubResource("Environment_fu47q")
+environment = ExtResource("3_e87hb")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1939690017]
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)

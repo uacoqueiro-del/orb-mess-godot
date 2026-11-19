@@ -118,6 +118,7 @@ func gravity_logic(delta:float):
 			velocity.y = speed * delta
 
 func detec_ground(delta:float):
+	if Global.game_state == Global.GAME_STATE.Lose: return
 	if ground_ray.is_colliding():
 		var collider = ground_ray.get_collider() as Node3D
 		if collider.is_in_group('Water'):
@@ -157,6 +158,7 @@ func reduce_elements(type:Global.ELEMENTAL_STATE):
 func on_game_state_changed(state):
 	var state_name:= Global.get_game_state_string().to_lower() as String
 	if not animation_player.has_animation(state_name): return
+	if animation_player.current_animation == state_name: return
 	animation_player.play(state_name)
 
 func set_move(value:bool):
