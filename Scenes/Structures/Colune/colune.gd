@@ -30,9 +30,9 @@ func update_mesh():
 	if plant_mesh:
 		plant_mesh.size = Vector3(size.x*.6,size.y+.1,.2)
 		plant_mesh.position = Vector3(0,plant_mesh.size.y/2,size.z/2)
-	if fire_vfx:
-		fire_vfx.position.y = size.y/2
-		fire_vfx.set(&"emission_shape_scale",size)
+	#if fire_vfx:
+		#fire_vfx.position.y = size.y/2
+		#fire_vfx.set(&"emission_shape_scale",size)
 	if water_mesh:
 		water_mesh.size = Vector3(size.x*.6,size.y+.1,.5)
 		water_mesh.position = Vector3(0,water_mesh.size.y/2,size.z/2)

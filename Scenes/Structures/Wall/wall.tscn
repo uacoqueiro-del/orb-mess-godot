@@ -11,6 +11,7 @@
 [ext_resource type="Material" uid="uid://dqq0l7dxrwbev" path="res://Assets/Materials/block_material.tres" id="8_w2n1g"]
 [ext_resource type="Texture2D" uid="uid://c56qrc47d3ifv" path="res://Assets/explosion.png" id="9_bj4ml"]
 [ext_resource type="Texture2D" uid="uid://du2xawhdq6www" path="res://Assets/icon.svg" id="9_fp8w4"]
+[ext_resource type="PackedScene" uid="uid://l7wayl0fj304" path="res://Assets/Vines.glb" id="9_ywi1j"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u0ya7"]
 transparency = 1
@@ -53,7 +54,7 @@ _limits = [-200.0, 200.0, 0.0, 1.0]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
 point_count = 2
 
-[sub_resource type="CurveTexture" id="CurveTexture_arba8"]
+[sub_resource type="CurveTexture" id="CurveTexture_2v3mi"]
 curve = SubResource("Curve_f0ryr")
 
 [sub_resource type="Curve" id="Curve_ipgv1"]
@@ -72,7 +73,7 @@ direction = Vector3(0, 1, 0)
 spread = 90.0
 initial_velocity_min = 5.0
 initial_velocity_max = 12.5
-linear_accel_curve = SubResource("CurveTexture_arba8")
+linear_accel_curve = SubResource("CurveTexture_2v3mi")
 scale_min = 0.75
 scale_max = 1.5
 scale_curve = SubResource("CurveTexture_2t48w")
@@ -606,7 +607,7 @@ animations = [{
 "speed": 60.0
 }]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_bj4ml"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_ywi1j"]
 resource_local_to_scene = true
 size = Vector3(1.5, 1, 1.5)
 
@@ -646,7 +647,7 @@ height = 0.75
 radial_segments = 12
 rings = 4
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_ywi1j"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_1ejlm"]
 resource_local_to_scene = true
 size = Vector3(1.5, 3, 1.5)
 
@@ -745,9 +746,10 @@ metadata/_custom_type_script = "uid://vpclglbofpdi"
 [node name="Default" type="Node" parent="FSM" unique_id=348167110]
 script = ExtResource("3_wr00y")
 
-[node name="Plant" type="Node" parent="FSM" unique_id=324309559 node_paths=PackedStringArray("plant_mesh")]
+[node name="Plant" type="Node" parent="FSM" unique_id=324309559 node_paths=PackedStringArray("plant_mesh", "plant_meshes")]
 script = ExtResource("4_f0ryr")
 plant_mesh = NodePath("../../Pivot/Element/Plant/PlantMesh")
+plant_meshes = [NodePath("../../Pivot/Element/Plant/Vines"), NodePath("../../Pivot/Element/Plant/Vines2")]
 
 [node name="Fire" type="Node" parent="FSM" unique_id=1736071210 node_paths=PackedStringArray("fsm", "fire_sprite", "wall_mesh")]
 script = ExtResource("5_f0ryr")
@@ -804,6 +806,14 @@ visible = false
 collision_layer = 2
 collision_mask = 2
 material = SubResource("StandardMaterial3D_wt34f")
+
+[node name="Vines" parent="Pivot/Element/Plant" unique_id=1053623320 instance=ExtResource("9_ywi1j")]
+transform = Transform3D(1.9106855e-15, 4.371139e-08, 1, 1, -4.371139e-08, 0, 4.371139e-08, 1, -4.371139e-08, 0, 1.4782839, 0.37891448)
+visible = false
+
+[node name="Vines2" parent="Pivot/Element/Plant" unique_id=377492974 instance=ExtResource("9_ywi1j")]
+transform = Transform3D(1.9106855e-15, 4.371139e-08, 1, 1, -4.371139e-08, 0, 4.371139e-08, 1, -4.371139e-08, 0, 1.4782839, -0.79798377)
+visible = false
 
 [node name="Fire" type="Node3D" parent="Pivot/Element" unique_id=258101788]
 
@@ -862,7 +872,7 @@ force = 850.0
 
 [node name="Collision" parent="Pivot/Element/Water/WaterArea" index="0" unique_id=1801022545]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-shape = SubResource("BoxShape3D_bj4ml")
+shape = SubResource("BoxShape3D_ywi1j")
 disabled = true
 
 [node name="WaterVfx" type="GPUParticles3D" parent="Pivot/Element/Water" unique_id=1942630551]
@@ -885,7 +895,7 @@ force = 150.0
 
 [node name="Collision" parent="Pivot/Element/Wind/WindArea" index="0" unique_id=1801022545]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
-shape = SubResource("BoxShape3D_ywi1j")
+shape = SubResource("BoxShape3D_1ejlm")
 disabled = true
 
 [node name="WindVfx" type="GPUParticles3D" parent="Pivot/Element/Wind" unique_id=1863353020]

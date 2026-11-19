@@ -25,6 +25,630 @@ background_mode = 2
 sky = SubResource("Sky_hein2")
 glow_enabled = true
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_eivl6"]
+resource_local_to_scene = true
+size = Vector3(3, 0.5, 7)
+
+[sub_resource type="Gradient" id="Gradient_u3kbb"]
+offsets = PackedFloat32Array(0, 0.21311475, 0.5081967, 0.75409836, 1)
+colors = PackedColorArray(1, 0.896, 0.48000002, 1, 1, 0.75, 0, 1, 1, 0, 0, 1, 0.11, 0, 0, 0.7647059, 0.11, 0, 0, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_u3kbb"]
+gradient = SubResource("Gradient_u3kbb")
+
+[sub_resource type="Curve" id="Curve_ddaag"]
+_limits = [-200.0, 200.0, 0.0, 1.0]
+_data = [Vector2(0, 2.2471924), 0.0, 130.14166, 0, 0, Vector2(0.8175675, 65.16855), 215.20161, 215.20161, 0, 0, Vector2(1, 200), 718.38184, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_1df5h"]
+curve = SubResource("Curve_ddaag")
+
+[sub_resource type="Curve" id="Curve_i7m8e"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.516854), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_ashne"]
+curve = SubResource("Curve_i7m8e")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_uixj2"]
+resource_local_to_scene = true
+emission_shape_scale = Vector3(1.5, 0.5, 3.25)
+emission_shape = 3
+emission_box_extents = Vector3(1, 1, 1)
+direction = Vector3(0, 1, 0)
+spread = 0.0
+initial_velocity_min = 0.099999994
+initial_velocity_max = 0.099999994
+gravity = Vector3(0, 0, 0)
+linear_accel_min = 0.09999776
+linear_accel_max = 0.19999775
+linear_accel_curve = SubResource("CurveTexture_1df5h")
+scale_min = 0.5
+scale_max = 0.5
+scale_curve = SubResource("CurveTexture_ashne")
+color_ramp = SubResource("GradientTexture1D_u3kbb")
+
+[sub_resource type="Gradient" id="Gradient_ddaag"]
+colors = PackedColorArray(1, 1, 1, 0.7607843, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_2t48w"]
+gradient = SubResource("Gradient_ddaag")
+
+[sub_resource type="Curve" id="Curve_1df5h"]
+_limits = [-200.0, 200.0, 0.0, 1.0]
+_data = [Vector2(0, 2.2471924), 0.0, 130.14166, 0, 0, Vector2(1, 200), 389.92627, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_arba8"]
+curve = SubResource("Curve_1df5h")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_rr68p"]
+resource_local_to_scene = true
+emission_shape_scale = Vector3(1.5, 0.5, 3.25)
+emission_shape = 3
+emission_box_extents = Vector3(1, 1, 1)
+direction = Vector3(0, 1, 0)
+spread = 0.0
+initial_velocity_min = 0.099999994
+initial_velocity_max = 0.19999999
+gravity = Vector3(0, 0, 0)
+linear_accel_min = 0.19999775
+linear_accel_max = 0.39999774
+linear_accel_curve = SubResource("CurveTexture_arba8")
+scale_min = 0.19999999
+scale_max = 0.39999998
+scale_curve = SubResource("CurveTexture_ashne")
+color_ramp = SubResource("GradientTexture1D_2t48w")
+turbulence_noise_strength = 0.1
+turbulence_noise_scale = 1.0
+turbulence_noise_speed = Vector3(0, 1, 0)
+turbulence_noise_speed_random = 0.1
+turbulence_influence_min = 0.025
+turbulence_influence_max = 0.05
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ecxla"]
+resource_local_to_scene = true
+size = Vector3(3, 2, 7)
+
+[sub_resource type="PrismMesh" id="PrismMesh_yj20h"]
+resource_local_to_scene = true
+lightmap_size_hint = Vector2i(24, 66)
+left_to_right = 0.0
+size = Vector3(2, 5, 2)
+
+[sub_resource type="Gradient" id="Gradient_sknik"]
+offsets = PackedFloat32Array(0, 0.21311475, 0.5081967, 0.75409836, 1)
+colors = PackedColorArray(1, 0.896, 0.48000002, 1, 1, 0.75, 0, 1, 1, 0, 0, 1, 0.11, 0, 0, 0.7647059, 0.11, 0, 0, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_1afn6"]
+gradient = SubResource("Gradient_sknik")
+
+[sub_resource type="Curve" id="Curve_314hb"]
+_limits = [-200.0, 200.0, 0.0, 1.0]
+_data = [Vector2(0, 2.2471924), 0.0, 130.14166, 0, 0, Vector2(0.8175675, 65.16855), 215.20161, 215.20161, 0, 0, Vector2(1, 200), 718.38184, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_fdrst"]
+curve = SubResource("Curve_314hb")
+
+[sub_resource type="Curve" id="Curve_pyjkb"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.516854), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_eu2dv"]
+curve = SubResource("Curve_pyjkb")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_xqlgm"]
+resource_local_to_scene = true
+emission_shape_scale = Vector3(2, 5, 2)
+emission_shape = 3
+emission_box_extents = Vector3(0.55, 0.5, 0.55)
+direction = Vector3(0, 1, 0)
+spread = 0.0
+initial_velocity_min = 0.099999994
+initial_velocity_max = 0.099999994
+gravity = Vector3(0, 0, 0)
+linear_accel_min = 0.09999776
+linear_accel_max = 0.19999775
+linear_accel_curve = SubResource("CurveTexture_fdrst")
+scale_min = 0.5
+scale_max = 0.5
+scale_curve = SubResource("CurveTexture_eu2dv")
+color_ramp = SubResource("GradientTexture1D_1afn6")
+
+[sub_resource type="Gradient" id="Gradient_2783n"]
+offsets = PackedFloat32Array(0, 0.31967214, 0.6885246, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 0.9333334, 0, 1, 1, 0, 0, 0.6431373, 0.46, 0, 0, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_c3jci"]
+gradient = SubResource("Gradient_2783n")
+
+[sub_resource type="Curve" id="Curve_pk1ee"]
+_limits = [-200.0, 200.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_vv1xx"]
+curve = SubResource("Curve_pk1ee")
+
+[sub_resource type="Curve" id="Curve_cju2a"]
+_data = [Vector2(0.5, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_smm2f"]
+curve = SubResource("Curve_cju2a")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_bxjd0"]
+resource_local_to_scene = true
+emission_shape_scale = Vector3(4, 4, 1)
+emission_shape = 3
+emission_box_extents = Vector3(0.5, 0.5, 0.5)
+direction = Vector3(0, 1, 0)
+spread = 90.0
+initial_velocity_min = 5.0
+initial_velocity_max = 12.5
+linear_accel_curve = SubResource("CurveTexture_vv1xx")
+scale_min = 0.75
+scale_max = 1.5
+scale_curve = SubResource("CurveTexture_smm2f")
+color_ramp = SubResource("GradientTexture1D_c3jci")
+
+[sub_resource type="Curve" id="Curve_eov7x"]
+_data = [Vector2(0.5, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_0lhc2"]
+curve = SubResource("Curve_eov7x")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_urqo2"]
+resource_local_to_scene = true
+emission_shape_scale = Vector3(4, 4, 1)
+emission_shape = 3
+emission_box_extents = Vector3(0.5, 0.5, 0.5)
+use_rotation_3d = true
+rotation_3d_min = Vector3(-90, -90, -90)
+rotation_3d_max = Vector3(90, 90, 90)
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 7.5
+initial_velocity_max = 15.0
+gravity = Vector3(0, -19.6, 0)
+scale_min = 0.25
+scale_max = 0.5
+scale_curve = SubResource("CurveTexture_0lhc2")
+collision_mode = 1
+collision_friction = 0.1
+collision_bounce = 0.3
+collision_use_scale = true
+
+[sub_resource type="Gradient" id="Gradient_6brcg"]
+colors = PackedColorArray(1, 1, 1, 0.7294118, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ua3ls"]
+gradient = SubResource("Gradient_6brcg")
+
+[sub_resource type="Curve" id="Curve_syyif"]
+_limits = [0.0, 10.0, 0.0, 1.0]
+_data = [Vector2(0, 0.5617981), 0.0, 6.966292, 0, 1, Vector2(1, 7.5280905), 6.966292, 0.0, 1, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_yrhu5"]
+curve = SubResource("Curve_syyif")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_i818r"]
+resource_local_to_scene = true
+direction = Vector3(0, 0, 0)
+spread = 0.0
+gravity = Vector3(0, 0, 0)
+scale_curve = SubResource("CurveTexture_yrhu5")
+color_ramp = SubResource("GradientTexture1D_ua3ls")
+
+[sub_resource type="Gradient" id="Gradient_5hqen"]
+colors = PackedColorArray(1, 1, 1, 0.61960787, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_fap5i"]
+gradient = SubResource("Gradient_5hqen")
+
+[sub_resource type="Curve" id="Curve_6k24j"]
+_limits = [0.0, 1.5, 0.0, 1.0]
+_data = [Vector2(0, 0.77528095), 0.0, 0.0, 0, 0, Vector2(1, 1.5), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_mdx52"]
+curve = SubResource("Curve_6k24j")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_5oqs3"]
+resource_local_to_scene = true
+gravity = Vector3(0, 0, 0)
+use_scale_3d = true
+scale_3d_min = Vector3(1, 0.2, 1)
+scale_3d_max = Vector3(1, 0.2, 1)
+scale_curve = SubResource("CurveTexture_mdx52")
+color_ramp = SubResource("GradientTexture1D_fap5i")
+
+[sub_resource type="Gradient" id="Gradient_fe1n5"]
+offsets = PackedFloat32Array(0, 0.40983605, 0.60655737, 1)
+colors = PackedColorArray(0, 0.83333325, 1, 0.8980392, 0, 0.5333333, 1, 0.84705883, 1, 1, 1, 0.7411765, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_aqy3r"]
+gradient = SubResource("Gradient_fe1n5")
+
+[sub_resource type="Curve" id="Curve_p36v1"]
+_data = [Vector2(0, 0.50561804), 0.0, 0.0, 0, 0, Vector2(1, 0.8988764), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_xnpun"]
+curve = SubResource("Curve_p36v1")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_eowlh"]
+resource_local_to_scene = true
+particle_flag_align_y = true
+emission_shape_scale = Vector3(0.75, 0.1, 0.75)
+emission_shape = 3
+emission_box_extents = Vector3(1, 1, 1)
+direction = Vector3(0, 1, 0)
+spread = 7.5
+initial_velocity_min = 3.0
+initial_velocity_max = 3.0
+scale_curve = SubResource("CurveTexture_xnpun")
+color_ramp = SubResource("GradientTexture1D_aqy3r")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g01lq"]
+resource_local_to_scene = true
+size = Vector3(3, 5, 3)
+
+[sub_resource type="Gradient" id="Gradient_48rmg"]
+colors = PackedColorArray(1, 1, 1, 0.7490196, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_cd5pv"]
+gradient = SubResource("Gradient_48rmg")
+
+[sub_resource type="Curve" id="Curve_iwgv4"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.34831464), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_iamwm"]
+curve = SubResource("Curve_iwgv4")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_h6m1h"]
+resource_local_to_scene = true
+emission_shape_scale = Vector3(1.5, 1, 1.5)
+emission_shape = 3
+emission_box_extents = Vector3(0.5, 0.5, 0.5)
+direction = Vector3(0, 1, 0)
+spread = 0.0
+initial_velocity_min = 7.5
+initial_velocity_max = 12.5
+gravity = Vector3(0, 0, 0)
+damping_min = 5.0
+damping_max = 5.0
+scale_min = 0.79999995
+scale_max = 0.79999995
+scale_curve = SubResource("CurveTexture_iamwm")
+color_ramp = SubResource("GradientTexture1D_cd5pv")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_d613w"]
+resource_local_to_scene = true
+direction = Vector3(0, 1, 0)
+spread = 0.0
+initial_velocity_min = 6.0
+initial_velocity_max = 6.0
+gravity = Vector3(0, 0, 0)
+use_scale_3d = true
+scale_3d_min = Vector3(1, 0.2, 1)
+scale_3d_max = Vector3(1, 0.2, 1)
+scale_curve = SubResource("CurveTexture_mdx52")
+color_ramp = SubResource("GradientTexture1D_fap5i")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_l6yo6"]
+resource_local_to_scene = true
+size = Vector3(2, 6, 2)
+
+[sub_resource type="PrismMesh" id="PrismMesh_fjd1r"]
+resource_local_to_scene = true
+lightmap_size_hint = Vector2i(24, 66)
+left_to_right = 0.0
+size = Vector3(2, 6, 2)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_j48vd"]
+resource_local_to_scene = true
+emission_shape_scale = Vector3(2, 5, 2)
+emission_shape = 3
+emission_box_extents = Vector3(0.55, 0.5, 0.55)
+direction = Vector3(0, 1, 0)
+spread = 0.0
+initial_velocity_min = 0.099999994
+initial_velocity_max = 0.099999994
+gravity = Vector3(0, 0, 0)
+linear_accel_min = 0.09999776
+linear_accel_max = 0.19999775
+linear_accel_curve = SubResource("CurveTexture_fdrst")
+scale_min = 0.5
+scale_max = 0.5
+scale_curve = SubResource("CurveTexture_eu2dv")
+color_ramp = SubResource("GradientTexture1D_1afn6")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_y4qt7"]
+resource_local_to_scene = true
+emission_shape_scale = Vector3(4, 4, 1)
+emission_shape = 3
+emission_box_extents = Vector3(0.5, 0.5, 0.5)
+direction = Vector3(0, 1, 0)
+spread = 90.0
+initial_velocity_min = 5.0
+initial_velocity_max = 12.5
+linear_accel_curve = SubResource("CurveTexture_vv1xx")
+scale_min = 0.75
+scale_max = 1.5
+scale_curve = SubResource("CurveTexture_smm2f")
+color_ramp = SubResource("GradientTexture1D_c3jci")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_2jvhi"]
+resource_local_to_scene = true
+emission_shape_scale = Vector3(4, 4, 1)
+emission_shape = 3
+emission_box_extents = Vector3(0.5, 0.5, 0.5)
+use_rotation_3d = true
+rotation_3d_min = Vector3(-90, -90, -90)
+rotation_3d_max = Vector3(90, 90, 90)
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 7.5
+initial_velocity_max = 15.0
+gravity = Vector3(0, -19.6, 0)
+scale_min = 0.25
+scale_max = 0.5
+scale_curve = SubResource("CurveTexture_0lhc2")
+collision_mode = 1
+collision_friction = 0.1
+collision_bounce = 0.3
+collision_use_scale = true
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_5xri2"]
+resource_local_to_scene = true
+direction = Vector3(0, 0, 0)
+spread = 0.0
+gravity = Vector3(0, 0, 0)
+scale_curve = SubResource("CurveTexture_yrhu5")
+color_ramp = SubResource("GradientTexture1D_ua3ls")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_8nxrg"]
+resource_local_to_scene = true
+gravity = Vector3(0, 0, 0)
+use_scale_3d = true
+scale_3d_min = Vector3(1, 0.2, 1)
+scale_3d_max = Vector3(1, 0.2, 1)
+scale_curve = SubResource("CurveTexture_mdx52")
+color_ramp = SubResource("GradientTexture1D_fap5i")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ce4ww"]
+resource_local_to_scene = true
+particle_flag_align_y = true
+emission_shape_scale = Vector3(0.75, 0.1, 0.75)
+emission_shape = 3
+emission_box_extents = Vector3(1, 1, 1)
+direction = Vector3(0, 1, 0)
+spread = 7.5
+initial_velocity_min = 3.0
+initial_velocity_max = 3.0
+scale_curve = SubResource("CurveTexture_xnpun")
+color_ramp = SubResource("GradientTexture1D_aqy3r")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mv4ws"]
+resource_local_to_scene = true
+size = Vector3(3, 5, 3)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ghxge"]
+resource_local_to_scene = true
+emission_shape_scale = Vector3(1.5, 1, 1.5)
+emission_shape = 3
+emission_box_extents = Vector3(0.5, 0.5, 0.5)
+direction = Vector3(0, 1, 0)
+spread = 0.0
+initial_velocity_min = 7.5
+initial_velocity_max = 12.5
+gravity = Vector3(0, 0, 0)
+damping_min = 5.0
+damping_max = 5.0
+scale_min = 0.79999995
+scale_max = 0.79999995
+scale_curve = SubResource("CurveTexture_iamwm")
+color_ramp = SubResource("GradientTexture1D_cd5pv")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_kqnmb"]
+resource_local_to_scene = true
+direction = Vector3(0, 1, 0)
+spread = 0.0
+initial_velocity_min = 6.0
+initial_velocity_max = 6.0
+gravity = Vector3(0, 0, 0)
+use_scale_3d = true
+scale_3d_min = Vector3(1, 0.2, 1)
+scale_3d_max = Vector3(1, 0.2, 1)
+scale_curve = SubResource("CurveTexture_mdx52")
+color_ramp = SubResource("GradientTexture1D_fap5i")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gmncx"]
+resource_local_to_scene = true
+size = Vector3(2, 7, 2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f0fb1"]
+resource_local_to_scene = true
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+albedo_color = Color(0.05416661, 0.65, 0, 1)
+
+[sub_resource type="Gradient" id="Gradient_pjcdu"]
+offsets = PackedFloat32Array(0, 0.31967214, 0.6885246, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 0.9333334, 0, 1, 1, 0, 0, 0.6431373, 0.46, 0, 0, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_mkvl2"]
+gradient = SubResource("Gradient_pjcdu")
+
+[sub_resource type="Curve" id="Curve_f0ryr"]
+_limits = [-200.0, 200.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_2v3mi"]
+curve = SubResource("Curve_f0ryr")
+
+[sub_resource type="Curve" id="Curve_ipgv1"]
+_data = [Vector2(0.5, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_2t48w"]
+curve = SubResource("Curve_ipgv1")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_qnby1"]
+resource_local_to_scene = true
+emission_shape_scale = Vector3(4, 4, 1)
+emission_shape = 3
+emission_box_extents = Vector3(0.5, 0.5, 0.5)
+direction = Vector3(0, 1, 0)
+spread = 90.0
+initial_velocity_min = 5.0
+initial_velocity_max = 12.5
+linear_accel_curve = SubResource("CurveTexture_2v3mi")
+scale_min = 0.75
+scale_max = 1.5
+scale_curve = SubResource("CurveTexture_2t48w")
+color_ramp = SubResource("GradientTexture1D_mkvl2")
+
+[sub_resource type="Curve" id="Curve_rsm1w"]
+_data = [Vector2(0.5, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_f0ryr"]
+curve = SubResource("Curve_rsm1w")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_jr7tl"]
+resource_local_to_scene = true
+emission_shape_scale = Vector3(4, 4, 1)
+emission_shape = 3
+emission_box_extents = Vector3(0.5, 0.5, 0.5)
+use_rotation_3d = true
+rotation_3d_min = Vector3(-90, -90, -90)
+rotation_3d_max = Vector3(90, 90, 90)
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 7.5
+initial_velocity_max = 15.0
+gravity = Vector3(0, -19.6, 0)
+scale_min = 0.25
+scale_max = 0.5
+scale_curve = SubResource("CurveTexture_f0ryr")
+collision_mode = 1
+collision_friction = 0.1
+collision_bounce = 0.3
+collision_use_scale = true
+
+[sub_resource type="Gradient" id="Gradient_f0ryr"]
+colors = PackedColorArray(1, 1, 1, 0.7294118, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_rsm1w"]
+gradient = SubResource("Gradient_f0ryr")
+
+[sub_resource type="Curve" id="Curve_ht71n"]
+_limits = [0.0, 10.0, 0.0, 1.0]
+_data = [Vector2(0, 0.5617981), 0.0, 6.966292, 0, 1, Vector2(1, 7.5280905), 6.966292, 0.0, 1, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_fp8w4"]
+curve = SubResource("Curve_ht71n")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_fyjo1"]
+resource_local_to_scene = true
+direction = Vector3(0, 0, 0)
+spread = 0.0
+gravity = Vector3(0, 0, 0)
+scale_curve = SubResource("CurveTexture_fp8w4")
+color_ramp = SubResource("GradientTexture1D_rsm1w")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_o8pvn"]
+resource_local_to_scene = true
+size = Vector3(1.5, 1, 1.5)
+
+[sub_resource type="Gradient" id="Gradient_fp8w4"]
+offsets = PackedFloat32Array(0, 0.40983605, 0.60655737, 1)
+colors = PackedColorArray(0, 0.83333325, 1, 0.8980392, 0, 0.5333333, 1, 0.84705883, 1, 1, 1, 0.7411765, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ashne"]
+gradient = SubResource("Gradient_fp8w4")
+
+[sub_resource type="Curve" id="Curve_w2n1g"]
+_data = [Vector2(0, 0.50561804), 0.0, 0.0, 0, 0, Vector2(1, 0.8988764), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_yex4w"]
+curve = SubResource("Curve_w2n1g")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_4wq5r"]
+resource_local_to_scene = true
+particle_flag_align_y = true
+direction = Vector3(0, 1, 0)
+spread = 7.5
+initial_velocity_min = 10.0
+initial_velocity_max = 10.0
+scale_curve = SubResource("CurveTexture_yex4w")
+color_ramp = SubResource("GradientTexture1D_ashne")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_62jmv"]
+resource_local_to_scene = true
+size = Vector3(1.5, 4.5, 1.5)
+
+[sub_resource type="Gradient" id="Gradient_ht71n"]
+colors = PackedColorArray(1, 1, 1, 0.7490196, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_0r6d0"]
+gradient = SubResource("Gradient_ht71n")
+
+[sub_resource type="Curve" id="Curve_fp8w4"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.34831464), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_xpmix"]
+curve = SubResource("Curve_fp8w4")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_qpbxl"]
+resource_local_to_scene = true
+emission_shape_scale = Vector3(1.5, 1, 1.5)
+emission_shape = 3
+emission_box_extents = Vector3(0.5, 0.5, 0.5)
+direction = Vector3(0, 1, 0)
+spread = 0.0
+initial_velocity_min = 5.0
+initial_velocity_max = 10.0
+gravity = Vector3(0, 0, 0)
+damping_min = 5.0
+damping_max = 5.0
+scale_curve = SubResource("CurveTexture_xpmix")
+color_ramp = SubResource("GradientTexture1D_0r6d0")
+
+[sub_resource type="Gradient" id="Gradient_w2n1g"]
+colors = PackedColorArray(1, 1, 1, 0.61960787, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_y4xsf"]
+gradient = SubResource("Gradient_w2n1g")
+
+[sub_resource type="Curve" id="Curve_bj4ml"]
+_limits = [0.0, 1.5, 0.0, 1.0]
+_data = [Vector2(0, 0.77528095), 0.0, 0.0, 0, 0, Vector2(1, 1.5), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_8rbo4"]
+curve = SubResource("Curve_bj4ml")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_0qn5x"]
+resource_local_to_scene = true
+gravity = Vector3(0, 0, 0)
+use_scale_3d = true
+scale_3d_min = Vector3(1, 0.2, 1)
+scale_3d_max = Vector3(1, 0.2, 1)
+scale_curve = SubResource("CurveTexture_8rbo4")
+color_ramp = SubResource("GradientTexture1D_y4xsf")
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_ur502"]
 size = Vector3(100, 1, 100)
 
@@ -141,18 +765,202 @@ distance = 4
 width = 3
 remnant_element = 3
 
+[node name="RemnantElement" parent="Map/Bridge" index="1" unique_id=1714504249]
+visible = true
+
+[node name="Visual" parent="Map/Bridge" index="2" unique_id=1790734038]
+size = Vector3(3, 1, 7)
+
+[node name="Start" parent="Map/Bridge" index="3" unique_id=1239206135]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4)
+
+[node name="End" parent="Map/Bridge" index="4" unique_id=1709624611]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4)
+
+[node name="PlantCollision" parent="Map/Bridge/Elements/Plant/PlantMesh/StaticBody3D" parent_id_path=PackedInt32Array(263554299, 422880492) index="0" unique_id=719168239]
+shape = SubResource("BoxShape3D_eivl6")
+
+[node name="Vines" parent="Map/Bridge/Elements/Plant" parent_id_path=PackedInt32Array(263554299, 1430752634) index="1" unique_id=1053623320]
+transform = Transform3D(-1.5298986e-07, 0, 2.25, 0, 1, 0, -3.5, 0, -9.8350625e-08, -0.283, -0.5, 0.379)
+
+[node name="FireVFX" parent="Map/Bridge/Elements/Fire" parent_id_path=PackedInt32Array(263554299, 1398771523) index="0" unique_id=2065835984]
+process_material = SubResource("ParticleProcessMaterial_uixj2")
+
+[node name="FireMesh" parent="Map/Bridge/Elements/Fire" parent_id_path=PackedInt32Array(263554299, 1398771523) index="1" unique_id=235062146]
+size = Vector3(3, 1, 7)
+
+[node name="WaterMesh" parent="Map/Bridge/Elements/Water" parent_id_path=PackedInt32Array(263554299, 1920845415) index="0" unique_id=1874213331]
+size = Vector3(3, 1, 7)
+
+[node name="WindVFX" parent="Map/Bridge/Elements/Wind" parent_id_path=PackedInt32Array(263554299, 1575625041) index="0" unique_id=1985833222]
+process_material = SubResource("ParticleProcessMaterial_rr68p")
+
+[node name="Collision" parent="Map/Bridge/Elements/Wind/KnockArea" parent_id_path=PackedInt32Array(263554299, 130169943) index="0" unique_id=1801022545]
+shape = SubResource("BoxShape3D_ecxla")
+
 [node name="Colune" parent="Map" unique_id=1425063179 instance=ExtResource("8_bxjd0")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.5055082, 0.5, -4)
 size = Vector3(2, 5, 2)
+
+[node name="Visual" parent="Map/Colune/Pivot" parent_id_path=PackedInt32Array(1425063179, 2121658559) index="0" unique_id=726598520]
+size = Vector3(1.6, 5, 2.4)
+
+[node name="Colune" parent="Map/Colune/Pivot" parent_id_path=PackedInt32Array(1425063179, 2121658559) index="1" unique_id=386394106]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+size = Vector3(2, 5, 2)
+
+[node name="Ramp" parent="Map/Colune/Pivot" parent_id_path=PackedInt32Array(1425063179, 2121658559) index="2" unique_id=1996248460]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 2.5, 0)
+mesh = SubResource("PrismMesh_yj20h")
+
+[node name="Vines" parent="Map/Colune/Pivot/Plant" parent_id_path=PackedInt32Array(1425063179, 1884813979) index="1" unique_id=1053623320]
+transform = Transform3D(3.3436994e-15, 4.371139e-08, 1, 1.75, -4.371139e-08, 0, 7.649493e-08, 1, -4.371139e-08, -0.09700608, 1.9837677, 0.7582152)
+
+[node name="FireVFX" parent="Map/Colune/Pivot/Fire" parent_id_path=PackedInt32Array(1425063179, 1440962854) index="0" unique_id=1137364110]
+process_material = SubResource("ParticleProcessMaterial_xqlgm")
+
+[node name="FireExplosionVfx" parent="Map/Colune/Pivot/Fire" parent_id_path=PackedInt32Array(1425063179, 1440962854) index="1" unique_id=1562965091]
+process_material = SubResource("ParticleProcessMaterial_bxjd0")
+
+[node name="DebrisVfx" parent="Map/Colune/Pivot/Fire" parent_id_path=PackedInt32Array(1425063179, 1440962854) index="2" unique_id=74193642]
+process_material = SubResource("ParticleProcessMaterial_urqo2")
+
+[node name="WaveVfx" parent="Map/Colune/Pivot/Fire" parent_id_path=PackedInt32Array(1425063179, 1440962854) index="3" unique_id=1155952324]
+process_material = SubResource("ParticleProcessMaterial_i818r")
+
+[node name="WaterMesh" parent="Map/Colune/Pivot/Water" parent_id_path=PackedInt32Array(1425063179, 2038058403) index="0" unique_id=501331630]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.55, 1)
+size = Vector3(1.2, 5.1, 0.5)
+
+[node name="WaterVfxCircle" parent="Map/Colune/Pivot/Water" parent_id_path=PackedInt32Array(1425063179, 2038058403) index="1" unique_id=2184529]
+process_material = SubResource("ParticleProcessMaterial_5oqs3")
+
+[node name="WaterVfx" parent="Map/Colune/Pivot/Water" parent_id_path=PackedInt32Array(1425063179, 2038058403) index="2" unique_id=2026237770]
+process_material = SubResource("ParticleProcessMaterial_eowlh")
+
+[node name="Collision" parent="Map/Colune/Pivot/Water/WaterArea" parent_id_path=PackedInt32Array(1425063179, 130169943) index="0" unique_id=1801022545]
+shape = SubResource("BoxShape3D_g01lq")
+
+[node name="WindVfx" parent="Map/Colune/Pivot/Wind" parent_id_path=PackedInt32Array(1425063179, 1562005801) index="0" unique_id=40846788]
+process_material = SubResource("ParticleProcessMaterial_h6m1h")
+
+[node name="WindVfxCircle" parent="Map/Colune/Pivot/Wind" parent_id_path=PackedInt32Array(1425063179, 1562005801) index="1" unique_id=347437785]
+process_material = SubResource("ParticleProcessMaterial_d613w")
+
+[node name="WindArea" parent="Map/Colune/Pivot/Wind" parent_id_path=PackedInt32Array(1425063179, 1562005801) index="2" unique_id=159024428]
+size = Vector3(2, 6, 2)
+
+[node name="Collision" parent="Map/Colune/Pivot/Wind/WindArea" index="0" unique_id=1801022545]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+shape = SubResource("BoxShape3D_l6yo6")
 
 [node name="Colune2" parent="Map" unique_id=1808843762 instance=ExtResource("8_bxjd0")]
 transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, 20, 0.5, 10)
 size = Vector3(2, 6, 2)
 
+[node name="Visual" parent="Map/Colune2/Pivot" parent_id_path=PackedInt32Array(1808843762, 2121658559) index="0" unique_id=726598520]
+size = Vector3(1.6, 6, 2.4)
+
+[node name="Colune" parent="Map/Colune2/Pivot" parent_id_path=PackedInt32Array(1808843762, 2121658559) index="1" unique_id=386394106]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+size = Vector3(2, 6, 2)
+
+[node name="Ramp" parent="Map/Colune2/Pivot" parent_id_path=PackedInt32Array(1808843762, 2121658559) index="2" unique_id=1996248460]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 3, 0)
+mesh = SubResource("PrismMesh_fjd1r")
+
+[node name="Vines" parent="Map/Colune2/Pivot/Plant" parent_id_path=PackedInt32Array(1808843762, 1884813979) index="1" unique_id=1053623320]
+transform = Transform3D(4.2035073e-15, 4.371139e-08, 1.25, 2.2, -4.371139e-08, 5.293956e-22, 9.616505e-08, 1, -5.4639237e-08, -0.25596523, 1.9785988, 0.75821495)
+
+[node name="FireVFX" parent="Map/Colune2/Pivot/Fire" parent_id_path=PackedInt32Array(1808843762, 1440962854) index="0" unique_id=1137364110]
+process_material = SubResource("ParticleProcessMaterial_j48vd")
+
+[node name="FireExplosionVfx" parent="Map/Colune2/Pivot/Fire" parent_id_path=PackedInt32Array(1808843762, 1440962854) index="1" unique_id=1562965091]
+process_material = SubResource("ParticleProcessMaterial_y4qt7")
+
+[node name="DebrisVfx" parent="Map/Colune2/Pivot/Fire" parent_id_path=PackedInt32Array(1808843762, 1440962854) index="2" unique_id=74193642]
+process_material = SubResource("ParticleProcessMaterial_2jvhi")
+
+[node name="WaveVfx" parent="Map/Colune2/Pivot/Fire" parent_id_path=PackedInt32Array(1808843762, 1440962854) index="3" unique_id=1155952324]
+process_material = SubResource("ParticleProcessMaterial_5xri2")
+
+[node name="WaterMesh" parent="Map/Colune2/Pivot/Water" parent_id_path=PackedInt32Array(1808843762, 2038058403) index="0" unique_id=501331630]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.05, 1)
+size = Vector3(1.2, 6.1, 0.5)
+
+[node name="WaterVfxCircle" parent="Map/Colune2/Pivot/Water" parent_id_path=PackedInt32Array(1808843762, 2038058403) index="1" unique_id=2184529]
+process_material = SubResource("ParticleProcessMaterial_8nxrg")
+
+[node name="WaterVfx" parent="Map/Colune2/Pivot/Water" parent_id_path=PackedInt32Array(1808843762, 2038058403) index="2" unique_id=2026237770]
+process_material = SubResource("ParticleProcessMaterial_ce4ww")
+
+[node name="Collision" parent="Map/Colune2/Pivot/Water/WaterArea" parent_id_path=PackedInt32Array(1808843762, 130169943) index="0" unique_id=1801022545]
+shape = SubResource("BoxShape3D_mv4ws")
+
+[node name="WindVfx" parent="Map/Colune2/Pivot/Wind" parent_id_path=PackedInt32Array(1808843762, 1562005801) index="0" unique_id=40846788]
+process_material = SubResource("ParticleProcessMaterial_ghxge")
+
+[node name="WindVfxCircle" parent="Map/Colune2/Pivot/Wind" parent_id_path=PackedInt32Array(1808843762, 1562005801) index="1" unique_id=347437785]
+process_material = SubResource("ParticleProcessMaterial_kqnmb")
+
+[node name="WindArea" parent="Map/Colune2/Pivot/Wind" parent_id_path=PackedInt32Array(1808843762, 1562005801) index="2" unique_id=159024428]
+size = Vector3(2, 7, 2)
+
+[node name="Collision" parent="Map/Colune2/Pivot/Wind/WindArea" index="0" unique_id=1801022545]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 0)
+shape = SubResource("BoxShape3D_gmncx")
+
 [node name="Wall" parent="Map" unique_id=327320984 instance=ExtResource("9_urqo2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.468, 0.5, 0.595)
 wall_x = 6.0
 remnant_element = 2
+
+[node name="Visual" parent="Map/Wall/Pivot" parent_id_path=PackedInt32Array(327320984, 1834176749) index="2" unique_id=508041185]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+size = Vector3(4.8, 4.4, 1.2)
+
+[node name="Wall" parent="Map/Wall/Pivot" parent_id_path=PackedInt32Array(327320984, 1834176749) index="3" unique_id=1903849866]
+size = Vector3(6, 4, 1)
+
+[node name="PlantMesh" parent="Map/Wall/Pivot/Element/Plant" parent_id_path=PackedInt32Array(327320984, 1039533345) index="0" unique_id=1601277650]
+material = SubResource("StandardMaterial3D_f0fb1")
+
+[node name="Vines" parent="Map/Wall/Pivot/Element/Plant" parent_id_path=PackedInt32Array(327320984, 1039533345) index="1" unique_id=1053623320]
+transform = Transform3D(2.292823e-15, 4.371139e-08, 2, 1.2, -4.371139e-08, -2.8234432e-22, 5.2453668e-08, 1, -8.742278e-08, -0.39035416, 1.3897696, 0.37891448)
+
+[node name="Vines2" parent="Map/Wall/Pivot/Element/Plant" parent_id_path=PackedInt32Array(327320984, 1039533345) index="2" unique_id=377492974]
+transform = Transform3D(2.3883568e-15, 4.371139e-08, 2, 1.25, -4.371139e-08, 0, 5.4639237e-08, 1, -8.742278e-08, 0, 1.1385391, -0.79798377)
+
+[node name="FireExplosionVfx" parent="Map/Wall/Pivot/Element/Fire" parent_id_path=PackedInt32Array(327320984, 258101788) index="0" unique_id=1326927303]
+process_material = SubResource("ParticleProcessMaterial_qnby1")
+
+[node name="DebrisVfx" parent="Map/Wall/Pivot/Element/Fire" parent_id_path=PackedInt32Array(327320984, 258101788) index="1" unique_id=299852076]
+process_material = SubResource("ParticleProcessMaterial_jr7tl")
+
+[node name="WaveVfx" parent="Map/Wall/Pivot/Element/Fire" parent_id_path=PackedInt32Array(327320984, 258101788) index="2" unique_id=2043434438]
+process_material = SubResource("ParticleProcessMaterial_fyjo1")
+
+[node name="Collision" parent="Map/Wall/Pivot/Element/Water/WaterArea" parent_id_path=PackedInt32Array(327320984, 130169943) index="0" unique_id=1801022545]
+shape = SubResource("BoxShape3D_o8pvn")
+
+[node name="WaterVfx" parent="Map/Wall/Pivot/Element/Water" parent_id_path=PackedInt32Array(327320984, 1827348525) index="1" unique_id=1942630551]
+process_material = SubResource("ParticleProcessMaterial_4wq5r")
+
+[node name="WindArea" parent="Map/Wall/Pivot/Element/Wind" parent_id_path=PackedInt32Array(327320984, 832006630) index="0" unique_id=2053442940]
+size = Vector3(1.5, 4.5, 1.5)
+
+[node name="Collision" parent="Map/Wall/Pivot/Element/Wind/WindArea" index="0" unique_id=1801022545]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 0)
+shape = SubResource("BoxShape3D_62jmv")
+
+[node name="WindVfx" parent="Map/Wall/Pivot/Element/Wind" parent_id_path=PackedInt32Array(327320984, 832006630) index="1" unique_id=1863353020]
+process_material = SubResource("ParticleProcessMaterial_qpbxl")
+
+[node name="WindVfxCircle" parent="Map/Wall/Pivot/Element/Wind" parent_id_path=PackedInt32Array(327320984, 832006630) index="2" unique_id=225130827]
+process_material = SubResource("ParticleProcessMaterial_0qn5x")
+
+[node name="RemnantElement" parent="Map/Wall/Pivot" parent_id_path=PackedInt32Array(327320984, 1834176749) index="5" unique_id=1383002437]
+visible = true
 
 [node name="AreaWin" parent="Map" unique_id=1745516170 instance=ExtResource("10_i818r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08436012, 1.0000005, 20.130041)
@@ -163,4 +971,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.5, -17)
 [node name="CollisionShape3D" parent="Map/AreaKill" index="0" unique_id=717532607]
 shape = SubResource("BoxShape3D_ur502")
 
+[editable path="Map/Bridge"]
+[editable path="Map/Bridge/Elements/Wind/KnockArea"]
+[editable path="Map/Colune"]
+[editable path="Map/Colune/Pivot/Water/WaterArea"]
+[editable path="Map/Colune/Pivot/Wind/WindArea"]
+[editable path="Map/Colune2"]
+[editable path="Map/Colune2/Pivot/Water/WaterArea"]
+[editable path="Map/Colune2/Pivot/Wind/WindArea"]
+[editable path="Map/Wall"]
+[editable path="Map/Wall/Pivot/Element/Water/WaterArea"]
+[editable path="Map/Wall/Pivot/Element/Wind/WindArea"]
 [editable path="Map/AreaKill"]

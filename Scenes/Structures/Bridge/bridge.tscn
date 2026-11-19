@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://xqf1ox4ji8ke" path="res://Scenes/Structures/Bridge/water_logic.gd" id="8_d6ypf"]
 [ext_resource type="PackedScene" uid="uid://cajrdq5in8rka" path="res://Scenes/Components/Knock/knock_area.tscn" id="8_gihvm"]
 [ext_resource type="PackedScene" uid="uid://bim83dp2vei8a" path="res://Scenes/Structures/Misc/arrow_indicator.tscn" id="8_qsb63"]
+[ext_resource type="PackedScene" uid="uid://l7wayl0fj304" path="res://Assets/Vines.glb" id="10_se7f2"]
 [ext_resource type="Shader" uid="uid://bu6cay6w7roab" path="res://Scenes/Structures/Bridge/lava.gdshader" id="10_y4xsf"]
 [ext_resource type="Shader" uid="uid://crd8qxkf4mjx8" path="res://Scenes/Structures/Bridge/water.gdshader" id="12_we6xl"]
 
@@ -39,7 +40,7 @@ albedo_color = Color(0.030000044, 0.6, 0, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_yex4w"]
 material = SubResource("StandardMaterial3D_u3kbb")
-size = Vector3(2, 0.5, 9)
+size = Vector3(3, 0.5, 7)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_u3kbb"]
 resource_local_to_scene = true
@@ -166,16 +167,15 @@ height = 1.5
 radial_segments = 12
 rings = 6
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_we6xl"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_se7f2"]
 resource_local_to_scene = true
 size = Vector3(2, 2, 9)
 
-[node name="Bridge" type="Node3D" unique_id=263554299 node_paths=PackedStringArray("start", "end", "connection", "plant_mesh", "plant_collision", "fire_vfx", "fire_mesh", "water_mesh", "wind_vfx", "wind_area", "fsm", "visual", "remnant_sprite")]
+[node name="Bridge" type="Node3D" unique_id=263554299 node_paths=PackedStringArray("start", "end", "connection", "plant_collision", "fire_vfx", "fire_mesh", "water_mesh", "wind_vfx", "wind_area", "fsm", "visual", "remnant_sprite")]
 script = ExtResource("1_wh7np")
 start = NodePath("Start")
 end = NodePath("End")
 connection = NodePath("Elements")
-plant_mesh = NodePath("Elements/Plant/PlantMesh")
 plant_collision = NodePath("Elements/Plant/PlantMesh/StaticBody3D/PlantCollision")
 fire_vfx = NodePath("Elements/Fire/FireVFX")
 fire_mesh = NodePath("Elements/Fire/FireMesh")
@@ -197,7 +197,7 @@ metadata/_custom_type_script = "uid://cwk4pwboxwsj7"
 
 [node name="Plant" type="Node" parent="FSM" unique_id=740582429 node_paths=PackedStringArray("plant_mesh", "plant_collision")]
 script = ExtResource("4_famb7")
-plant_mesh = NodePath("../../Elements/Plant/PlantMesh")
+plant_mesh = NodePath("../../Elements/Plant/Vines")
 plant_collision = NodePath("../../Elements/Plant/PlantMesh/StaticBody3D/PlantCollision")
 metadata/_custom_type_script = "uid://cwk4pwboxwsj7"
 
@@ -269,6 +269,10 @@ unique_name_in_owner = true
 shape = SubResource("BoxShape3D_u3kbb")
 disabled = true
 
+[node name="Vines" parent="Elements/Plant" unique_id=1053623320 instance=ExtResource("10_se7f2")]
+transform = Transform3D(-2.1855695e-07, 0, 2, 0, 1, 0, -5, 0, -8.742278e-08, -0.283, -0.5, 0.379)
+visible = false
+
 [node name="Fire" type="Node3D" parent="Elements" unique_id=1398771523]
 
 [node name="FireVFX" type="GPUParticles3D" parent="Elements/Fire" unique_id=2065835984]
@@ -328,7 +332,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 force = 125.0
 
 [node name="Collision" parent="Elements/Wind/KnockArea" index="0" unique_id=1801022545]
-shape = SubResource("BoxShape3D_we6xl")
+shape = SubResource("BoxShape3D_se7f2")
 disabled = true
 
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=643455218]

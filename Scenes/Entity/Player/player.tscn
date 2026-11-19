@@ -41,6 +41,42 @@ font_size = 64
 outline_size = 12
 outline_color = Color(0, 0, 0, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m6mwm"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.68, 0.6210667, 0.23800002, 0.6)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_woamp"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 0.8666667, 0, 0.6)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gxo5a"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 0.91333336, 0.35000002, 0.6)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
 [sub_resource type="LabelSettings" id="LabelSettings_u0ya7"]
 font_size = 28
 outline_size = 14
@@ -119,42 +155,6 @@ _source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"32\" height=\"16\">
 "
 base_scale = 3.5
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m6mwm"]
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 4.0
-bg_color = Color(0.1, 0, 0, 0.6)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-corner_detail = 5
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_woamp"]
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 4.0
-bg_color = Color(0.33, 0, 0, 0.6)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-corner_detail = 5
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gxo5a"]
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 4.0
-bg_color = Color(0.24, 0, 0, 0.40784314)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-corner_detail = 5
-
 [sub_resource type="Animation" id="Animation_2du46"]
 length = 0.001
 tracks/0/type = "value"
@@ -184,7 +184,7 @@ tracks/1/keys = {
 
 [sub_resource type="Animation" id="Animation_078to"]
 resource_name = "start"
-length = 7.0
+length = 6.0
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -192,7 +192,7 @@ tracks/0/path = NodePath("UI/Tutorial/Label:visible_ratio")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 4),
+"times": PackedFloat32Array(0, 3.5),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [0.0, 1.0]
@@ -204,7 +204,7 @@ tracks/1/path = NodePath("UI/Tutorial:modulate")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 5, 7),
+"times": PackedFloat32Array(0, 4, 6),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
@@ -216,7 +216,7 @@ tracks/2/path = NodePath("UI/Tutorial")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 7),
+"times": PackedFloat32Array(0, 6),
 "transitions": PackedFloat32Array(1, 1),
 "values": [{
 "args": [],
@@ -233,7 +233,7 @@ tracks/3/path = NodePath("..")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0, 5),
+"times": PackedFloat32Array(0, 4),
 "transitions": PackedFloat32Array(1, 1),
 "values": [{
 "args": [false],
@@ -393,7 +393,7 @@ debug_shape_custom_color = Color(1, 1, 1, 1)
 debug_shape_thickness = 5
 
 [node name="Player_OrbMess" parent="Pivot" unique_id=1520788309 instance=ExtResource("2_iaii1")]
-transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0.13892305, 0)
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0.13892305, 0.21814847)
 
 [node name="Model" type="Node3D" parent="Pivot" unique_id=833943891]
 visible = false
@@ -472,7 +472,7 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("2_2go01")
 player = NodePath("../..")
-reset_button = NodePath("ConfigPanel/MarginContainer/VBoxContainer/Reset")
+reset_button = NodePath("MarginContainer/Reset")
 debug_orbs_button = NodePath("MarginContainer/Buttons/Debug")
 key_label = NodePath("MarginContainer/Keys")
 selection_element_ui = NodePath("MarginContainer/SelectionElement")
@@ -509,6 +509,16 @@ theme_override_constants/margin_left = 32
 theme_override_constants/margin_top = 32
 theme_override_constants/margin_right = 32
 theme_override_constants/margin_bottom = 32
+
+[node name="Reset" type="Button" parent="CanvasLayer/UI/MarginContainer" unique_id=109014551]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_m6mwm")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_woamp")
+theme_override_styles/hover = SubResource("StyleBoxFlat_gxo5a")
+text = "RESTART"
 
 [node name="SelectionElement" type="VBoxContainer" parent="CanvasLayer/UI/MarginContainer" unique_id=2127710576]
 layout_mode = 2
@@ -693,6 +703,7 @@ vertical_alignment = 1
 
 [node name="ConfigPanel" type="PanelContainer" parent="CanvasLayer/UI" unique_id=1491372352 node_paths=PackedStringArray("close_button", "config_button", "menu_button")]
 visible = false
+self_modulate = Color(1, 1, 1, 0.5019608)
 custom_minimum_size = Vector2(425, 500)
 layout_mode = 1
 anchors_preset = 8
@@ -752,16 +763,6 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_font_sizes/font_size = 48
 text = "MENU"
-
-[node name="Reset" type="Button" parent="CanvasLayer/UI/ConfigPanel/MarginContainer/VBoxContainer" unique_id=109014551]
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-theme_override_font_sizes/font_size = 48
-theme_override_styles/normal = SubResource("StyleBoxFlat_m6mwm")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_woamp")
-theme_override_styles/hover = SubResource("StyleBoxFlat_gxo5a")
-text = "RESET"
 
 [node name="UiAnimation" type="AnimationPlayer" parent="CanvasLayer" unique_id=236896029]
 libraries/ = SubResource("AnimationLibrary_4osmd")
