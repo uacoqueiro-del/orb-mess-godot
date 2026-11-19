@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dds5s5jx5lt6p"]
 
 [ext_resource type="Script" uid="uid://bav5lqnskgubm" path="res://Scenes/Structures/Key/key_place.gd" id="1_gy4ww"]
-[ext_resource type="PackedScene" uid="uid://dya81boyenopr" path="res://Assets/Key.glb" id="2_mfg5t"]
+[ext_resource type="PackedScene" uid="uid://c87pugsxr2ph4" path="res://Assets/KeyV2.glb" id="2_mfg5t"]
 
 [sub_resource type="Animation" id="Animation_gy4ww"]
 length = 0.001
@@ -73,11 +73,6 @@ shading_mode = 2
 vertex_color_use_as_albedo = true
 albedo_color = Color(0.32, 0.25514668, 0.115200005, 1)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dtglo"]
-shading_mode = 0
-vertex_color_use_as_albedo = true
-albedo_color = Color(1, 0.8509804, 0, 1)
-
 [node name="KeyPlace" type="Node3D" unique_id=835630597 node_paths=PackedStringArray("key_model", "animation", "detec_area") groups=["Key"]]
 script = ExtResource("1_gy4ww")
 key_model = NodePath("Pivot/KeyModel")
@@ -105,11 +100,5 @@ material = SubResource("StandardMaterial3D_u0ya7")
 [node name="KeyModel" type="Node3D" parent="Pivot" unique_id=1102609720]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 
-[node name="CSGBox3D2" type="CSGBox3D" parent="Pivot/KeyModel" unique_id=1677387577]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.004332632, 0.26046133, -0.076611355)
-visible = false
-size = Vector3(0.4, 1, 0.4)
-material = SubResource("StandardMaterial3D_dtglo")
-
-[node name="Key2" parent="Pivot/KeyModel" unique_id=490246845 instance=ExtResource("2_mfg5t")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.4650879, 0)
+[node name="KeyV22" parent="Pivot/KeyModel" unique_id=1573041500 instance=ExtResource("2_mfg5t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.302268, -3.1977835, 0)

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cq3w3lmeqxr1g" path="res://Scenes/Levels/level_scene.gd" id="1_btxur"]
 [ext_resource type="Script" uid="uid://cen05ljtjv0dk" path="res://Scripts/OrbLose/orb_lose_system.gd" id="2_eivl6"]
+[ext_resource type="Environment" uid="uid://7m0utbm17jah" path="res://Resources/environment.tres" id="3_rr68p"]
 [ext_resource type="PackedScene" uid="uid://c8loi7d8brhpa" path="res://Scenes/Entity/Player/player.tscn" id="3_uixj2"]
 [ext_resource type="Material" uid="uid://dqq0l7dxrwbev" path="res://Assets/Materials/block_material.tres" id="4_eivl6"]
 [ext_resource type="PackedScene" uid="uid://dds5s5jx5lt6p" path="res://Scenes/Structures/Key/key_place.tscn" id="4_rr68p"]
@@ -12,18 +13,6 @@
 [ext_resource type="PackedScene" uid="uid://debrkshsctau0" path="res://Scenes/Structures/Wall/wall.tscn" id="9_urqo2"]
 [ext_resource type="PackedScene" uid="uid://587xpfpq0t0r" path="res://Resources/Areas/Win/area_win.tscn" id="10_i818r"]
 [ext_resource type="PackedScene" uid="uid://c7078np1a3tfe" path="res://Resources/Areas/Kill/area_kill.tscn" id="11_5oqs3"]
-
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_e87hb"]
-sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-
-[sub_resource type="Sky" id="Sky_hein2"]
-sky_material = SubResource("ProceduralSkyMaterial_e87hb")
-
-[sub_resource type="Environment" id="Environment_fu47q"]
-background_mode = 2
-sky = SubResource("Sky_hein2")
-glow_enabled = true
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_eivl6"]
 resource_local_to_scene = true
@@ -661,7 +650,7 @@ script = ExtResource("2_eivl6")
 metadata/_custom_type_script = "uid://cen05ljtjv0dk"
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1138419748]
-environment = SubResource("Environment_fu47q")
+environment = ExtResource("3_rr68p")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1939690017]
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
@@ -813,6 +802,10 @@ size = Vector3(2, 5, 2)
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 2.5, 0)
 mesh = SubResource("PrismMesh_yj20h")
 
+[node name="PlantMesh" parent="Map/Colune/Pivot/Plant" parent_id_path=PackedInt32Array(1425063179, 1884813979) index="0" unique_id=991666131]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.55, 1)
+size = Vector3(1.2, 5.1, 0.2)
+
 [node name="Vines" parent="Map/Colune/Pivot/Plant" parent_id_path=PackedInt32Array(1425063179, 1884813979) index="1" unique_id=1053623320]
 transform = Transform3D(3.3436994e-15, 4.371139e-08, 1, 1.75, -4.371139e-08, 0, 7.649493e-08, 1, -4.371139e-08, -0.09700608, 1.9837677, 0.7582152)
 
@@ -869,6 +862,10 @@ size = Vector3(2, 6, 2)
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 3, 0)
 mesh = SubResource("PrismMesh_fjd1r")
 
+[node name="PlantMesh" parent="Map/Colune2/Pivot/Plant" parent_id_path=PackedInt32Array(1808843762, 1884813979) index="0" unique_id=991666131]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.05, 1)
+size = Vector3(1.2, 6.1, 0.2)
+
 [node name="Vines" parent="Map/Colune2/Pivot/Plant" parent_id_path=PackedInt32Array(1808843762, 1884813979) index="1" unique_id=1053623320]
 transform = Transform3D(4.2035073e-15, 4.371139e-08, 1.25, 2.2, -4.371139e-08, 5.293956e-22, 9.616505e-08, 1, -5.4639237e-08, -0.25596523, 1.9785988, 0.75821495)
 
@@ -923,6 +920,8 @@ size = Vector3(4.8, 4.4, 1.2)
 size = Vector3(6, 4, 1)
 
 [node name="PlantMesh" parent="Map/Wall/Pivot/Element/Plant" parent_id_path=PackedInt32Array(327320984, 1039533345) index="0" unique_id=1601277650]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 0)
+size = Vector3(3.6, 4.1, 1.1)
 material = SubResource("StandardMaterial3D_f0fb1")
 
 [node name="Vines" parent="Map/Wall/Pivot/Element/Plant" parent_id_path=PackedInt32Array(327320984, 1039533345) index="1" unique_id=1053623320]

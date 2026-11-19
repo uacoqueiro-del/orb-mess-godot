@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://dwjtms7pjtjc4" path="res://Assets/Logo_OrbMess - transparente.png" id="3_cjuum"]
 [ext_resource type="Script" uid="uid://bjtx0gasso3si" path="res://Scenes/Menus/Level Select/level_select.gd" id="3_up22a"]
 [ext_resource type="Script" uid="uid://dw5fkaunuarp1" path="res://Scenes/Menus/level_button.gd" id="4_up22a"]
-[ext_resource type="Texture2D" uid="uid://d07esxfarji70" path="res://Assets/Fundo GDR.png" id="6_qq1t5"]
+[ext_resource type="Texture2D" uid="uid://dhkpa8kcnsnde" path="res://Assets/Fundo GDR (1).png" id="6_cjuum"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_u0ya7"]
 font_size = 98
@@ -86,6 +86,7 @@ theme_override_font_sizes/font_size = 48
 text = "Credits"
 
 [node name="LevelSelect" type="Control" parent="." unique_id=24016373 node_paths=PackedStringArray("ui_manager", "unlock_all", "grid")]
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -182,7 +183,6 @@ text = "Soon..."
 
 [node name="CreditsScreen" type="Control" parent="." unique_id=1189949201]
 unique_name_in_owner = true
-visible = false
 layout_mode = 3
 anchors_preset = 8
 anchor_left = 0.5
@@ -218,12 +218,11 @@ horizontal_alignment = 1
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 32
-text = "Djalma Andrade - Art/GDR
-Gabriel Souze - Art/Desing
+text = "Djalma Andrade - Art and Desing
+Gabriel Souze - Art and Desing
 Pedro Miró - Art
-Giovanni Teixeira - Programming/Design
-Ulisses - Programming"
-horizontal_alignment = 1
+Giovanni Teixeira - Programming and Design
+Ulisses Alves​ - Programming"
 vertical_alignment = 1
 
 [node name="GridContainer" type="VBoxContainer" parent="CreditsScreen/VBoxContainer" unique_id=643409321]
@@ -313,7 +312,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-texture = ExtResource("6_qq1t5")
+texture = ExtResource("6_cjuum")
 expand_mode = 3
 stretch_mode = 5
 

@@ -1,0 +1,13 @@
+[gd_resource type="Environment" format=3 uid="uid://7m0utbm17jah"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_e87hb"]
+ground_bottom_color = Color(0.13, 0.13, 0.13, 1)
+
+[sub_resource type="Sky" id="Sky_hein2"]
+sky_material = SubResource("ProceduralSkyMaterial_e87hb")
+
+[resource]
+background_mode = 2
+background_energy_multiplier = 1.15
+sky = SubResource("Sky_hein2")
+glow_enabled = true

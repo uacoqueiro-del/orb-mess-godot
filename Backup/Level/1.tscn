@@ -96,7 +96,7 @@ turbulence_influence_max = 0.05
 resource_local_to_scene = true
 size = Vector3(3, 2, 11)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kblo8"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_31ols"]
 resource_local_to_scene = true
 vertex_color_use_as_albedo = true
 vertex_color_is_srgb = true
@@ -124,7 +124,7 @@ point_count = 2
 [sub_resource type="CurveTexture" id="CurveTexture_2t48w"]
 curve = SubResource("Curve_ipgv1")
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_gf6kr"]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_2r2rq"]
 resource_local_to_scene = true
 emission_shape_scale = Vector3(4, 4, 1)
 emission_shape = 3
@@ -146,7 +146,7 @@ point_count = 2
 [sub_resource type="CurveTexture" id="CurveTexture_f0ryr"]
 curve = SubResource("Curve_rsm1w")
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_31ols"]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_l1biw"]
 resource_local_to_scene = true
 emission_shape_scale = Vector3(4, 4, 1)
 emission_shape = 3
@@ -181,7 +181,7 @@ point_count = 2
 [sub_resource type="CurveTexture" id="CurveTexture_fp8w4"]
 curve = SubResource("Curve_ht71n")
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_2r2rq"]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_23eh7"]
 resource_local_to_scene = true
 direction = Vector3(0, 0, 0)
 spread = 0.0
@@ -189,7 +189,7 @@ gravity = Vector3(0, 0, 0)
 scale_curve = SubResource("CurveTexture_fp8w4")
 color_ramp = SubResource("GradientTexture1D_rsm1w")
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_l1biw"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_0epoy"]
 resource_local_to_scene = true
 size = Vector3(1.5, 1, 1.5)
 
@@ -207,7 +207,7 @@ point_count = 2
 [sub_resource type="CurveTexture" id="CurveTexture_yex4w"]
 curve = SubResource("Curve_w2n1g")
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_23eh7"]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_85c2t"]
 resource_local_to_scene = true
 particle_flag_align_y = true
 direction = Vector3(0, 1, 0)
@@ -217,7 +217,7 @@ initial_velocity_max = 10.0
 scale_curve = SubResource("CurveTexture_yex4w")
 color_ramp = SubResource("GradientTexture1D_ashne")
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_0epoy"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_asmfo"]
 resource_local_to_scene = true
 size = Vector3(1.5, 4.5, 1.5)
 
@@ -234,7 +234,7 @@ point_count = 2
 [sub_resource type="CurveTexture" id="CurveTexture_xpmix"]
 curve = SubResource("Curve_fp8w4")
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_85c2t"]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_hhiwp"]
 resource_local_to_scene = true
 emission_shape_scale = Vector3(1.5, 1, 1.5)
 emission_shape = 3
@@ -263,7 +263,7 @@ point_count = 2
 [sub_resource type="CurveTexture" id="CurveTexture_8rbo4"]
 curve = SubResource("Curve_bj4ml")
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_asmfo"]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_sknik"]
 resource_local_to_scene = true
 gravity = Vector3(0, 0, 0)
 use_scale_3d = true
@@ -272,7 +272,7 @@ scale_3d_max = Vector3(1, 0.2, 1)
 scale_curve = SubResource("CurveTexture_8rbo4")
 color_ramp = SubResource("GradientTexture1D_y4xsf")
 
-[sub_resource type="PrismMesh" id="PrismMesh_hhiwp"]
+[sub_resource type="PrismMesh" id="PrismMesh_1afn6"]
 resource_local_to_scene = true
 lightmap_size_hint = Vector2i(24, 66)
 left_to_right = 0.0
@@ -300,7 +300,7 @@ point_count = 2
 [sub_resource type="CurveTexture" id="CurveTexture_eu2dv"]
 curve = SubResource("Curve_pyjkb")
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_iwcej"]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_314hb"]
 resource_local_to_scene = true
 emission_shape_scale = Vector3(2, 5, 2)
 emission_shape = 3
@@ -340,7 +340,7 @@ point_count = 2
 [sub_resource type="CurveTexture" id="CurveTexture_smm2f"]
 curve = SubResource("Curve_cju2a")
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_35tmo"]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_fdrst"]
 resource_local_to_scene = true
 emission_shape_scale = Vector3(4, 4, 1)
 emission_shape = 3
@@ -362,7 +362,7 @@ point_count = 2
 [sub_resource type="CurveTexture" id="CurveTexture_0lhc2"]
 curve = SubResource("Curve_eov7x")
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_yfxbn"]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_pyjkb"]
 resource_local_to_scene = true
 emission_shape_scale = Vector3(4, 4, 1)
 emission_shape = 3
@@ -397,7 +397,7 @@ point_count = 2
 [sub_resource type="CurveTexture" id="CurveTexture_yrhu5"]
 curve = SubResource("Curve_syyif")
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ipbtn"]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_eu2dv"]
 resource_local_to_scene = true
 direction = Vector3(0, 0, 0)
 spread = 0.0
@@ -419,7 +419,7 @@ point_count = 2
 [sub_resource type="CurveTexture" id="CurveTexture_mdx52"]
 curve = SubResource("Curve_6k24j")
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_bh3f2"]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_iwcej"]
 resource_local_to_scene = true
 gravity = Vector3(0, 0, 0)
 use_scale_3d = true
@@ -442,7 +442,7 @@ point_count = 2
 [sub_resource type="CurveTexture" id="CurveTexture_xnpun"]
 curve = SubResource("Curve_p36v1")
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_u1j6k"]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_2783n"]
 resource_local_to_scene = true
 particle_flag_align_y = true
 emission_shape_scale = Vector3(0.75, 0.1, 0.75)
@@ -455,7 +455,7 @@ initial_velocity_max = 3.0
 scale_curve = SubResource("CurveTexture_xnpun")
 color_ramp = SubResource("GradientTexture1D_aqy3r")
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_h72x3"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_c3jci"]
 resource_local_to_scene = true
 size = Vector3(3, 5, 3)
 
@@ -472,7 +472,7 @@ point_count = 2
 [sub_resource type="CurveTexture" id="CurveTexture_iamwm"]
 curve = SubResource("Curve_iwgv4")
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_3vutl"]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_pk1ee"]
 resource_local_to_scene = true
 emission_shape_scale = Vector3(1.5, 1, 1.5)
 emission_shape = 3
@@ -489,7 +489,7 @@ scale_max = 0.79999995
 scale_curve = SubResource("CurveTexture_iamwm")
 color_ramp = SubResource("GradientTexture1D_cd5pv")
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_2dj3h"]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_vv1xx"]
 resource_local_to_scene = true
 direction = Vector3(0, 1, 0)
 spread = 0.0
@@ -502,7 +502,7 @@ scale_3d_max = Vector3(1, 0.2, 1)
 scale_curve = SubResource("CurveTexture_mdx52")
 color_ramp = SubResource("GradientTexture1D_fap5i")
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_x31vn"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_cju2a"]
 resource_local_to_scene = true
 size = Vector3(2, 8, 2)
 
@@ -583,7 +583,9 @@ size = Vector3(4, 4.4, 1.2)
 size = Vector3(5, 4, 1)
 
 [node name="PlantMesh" parent="Wall/Pivot/Element/Plant" parent_id_path=PackedInt32Array(327320984, 1039533345) index="0" unique_id=1601277650]
-material = SubResource("StandardMaterial3D_kblo8")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 0)
+size = Vector3(3, 4.1, 1.1)
+material = SubResource("StandardMaterial3D_31ols")
 
 [node name="Vines" parent="Wall/Pivot/Element/Plant" parent_id_path=PackedInt32Array(327320984, 1039533345) index="1" unique_id=1053623320]
 transform = Transform3D(2.8660285e-15, 4.371139e-08, 1.5, 1.5, -4.371139e-08, -3.1763736e-22, 6.556708e-08, 1, -6.556708e-08, 0, 0.96316385, 0.37891436)
@@ -592,32 +594,32 @@ transform = Transform3D(2.8660285e-15, 4.371139e-08, 1.5, 1.5, -4.371139e-08, -3
 transform = Transform3D(2.8660283e-15, 4.371139e-08, 1.5, 1.5, -4.371139e-08, 0, 6.556708e-08, 1, -6.556708e-08, 0, 1.0110438, -0.79798365)
 
 [node name="FireExplosionVfx" parent="Wall/Pivot/Element/Fire" parent_id_path=PackedInt32Array(327320984, 258101788) index="0" unique_id=1326927303]
-process_material = SubResource("ParticleProcessMaterial_gf6kr")
-
-[node name="DebrisVfx" parent="Wall/Pivot/Element/Fire" parent_id_path=PackedInt32Array(327320984, 258101788) index="1" unique_id=299852076]
-process_material = SubResource("ParticleProcessMaterial_31ols")
-
-[node name="WaveVfx" parent="Wall/Pivot/Element/Fire" parent_id_path=PackedInt32Array(327320984, 258101788) index="2" unique_id=2043434438]
 process_material = SubResource("ParticleProcessMaterial_2r2rq")
 
+[node name="DebrisVfx" parent="Wall/Pivot/Element/Fire" parent_id_path=PackedInt32Array(327320984, 258101788) index="1" unique_id=299852076]
+process_material = SubResource("ParticleProcessMaterial_l1biw")
+
+[node name="WaveVfx" parent="Wall/Pivot/Element/Fire" parent_id_path=PackedInt32Array(327320984, 258101788) index="2" unique_id=2043434438]
+process_material = SubResource("ParticleProcessMaterial_23eh7")
+
 [node name="Collision" parent="Wall/Pivot/Element/Water/WaterArea" parent_id_path=PackedInt32Array(327320984, 130169943) index="0" unique_id=1801022545]
-shape = SubResource("BoxShape3D_l1biw")
+shape = SubResource("BoxShape3D_0epoy")
 
 [node name="WaterVfx" parent="Wall/Pivot/Element/Water" parent_id_path=PackedInt32Array(327320984, 1827348525) index="1" unique_id=1942630551]
-process_material = SubResource("ParticleProcessMaterial_23eh7")
+process_material = SubResource("ParticleProcessMaterial_85c2t")
 
 [node name="WindArea" parent="Wall/Pivot/Element/Wind" parent_id_path=PackedInt32Array(327320984, 832006630) index="0" unique_id=2053442940]
 size = Vector3(1.5, 4.5, 1.5)
 
 [node name="Collision" parent="Wall/Pivot/Element/Wind/WindArea" index="0" unique_id=1801022545]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 0)
-shape = SubResource("BoxShape3D_0epoy")
+shape = SubResource("BoxShape3D_asmfo")
 
 [node name="WindVfx" parent="Wall/Pivot/Element/Wind" parent_id_path=PackedInt32Array(327320984, 832006630) index="1" unique_id=1863353020]
-process_material = SubResource("ParticleProcessMaterial_85c2t")
+process_material = SubResource("ParticleProcessMaterial_hhiwp")
 
 [node name="WindVfxCircle" parent="Wall/Pivot/Element/Wind" parent_id_path=PackedInt32Array(327320984, 832006630) index="2" unique_id=225130827]
-process_material = SubResource("ParticleProcessMaterial_asmfo")
+process_material = SubResource("ParticleProcessMaterial_sknik")
 
 [node name="Colune" parent="." unique_id=1425063179 instance=ExtResource("3_2v3mi")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45626402, -32)
@@ -632,48 +634,52 @@ size = Vector3(2, 7, 2)
 
 [node name="Ramp" parent="Colune/Pivot" parent_id_path=PackedInt32Array(1425063179, 2121658559) index="2" unique_id=1996248460]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 3.5, 0)
-mesh = SubResource("PrismMesh_hhiwp")
+mesh = SubResource("PrismMesh_1afn6")
+
+[node name="PlantMesh" parent="Colune/Pivot/Plant" parent_id_path=PackedInt32Array(1425063179, 1884813979) index="0" unique_id=991666131]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.55, 1)
+size = Vector3(1.2, 7.1, 0.2)
 
 [node name="Vines" parent="Colune/Pivot/Plant" parent_id_path=PackedInt32Array(1425063179, 1884813979) index="1" unique_id=1053623320]
 transform = Transform3D(4.7767136e-15, 4.371139e-08, 1.2, 2.5, -4.371139e-08, 0, 1.09278474e-07, 1, -5.2453668e-08, -0.25596488, 2.696298, 0.79087067)
 
 [node name="FireVFX" parent="Colune/Pivot/Fire" parent_id_path=PackedInt32Array(1425063179, 1440962854) index="0" unique_id=1137364110]
-process_material = SubResource("ParticleProcessMaterial_iwcej")
+process_material = SubResource("ParticleProcessMaterial_314hb")
 
 [node name="FireExplosionVfx" parent="Colune/Pivot/Fire" parent_id_path=PackedInt32Array(1425063179, 1440962854) index="1" unique_id=1562965091]
-process_material = SubResource("ParticleProcessMaterial_35tmo")
+process_material = SubResource("ParticleProcessMaterial_fdrst")
 
 [node name="DebrisVfx" parent="Colune/Pivot/Fire" parent_id_path=PackedInt32Array(1425063179, 1440962854) index="2" unique_id=74193642]
-process_material = SubResource("ParticleProcessMaterial_yfxbn")
+process_material = SubResource("ParticleProcessMaterial_pyjkb")
 
 [node name="WaveVfx" parent="Colune/Pivot/Fire" parent_id_path=PackedInt32Array(1425063179, 1440962854) index="3" unique_id=1155952324]
-process_material = SubResource("ParticleProcessMaterial_ipbtn")
+process_material = SubResource("ParticleProcessMaterial_eu2dv")
 
 [node name="WaterMesh" parent="Colune/Pivot/Water" parent_id_path=PackedInt32Array(1425063179, 2038058403) index="0" unique_id=501331630]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.55, 1)
 size = Vector3(1.2, 7.1, 0.5)
 
 [node name="WaterVfxCircle" parent="Colune/Pivot/Water" parent_id_path=PackedInt32Array(1425063179, 2038058403) index="1" unique_id=2184529]
-process_material = SubResource("ParticleProcessMaterial_bh3f2")
+process_material = SubResource("ParticleProcessMaterial_iwcej")
 
 [node name="WaterVfx" parent="Colune/Pivot/Water" parent_id_path=PackedInt32Array(1425063179, 2038058403) index="2" unique_id=2026237770]
-process_material = SubResource("ParticleProcessMaterial_u1j6k")
+process_material = SubResource("ParticleProcessMaterial_2783n")
 
 [node name="Collision" parent="Colune/Pivot/Water/WaterArea" parent_id_path=PackedInt32Array(1425063179, 130169943) index="0" unique_id=1801022545]
-shape = SubResource("BoxShape3D_h72x3")
+shape = SubResource("BoxShape3D_c3jci")
 
 [node name="WindVfx" parent="Colune/Pivot/Wind" parent_id_path=PackedInt32Array(1425063179, 1562005801) index="0" unique_id=40846788]
-process_material = SubResource("ParticleProcessMaterial_3vutl")
+process_material = SubResource("ParticleProcessMaterial_pk1ee")
 
 [node name="WindVfxCircle" parent="Colune/Pivot/Wind" parent_id_path=PackedInt32Array(1425063179, 1562005801) index="1" unique_id=347437785]
-process_material = SubResource("ParticleProcessMaterial_2dj3h")
+process_material = SubResource("ParticleProcessMaterial_vv1xx")
 
 [node name="WindArea" parent="Colune/Pivot/Wind" parent_id_path=PackedInt32Array(1425063179, 1562005801) index="2" unique_id=159024428]
 size = Vector3(2, 8, 2)
 
 [node name="Collision" parent="Colune/Pivot/Wind/WindArea" index="0" unique_id=1801022545]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
-shape = SubResource("BoxShape3D_x31vn")
+shape = SubResource("BoxShape3D_cju2a")
 
 [node name="AreaWin" parent="." unique_id=1745516170 instance=ExtResource("4_065u8")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -13, 1, -2)
