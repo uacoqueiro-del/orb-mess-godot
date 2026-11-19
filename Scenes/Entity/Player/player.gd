@@ -3,10 +3,11 @@ extends CharacterBody3D
 
 @export var show_ui_tutorial:= false
 @export var plant_ray_cast_node:Node3D
+@export var pivot: Node3D
 @export var model_pivot:Node3D
 @export var ground_ray:RayCast3D
 @export var selection_element_ui:Control
-@onready var animation_player: AnimationPlayer = %AnimationPlayer
+@export var animation_player: AnimationPlayer 
 @export var ui_animation: AnimationPlayer
 
 @export var elements_inventory:Dictionary[Global.ELEMENTAL_STATE,int] = {
@@ -86,8 +87,8 @@ func rotate_pivot(delta:float):
 		var target_transform = global_transform.looking_at(target, Vector3.UP)
 		var target_rotation = target_transform.basis.get_euler().y + PI
 		
-		model_pivot.global_rotation.y = lerp_angle(
-			model_pivot.global_rotation.y,
+		pivot.global_rotation.y = lerp_angle(
+			pivot.global_rotation.y,
 			target_rotation,
 			12.0 * delta
 		)
@@ -97,7 +98,11 @@ func moviment_logic(delta:float):
 	if Global.game_state == Global.GAME_STATE.Default and direction:
 		velocity.x = direction.x * speed * delta
 		velocity.z = direction.z * speed * delta
+		if not animation_player.is_playing():
+			animation_player.play("walk")
 	else:
+		if animation_player.current_animation == "walk":
+			animation_player.stop()
 		velocity.x = 0
 		velocity.z = 0
 

@@ -354,16 +354,18 @@ _data = {
 &"start": SubResource("Animation_078to")
 }
 
-[node name="Player" type="CharacterBody3D" unique_id=1400774147 node_paths=PackedStringArray("plant_ray_cast_node", "model_pivot", "ground_ray", "selection_element_ui", "ui_animation") groups=["Player"]]
+[node name="Player" type="CharacterBody3D" unique_id=1400774147 node_paths=PackedStringArray("plant_ray_cast_node", "pivot", "model_pivot", "ground_ray", "selection_element_ui", "animation_player", "ui_animation") groups=["Player"]]
 collision_layer = 3
 collision_mask = 3
 floor_constant_speed = true
 floor_max_angle = 1.394518
 script = ExtResource("1_wpwoo")
 plant_ray_cast_node = NodePath("Pivot/PlantRayCasts")
+pivot = NodePath("Pivot")
 model_pivot = NodePath("Pivot/Player_OrbMess")
 ground_ray = NodePath("Pivot/RayGround")
 selection_element_ui = NodePath("CanvasLayer/UI/MarginContainer/SelectionElement")
+animation_player = NodePath("AnimationPlayer")
 ui_animation = NodePath("CanvasLayer/UiAnimation")
 
 [node name="Collision" type="CollisionShape3D" parent="." unique_id=340804206]
@@ -382,7 +384,7 @@ debug_shape_custom_color = Color(1, 1, 1, 1)
 debug_shape_thickness = 5
 
 [node name="Player_OrbMess" parent="Pivot" unique_id=1520788309 instance=ExtResource("2_iaii1")]
-transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0.13892305, 0.21814847)
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 2.9999998, 0, 0, 0)
 
 [node name="Model" type="Node3D" parent="Pivot" unique_id=833943891]
 visible = false
