@@ -98,6 +98,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("BoxShape3D_i5q2c")
 
 [node name="CSGBox3D" type="CSGBox3D" parent="Pivot" unique_id=586307234]
+visible = false
 size = Vector3(1.25, 0.25, 1.25)
 material = SubResource("StandardMaterial3D_u0ya7")
 

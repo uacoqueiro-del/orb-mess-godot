@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://djiv13l7lrr50" path="res://Scenes/Components/State/Structure/Colune/colune_wind_state.gd" id="7_dfn4i"]
 [ext_resource type="Material" uid="uid://dqq0l7dxrwbev" path="res://Assets/Materials/block_material.tres" id="8_62khr"]
 [ext_resource type="Texture2D" uid="uid://c56qrc47d3ifv" path="res://Assets/explosion.png" id="9_dfn4i"]
+[ext_resource type="PackedScene" uid="uid://l7wayl0fj304" path="res://Assets/Vines.glb" id="9_jl317"]
 [ext_resource type="Texture2D" uid="uid://du2xawhdq6www" path="res://Assets/icon.svg" id="9_ntaxs"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dfn4i"]
@@ -30,27 +31,27 @@ vertex_color_use_as_albedo = true
 vertex_color_is_srgb = true
 albedo_color = Color(0, 0.67, 0.15633334, 1)
 
-[sub_resource type="Gradient" id="Gradient_u3kbb"]
+[sub_resource type="Gradient" id="Gradient_sknik"]
 offsets = PackedFloat32Array(0, 0.21311475, 0.5081967, 0.75409836, 1)
 colors = PackedColorArray(1, 0.896, 0.48000002, 1, 1, 0.75, 0, 1, 1, 0, 0, 1, 0.11, 0, 0, 0.7647059, 0.11, 0, 0, 0)
 
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_u3kbb"]
-gradient = SubResource("Gradient_u3kbb")
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_1afn6"]
+gradient = SubResource("Gradient_sknik")
 
-[sub_resource type="Curve" id="Curve_ddaag"]
+[sub_resource type="Curve" id="Curve_314hb"]
 _limits = [-200.0, 200.0, 0.0, 1.0]
 _data = [Vector2(0, 2.2471924), 0.0, 130.14166, 0, 0, Vector2(0.8175675, 65.16855), 215.20161, 215.20161, 0, 0, Vector2(1, 200), 718.38184, 0.0, 0, 0]
 point_count = 3
 
-[sub_resource type="CurveTexture" id="CurveTexture_1df5h"]
-curve = SubResource("Curve_ddaag")
+[sub_resource type="CurveTexture" id="CurveTexture_fdrst"]
+curve = SubResource("Curve_314hb")
 
-[sub_resource type="Curve" id="Curve_i7m8e"]
+[sub_resource type="Curve" id="Curve_pyjkb"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.516854), 0.0, 0.0, 0, 0]
 point_count = 2
 
-[sub_resource type="CurveTexture" id="CurveTexture_ashne"]
-curve = SubResource("Curve_i7m8e")
+[sub_resource type="CurveTexture" id="CurveTexture_eu2dv"]
+curve = SubResource("Curve_pyjkb")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_5duad"]
 resource_local_to_scene = true
@@ -64,11 +65,11 @@ initial_velocity_max = 0.099999994
 gravity = Vector3(0, 0, 0)
 linear_accel_min = 0.09999776
 linear_accel_max = 0.19999775
-linear_accel_curve = SubResource("CurveTexture_1df5h")
+linear_accel_curve = SubResource("CurveTexture_fdrst")
 scale_min = 0.5
 scale_max = 0.5
-scale_curve = SubResource("CurveTexture_ashne")
-color_ramp = SubResource("GradientTexture1D_u3kbb")
+scale_curve = SubResource("CurveTexture_eu2dv")
+color_ramp = SubResource("GradientTexture1D_1afn6")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mkvl2"]
 transparency = 1
@@ -79,27 +80,27 @@ vertex_color_use_as_albedo = true
 material = SubResource("StandardMaterial3D_mkvl2")
 size = Vector3(0.65, 0.65, 0.65)
 
-[sub_resource type="Gradient" id="Gradient_pjcdu"]
+[sub_resource type="Gradient" id="Gradient_2783n"]
 offsets = PackedFloat32Array(0, 0.31967214, 0.6885246, 1)
 colors = PackedColorArray(1, 1, 1, 1, 1, 0.9333334, 0, 1, 1, 0, 0, 0.6431373, 0.46, 0, 0, 0)
 
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_mkvl2"]
-gradient = SubResource("Gradient_pjcdu")
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_c3jci"]
+gradient = SubResource("Gradient_2783n")
 
-[sub_resource type="Curve" id="Curve_f0ryr"]
+[sub_resource type="Curve" id="Curve_pk1ee"]
 _limits = [-200.0, 200.0, 0.0, 1.0]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
 point_count = 2
 
-[sub_resource type="CurveTexture" id="CurveTexture_arba8"]
-curve = SubResource("Curve_f0ryr")
+[sub_resource type="CurveTexture" id="CurveTexture_vv1xx"]
+curve = SubResource("Curve_pk1ee")
 
-[sub_resource type="Curve" id="Curve_ipgv1"]
+[sub_resource type="Curve" id="Curve_cju2a"]
 _data = [Vector2(0.5, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 2
 
-[sub_resource type="CurveTexture" id="CurveTexture_2t48w"]
-curve = SubResource("Curve_ipgv1")
+[sub_resource type="CurveTexture" id="CurveTexture_smm2f"]
+curve = SubResource("Curve_cju2a")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_jl317"]
 resource_local_to_scene = true
@@ -110,11 +111,11 @@ direction = Vector3(0, 1, 0)
 spread = 90.0
 initial_velocity_min = 5.0
 initial_velocity_max = 12.5
-linear_accel_curve = SubResource("CurveTexture_arba8")
+linear_accel_curve = SubResource("CurveTexture_vv1xx")
 scale_min = 0.75
 scale_max = 1.5
-scale_curve = SubResource("CurveTexture_2t48w")
-color_ramp = SubResource("GradientTexture1D_mkvl2")
+scale_curve = SubResource("CurveTexture_smm2f")
+color_ramp = SubResource("GradientTexture1D_c3jci")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ashne"]
 transparency = 1
@@ -126,12 +127,12 @@ material = SubResource("StandardMaterial3D_ashne")
 radial_segments = 12
 rings = 4
 
-[sub_resource type="Curve" id="Curve_rsm1w"]
+[sub_resource type="Curve" id="Curve_eov7x"]
 _data = [Vector2(0.5, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 2
 
-[sub_resource type="CurveTexture" id="CurveTexture_f0ryr"]
-curve = SubResource("Curve_rsm1w")
+[sub_resource type="CurveTexture" id="CurveTexture_0lhc2"]
+curve = SubResource("Curve_eov7x")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_q63lo"]
 resource_local_to_scene = true
@@ -148,7 +149,7 @@ initial_velocity_max = 15.0
 gravity = Vector3(0, -19.6, 0)
 scale_min = 0.25
 scale_max = 0.5
-scale_curve = SubResource("CurveTexture_f0ryr")
+scale_curve = SubResource("CurveTexture_0lhc2")
 collision_mode = 1
 collision_friction = 0.1
 collision_bounce = 0.3
@@ -156,27 +157,27 @@ collision_use_scale = true
 
 [sub_resource type="BoxMesh" id="BoxMesh_0fwgq"]
 
-[sub_resource type="Gradient" id="Gradient_f0ryr"]
+[sub_resource type="Gradient" id="Gradient_6brcg"]
 colors = PackedColorArray(1, 1, 1, 0.7294118, 1, 1, 1, 0)
 
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_rsm1w"]
-gradient = SubResource("Gradient_f0ryr")
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ua3ls"]
+gradient = SubResource("Gradient_6brcg")
 
-[sub_resource type="Curve" id="Curve_ht71n"]
+[sub_resource type="Curve" id="Curve_syyif"]
 _limits = [0.0, 10.0, 0.0, 1.0]
 _data = [Vector2(0, 0.5617981), 0.0, 6.966292, 0, 1, Vector2(1, 7.5280905), 6.966292, 0.0, 1, 0]
 point_count = 2
 
-[sub_resource type="CurveTexture" id="CurveTexture_fp8w4"]
-curve = SubResource("Curve_ht71n")
+[sub_resource type="CurveTexture" id="CurveTexture_yrhu5"]
+curve = SubResource("Curve_syyif")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_2tqgx"]
 resource_local_to_scene = true
 direction = Vector3(0, 0, 0)
 spread = 0.0
 gravity = Vector3(0, 0, 0)
-scale_curve = SubResource("CurveTexture_fp8w4")
-color_ramp = SubResource("GradientTexture1D_rsm1w")
+scale_curve = SubResource("CurveTexture_yrhu5")
+color_ramp = SubResource("GradientTexture1D_ua3ls")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yex4w"]
 transparency = 1
@@ -647,19 +648,19 @@ animations = [{
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ntaxs"]
 albedo_color = Color(0.14999998, 0.5608331, 1, 1)
 
-[sub_resource type="Gradient" id="Gradient_w2n1g"]
+[sub_resource type="Gradient" id="Gradient_5hqen"]
 colors = PackedColorArray(1, 1, 1, 0.61960787, 1, 1, 1, 0)
 
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_y4xsf"]
-gradient = SubResource("Gradient_w2n1g")
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_fap5i"]
+gradient = SubResource("Gradient_5hqen")
 
-[sub_resource type="Curve" id="Curve_bj4ml"]
+[sub_resource type="Curve" id="Curve_6k24j"]
 _limits = [0.0, 1.5, 0.0, 1.0]
 _data = [Vector2(0, 0.77528095), 0.0, 0.0, 0, 0, Vector2(1, 1.5), 0.0, 0.0, 0, 0]
 point_count = 2
 
-[sub_resource type="CurveTexture" id="CurveTexture_8rbo4"]
-curve = SubResource("Curve_bj4ml")
+[sub_resource type="CurveTexture" id="CurveTexture_mdx52"]
+curve = SubResource("Curve_6k24j")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_62khr"]
 resource_local_to_scene = true
@@ -667,8 +668,8 @@ gravity = Vector3(0, 0, 0)
 use_scale_3d = true
 scale_3d_min = Vector3(1, 0.2, 1)
 scale_3d_max = Vector3(1, 0.2, 1)
-scale_curve = SubResource("CurveTexture_8rbo4")
-color_ramp = SubResource("GradientTexture1D_y4xsf")
+scale_curve = SubResource("CurveTexture_mdx52")
+color_ramp = SubResource("GradientTexture1D_fap5i")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i8ttc"]
 transparency = 1
@@ -682,19 +683,19 @@ outer_radius = 1.5
 rings = 12
 ring_segments = 6
 
-[sub_resource type="Gradient" id="Gradient_fp8w4"]
+[sub_resource type="Gradient" id="Gradient_fe1n5"]
 offsets = PackedFloat32Array(0, 0.40983605, 0.60655737, 1)
 colors = PackedColorArray(0, 0.83333325, 1, 0.8980392, 0, 0.5333333, 1, 0.84705883, 1, 1, 1, 0.7411765, 1, 1, 1, 0)
 
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_ashne"]
-gradient = SubResource("Gradient_fp8w4")
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_aqy3r"]
+gradient = SubResource("Gradient_fe1n5")
 
-[sub_resource type="Curve" id="Curve_w2n1g"]
+[sub_resource type="Curve" id="Curve_p36v1"]
 _data = [Vector2(0, 0.50561804), 0.0, 0.0, 0, 0, Vector2(1, 0.8988764), 0.0, 0.0, 0, 0]
 point_count = 2
 
-[sub_resource type="CurveTexture" id="CurveTexture_yex4w"]
-curve = SubResource("Curve_w2n1g")
+[sub_resource type="CurveTexture" id="CurveTexture_xnpun"]
+curve = SubResource("Curve_p36v1")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_i8ttc"]
 resource_local_to_scene = true
@@ -706,8 +707,8 @@ direction = Vector3(0, 1, 0)
 spread = 7.5
 initial_velocity_min = 3.0
 initial_velocity_max = 3.0
-scale_curve = SubResource("CurveTexture_yex4w")
-color_ramp = SubResource("GradientTexture1D_ashne")
+scale_curve = SubResource("CurveTexture_xnpun")
+color_ramp = SubResource("GradientTexture1D_aqy3r")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bj4ml"]
 transparency = 1
@@ -756,22 +757,22 @@ vertex_color_is_srgb = true
 material = SubResource("StandardMaterial3D_wt34f")
 size = Vector3(0.1, 1, 1)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_dfn4i"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_fthd4"]
 resource_local_to_scene = true
 size = Vector3(3, 5, 3)
 
-[sub_resource type="Gradient" id="Gradient_ht71n"]
+[sub_resource type="Gradient" id="Gradient_48rmg"]
 colors = PackedColorArray(1, 1, 1, 0.7490196, 1, 1, 1, 0)
 
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_0r6d0"]
-gradient = SubResource("Gradient_ht71n")
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_cd5pv"]
+gradient = SubResource("Gradient_48rmg")
 
-[sub_resource type="Curve" id="Curve_fp8w4"]
+[sub_resource type="Curve" id="Curve_iwgv4"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.34831464), 0.0, 0.0, 0, 0]
 point_count = 2
 
-[sub_resource type="CurveTexture" id="CurveTexture_xpmix"]
-curve = SubResource("Curve_fp8w4")
+[sub_resource type="CurveTexture" id="CurveTexture_iamwm"]
+curve = SubResource("Curve_iwgv4")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ntaxs"]
 resource_local_to_scene = true
@@ -787,8 +788,8 @@ damping_min = 5.0
 damping_max = 5.0
 scale_min = 0.79999995
 scale_max = 0.79999995
-scale_curve = SubResource("CurveTexture_xpmix")
-color_ramp = SubResource("GradientTexture1D_0r6d0")
+scale_curve = SubResource("CurveTexture_iamwm")
+color_ramp = SubResource("GradientTexture1D_cd5pv")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_62khr"]
 transparency = 1
@@ -810,8 +811,8 @@ gravity = Vector3(0, 0, 0)
 use_scale_3d = true
 scale_3d_min = Vector3(1, 0.2, 1)
 scale_3d_max = Vector3(1, 0.2, 1)
-scale_curve = SubResource("CurveTexture_8rbo4")
-color_ramp = SubResource("GradientTexture1D_y4xsf")
+scale_curve = SubResource("CurveTexture_mdx52")
+color_ramp = SubResource("GradientTexture1D_fap5i")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ht71n"]
 transparency = 1
@@ -823,7 +824,7 @@ material = SubResource("StandardMaterial3D_ht71n")
 rings = 12
 ring_segments = 6
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_jl317"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_q63lo"]
 resource_local_to_scene = true
 size = Vector3(2, 5, 2)
 
@@ -850,9 +851,10 @@ metadata/_custom_type_script = "uid://vpclglbofpdi"
 script = ExtResource("3_5duad")
 metadata/_custom_type_script = "uid://b1wdqbskg60q0"
 
-[node name="Plant" type="Node" parent="FSM" unique_id=822254892 node_paths=PackedStringArray("plant_mesh")]
+[node name="Plant" type="Node" parent="FSM" unique_id=822254892 node_paths=PackedStringArray("plant_mesh", "vine_mesh")]
 script = ExtResource("4_i8ttc")
 plant_mesh = NodePath("../../Pivot/Plant/PlantMesh")
+vine_mesh = NodePath("../../Pivot/Plant/Vines")
 metadata/_custom_type_script = "uid://bx3fkaw3dxn43"
 
 [node name="Fire" type="Node" parent="FSM" unique_id=625821342 node_paths=PackedStringArray("fsm", "fire_sprite", "colune_mesh", "ramp_mesh")]
@@ -906,6 +908,10 @@ collision_layer = 2
 collision_mask = 2
 size = Vector3(1.2, 4.1, 0.2)
 material = SubResource("StandardMaterial3D_dtglo")
+
+[node name="Vines" parent="Pivot/Plant" unique_id=1053623320 instance=ExtResource("9_jl317")]
+transform = Transform3D(3.821371e-15, 4.371139e-08, 1, 2, -4.371139e-08, 0, 8.742278e-08, 1, -4.371139e-08, -0.25596488, 0.7782953, 0.75821507)
+visible = false
 
 [node name="Fire" type="Node3D" parent="Pivot" unique_id=1440962854]
 
@@ -1020,7 +1026,7 @@ force = 1000.0
 
 [node name="Collision" parent="Pivot/Water/WaterArea" index="0" unique_id=1801022545]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
-shape = SubResource("BoxShape3D_dfn4i")
+shape = SubResource("BoxShape3D_fthd4")
 disabled = true
 
 [node name="Wind" type="Node3D" parent="Pivot" unique_id=1562005801]
@@ -1057,7 +1063,7 @@ force = 350.0
 
 [node name="Collision" parent="Pivot/Wind/WindArea" index="0" unique_id=1801022545]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
-shape = SubResource("BoxShape3D_jl317")
+shape = SubResource("BoxShape3D_q63lo")
 disabled = true
 
 [node name="RemnantElement" type="Sprite3D" parent="Pivot" unique_id=80896846]

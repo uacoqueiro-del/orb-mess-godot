@@ -4,8 +4,9 @@ extends Node
 enum SOUND_ID { 
 	CollectedKey, UsingOrb, DoorOpening, 
 	FireExplosion, FireLavaSound,
-	PlantSpawn, 
-	WaterFlow, WaterSplash 
+	PlantSpawn, PlantHit, PlantRoot,
+	WaterFlow, WaterSplash , WaterGeyser,
+	WindBlow, WindGuts, WindBlowwing
 	}
 const SOUND_INSTANCE := {
 	SOUND_ID.CollectedKey : preload("uid://dma6j1a1egdvd"),
@@ -14,11 +15,19 @@ const SOUND_INSTANCE := {
 	
 	SOUND_ID.FireExplosion : preload("uid://d22pieruxxfrw"),
 	SOUND_ID.FireLavaSound : preload("uid://bt3jey2cbkstp"),
-	
+
 	SOUND_ID.PlantSpawn : preload("uid://dfnq5alptqva6"),
+	SOUND_ID.PlantHit : preload("uid://cu0x681gvy21c"),
+	SOUND_ID.PlantRoot : preload("uid://l28mus38uhoc"),
 	
+	SOUND_ID.WaterGeyser : preload("uid://cd7wd8qpxg3i6"),
 	SOUND_ID.WaterFlow : preload("uid://or2ktdxhor4c"),
 	SOUND_ID.WaterSplash : preload("uid://od3tns7ldeo1"),
+	
+	SOUND_ID.WindBlow : preload("uid://dbxacr1qpl0ar"),
+	SOUND_ID.WindBlowwing : preload("uid://c6xqe155fr1wo"),
+	SOUND_ID.WindGuts : preload("uid://c53segq5qeoqd")
+	
 }
 
 func play_3d_sound(at:Node3D,id:SOUND_ID,loop:bool = false,volume:float = 0.0, pitch:float = 1.0) -> AudioStreamPlayer3D:

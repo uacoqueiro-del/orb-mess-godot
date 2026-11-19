@@ -54,6 +54,7 @@ var water_force:= Vector3.ZERO
 var input_dir := Vector2.ZERO
 
 var can_move:= true
+@export var rotation_speed: float = 10.0
 
 func _ready() -> void:
 	start_ui_tutorial()
@@ -69,6 +70,7 @@ func _physics_process(delta: float) -> void:
 	detec_plant_vine()
 	gravity_logic(delta)
 	moviment_logic(delta)
+	rotate_pivot(delta)
 	detec_ground(delta)
 	move_and_slide()
 
@@ -77,7 +79,18 @@ func start_ui_tutorial():
 		ui_animation.play("start")
 
 func rotate_pivot(delta:float):
-	pass
+	var dir = Vector3(velocity.x, 0, velocity.z)
+
+	if dir.length() > 0.1:
+		var target = global_position + dir.normalized()
+		var target_transform = global_transform.looking_at(target, Vector3.UP)
+		var target_rotation = target_transform.basis.get_euler().y + PI
+		
+		model_pivot.global_rotation.y = lerp_angle(
+			model_pivot.global_rotation.y,
+			target_rotation,
+			12.0 * delta
+		)
 
 func moviment_logic(delta:float):
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()

@@ -17,7 +17,6 @@ extends Structure
 @export var end:CSGBox3D
 @export var connection:Node3D
 @export_group("Elemental Nodes")
-@export var plant_mesh:MeshInstance3D
 @export var plant_collision:CollisionShape3D
 @export var fire_vfx:GPUParticles3D
 @export var fire_mesh:CSGBox3D
@@ -38,9 +37,8 @@ func update_value():
 	visual.size = new_size
 	var vfx_size = new_size/2
 	vfx_size.z -= .25
-	if plant_mesh:
+	if plant_collision:
 		new_size.y = .5
-		plant_mesh.mesh.set("size",new_size)
 		plant_collision.shape.set("size",new_size)
 	if water_mesh:
 		new_size.y = 1

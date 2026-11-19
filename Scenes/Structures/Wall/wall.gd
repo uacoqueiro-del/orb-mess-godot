@@ -45,15 +45,15 @@ func update_mesh():
 func update_elements():
 	var building_size := Vector3(wall_x,wall_y,1)
 	var distance_from_ground := wall_y/2 -.5
-	if fire_vfx_wave:
-		fire_vfx_wave.position.y = distance_from_ground
-	if fire_vfx_debris:
-		fire_vfx_debris.amount = int(wall_x*wall_y*2) 
-		fire_vfx_debris.position.y = distance_from_ground
-		fire_vfx_debris.process_material.set("emission_shape_scale",building_size)
-	if fire_vfx_explosion:
-		fire_vfx_explosion.position.y = distance_from_ground
-		fire_vfx_explosion.process_material.set("emission_shape_scale",building_size)
+	#if fire_vfx_wave:
+		#fire_vfx_wave.position.y = distance_from_ground
+	#if fire_vfx_debris:
+		#fire_vfx_debris.amount = int(wall_x*wall_y*2) 
+		#fire_vfx_debris.position.y = distance_from_ground
+		#fire_vfx_debris.process_material.set("emission_shape_scale",building_size)
+	#if fire_vfx_explosion:
+		#fire_vfx_explosion.position.y = distance_from_ground
+		#fire_vfx_explosion.process_material.set("emission_shape_scale",building_size)
 	if plant_mesh:
 		plant_mesh.position.y = (wall_y+.1)/2 -.5
 		var size := Vector3(wall_x*.6,wall_y+.1,1+.1)
