@@ -44,6 +44,11 @@ func _ready() -> void:
 	for buttons in selection_element_ui.get_children():
 		if buttons is ElementButton:
 			buttons.modulate = Color(0.32, 0.32, 0.32, 1.0)
+	
+	if OS.has_feature("web_android") or OS.has_feature("web_ios"):
+		mobile_mode.set_pressed_no_signal(true)
+		joystick.visible = true
+		player.mobile_mode = true
 
 func _process(delta: float) -> void:
 	if player:
