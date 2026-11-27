@@ -743,7 +743,7 @@ connected_structure = NodePath("../Colune")
 
 [node name="Door" parent="Map" unique_id=109811425 instance=ExtResource("6_yj20h")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0.37684965, 15.99634)
-keys_needed = 3
+keys_needed = 2
 
 [node name="Bridge" parent="Map" unique_id=263554299 instance=ExtResource("7_xqlgm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.37125158, 0, 2)
@@ -959,7 +959,7 @@ process_material = SubResource("ParticleProcessMaterial_irqyl")
 visible = true
 
 [node name="AreaWin" parent="Map" unique_id=1745516170 instance=ExtResource("10_i818r")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08436012, 1.0000005, 20.130041)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.08436012, 1.0000005, 20.130041)
 
 [node name="AreaKill" parent="Map" unique_id=1777146246 instance=ExtResource("11_5oqs3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.5, -17)

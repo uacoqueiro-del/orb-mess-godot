@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ba0uibfjwk1fb"]
 
 [ext_resource type="Script" uid="uid://bq020um4totej" path="res://Scenes/UI/countdown_ui.gd" id="1_5khdt"]
+[ext_resource type="FontFile" uid="uid://b7c4fdpl7mrp4" path="res://Assets/AmaticSC-Bold.ttf" id="2_8nglo"]
 [ext_resource type="AudioStream" uid="uid://bq8l1v6cwr1b0" path="res://Assets/Sounds/clock-tick-tock.mp3" id="2_lhb7m"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_u0ya7"]
@@ -126,6 +127,8 @@ size_flags_horizontal = 4
 size_flags_vertical = 0
 offset_transform_enabled = true
 focus_behavior_recursive = 1
+theme_override_fonts/font = ExtResource("2_8nglo")
+theme_override_font_sizes/font_size = 32
 text = "20"
 label_settings = SubResource("LabelSettings_u0ya7")
 horizontal_alignment = 1
