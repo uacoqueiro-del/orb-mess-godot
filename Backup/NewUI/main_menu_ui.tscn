@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://cfas0mr3e8e8p" path="res://Scenes/Menus/Main/main_menu.gd" id="2_y4u07"]
 [ext_resource type="Texture2D" uid="uid://dwjtms7pjtjc4" path="res://Assets/Logo_OrbMess - transparente.png" id="3_cjuum"]
 [ext_resource type="Script" uid="uid://bjtx0gasso3si" path="res://Scenes/Menus/Level Select/level_select.gd" id="3_up22a"]
+[ext_resource type="FontFile" uid="uid://b7c4fdpl7mrp4" path="res://Assets/AmaticSC-Bold.ttf" id="4_qq1t5"]
 [ext_resource type="Script" uid="uid://dw5fkaunuarp1" path="res://Scenes/Menus/level_button.gd" id="4_up22a"]
 [ext_resource type="Texture2D" uid="uid://dhkpa8kcnsnde" path="res://Assets/Fundo GDR (1).png" id="6_cjuum"]
 
@@ -23,7 +24,6 @@ level_select = NodePath("LevelSelect")
 back_button = NodePath("Misc/MarginContainer/Back")
 
 [node name="MainMenu" type="Control" parent="." unique_id=417935079 node_paths=PackedStringArray("ui_manager")]
-visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -66,6 +66,7 @@ custom_minimum_size = Vector2(350, 80)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+theme_override_fonts/font = ExtResource("4_qq1t5")
 theme_override_font_sizes/font_size = 48
 text = "Start"
 
@@ -74,6 +75,7 @@ custom_minimum_size = Vector2(350, 80)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+theme_override_fonts/font = ExtResource("4_qq1t5")
 theme_override_font_sizes/font_size = 48
 text = "Level Select"
 
@@ -82,6 +84,7 @@ custom_minimum_size = Vector2(350, 80)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+theme_override_fonts/font = ExtResource("4_qq1t5")
 theme_override_font_sizes/font_size = 48
 text = "Credits"
 
@@ -110,6 +113,7 @@ alignment = 1
 
 [node name="Select Your Level" type="Label" parent="LevelSelect/VBoxContainer" unique_id=1067292847]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("4_qq1t5")
 text = "SELECT YOUR LEVEL"
 label_settings = SubResource("LabelSettings_dtglo")
 horizontal_alignment = 1
@@ -136,7 +140,8 @@ columns = 3
 [node name="Lv1" type="Button" parent="LevelSelect/VBoxContainer/PanelContainer/MarginContainer/GridContainer" unique_id=529023552]
 custom_minimum_size = Vector2(150, 150)
 layout_mode = 2
-theme_override_font_sizes/font_size = 32
+theme_override_fonts/font = ExtResource("4_qq1t5")
+theme_override_font_sizes/font_size = 64
 text = "Level 1"
 script = ExtResource("4_up22a")
 level_scene_uid = "uid://bqnk3g7luuys3"
@@ -145,7 +150,8 @@ unlock = true
 [node name="Lv2" type="Button" parent="LevelSelect/VBoxContainer/PanelContainer/MarginContainer/GridContainer" unique_id=1521834836]
 custom_minimum_size = Vector2(150, 150)
 layout_mode = 2
-theme_override_font_sizes/font_size = 32
+theme_override_fonts/font = ExtResource("4_qq1t5")
+theme_override_font_sizes/font_size = 64
 text = "Level 2"
 script = ExtResource("4_up22a")
 level_scene_uid = "uid://cnq24fnbnagvd"
@@ -153,7 +159,8 @@ level_scene_uid = "uid://cnq24fnbnagvd"
 [node name="Lv3" type="Button" parent="LevelSelect/VBoxContainer/PanelContainer/MarginContainer/GridContainer" unique_id=1015180637]
 custom_minimum_size = Vector2(150, 150)
 layout_mode = 2
-theme_override_font_sizes/font_size = 32
+theme_override_fonts/font = ExtResource("4_qq1t5")
+theme_override_font_sizes/font_size = 64
 text = "Level 3"
 script = ExtResource("4_up22a")
 level_scene_uid = "uid://dx53gao7jdu0o"
@@ -161,7 +168,8 @@ level_scene_uid = "uid://dx53gao7jdu0o"
 [node name="Lv4" type="Button" parent="LevelSelect/VBoxContainer/PanelContainer/MarginContainer/GridContainer" unique_id=569330427]
 custom_minimum_size = Vector2(150, 150)
 layout_mode = 2
-theme_override_font_sizes/font_size = 32
+theme_override_fonts/font = ExtResource("4_qq1t5")
+theme_override_font_sizes/font_size = 64
 text = "Level 4"
 script = ExtResource("4_up22a")
 level_scene_uid = "uid://dweh7y40w8rib"
@@ -169,7 +177,8 @@ level_scene_uid = "uid://dweh7y40w8rib"
 [node name="Lv5" type="Button" parent="LevelSelect/VBoxContainer/PanelContainer/MarginContainer/GridContainer" unique_id=1566998279]
 custom_minimum_size = Vector2(150, 150)
 layout_mode = 2
-theme_override_font_sizes/font_size = 32
+theme_override_fonts/font = ExtResource("4_qq1t5")
+theme_override_font_sizes/font_size = 64
 text = "Level 5"
 script = ExtResource("4_up22a")
 level_scene_uid = "uid://c0njfxmsy70mo"
@@ -177,12 +186,14 @@ level_scene_uid = "uid://c0njfxmsy70mo"
 [node name="Lv6" type="Button" parent="LevelSelect/VBoxContainer/PanelContainer/MarginContainer/GridContainer" unique_id=1601938775]
 custom_minimum_size = Vector2(150, 150)
 layout_mode = 2
-theme_override_font_sizes/font_size = 32
+theme_override_fonts/font = ExtResource("4_qq1t5")
+theme_override_font_sizes/font_size = 64
 disabled = true
 text = "Soon..."
 
 [node name="CreditsScreen" type="Control" parent="." unique_id=1189949201]
 unique_name_in_owner = true
+visible = false
 layout_mode = 3
 anchors_preset = 8
 anchor_left = 0.5
@@ -210,6 +221,7 @@ theme_override_constants/separation = 24
 
 [node name="Label" type="Label" parent="CreditsScreen/VBoxContainer" unique_id=1848174441]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("4_qq1t5")
 text = "CREDITS"
 label_settings = SubResource("LabelSettings_vv6hr")
 horizontal_alignment = 1
@@ -257,6 +269,7 @@ Djalma Andrade​
 Gabriel Souza"
 
 [node name="Misc" type="Control" parent="." unique_id=958756702]
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -291,6 +304,7 @@ theme_override_constants/margin_bottom = 16
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
+theme_override_fonts/font = ExtResource("4_qq1t5")
 theme_override_font_sizes/font_size = 48
 text = "Back"
 
