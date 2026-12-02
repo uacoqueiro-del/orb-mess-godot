@@ -21,6 +21,10 @@ const ELEMENT_COLOR := {
 }
 const SELECTION_MENU_UI_SCN := preload("uid://c17wdaea3dpf6")
 
+var sound_cofig := {
+	Vfx = .5,
+	Ambient = .5
+}
 var levels_unlock:Array[int] = [1] 
 var player_in_mobile_mode:= false
 

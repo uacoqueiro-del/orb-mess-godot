@@ -9,7 +9,7 @@ extends ColuneDefaultState
 var audio : AudioStreamPlayer3D
 func set_audio(value:bool):
 	if value:
-		audio = await SoundSystem.play_3d_sound(wind_area,SoundSystem.SOUND_ID.WindBlow,true,-10)
+		audio = await SoundSystem.play_3d_sound(wind_area,SoundSystem.SOUND_ID.WindBlow,true,-10,1,"Ambient")
 	else:
 		audio.call_deferred("queue_free")
 

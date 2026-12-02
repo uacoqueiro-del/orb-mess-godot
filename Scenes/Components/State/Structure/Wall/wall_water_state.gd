@@ -8,7 +8,7 @@ extends WallDefaultState
 var audio : AudioStreamPlayer3D
 func set_audio(value:bool):
 	if value:
-		audio = await SoundSystem.play_3d_sound(water_area,SoundSystem.SOUND_ID.WaterGeyser,true,-17.5)
+		audio = await SoundSystem.play_3d_sound(water_area,SoundSystem.SOUND_ID.WaterGeyser,true,-17.5,1,"Ambient")
 	else:
 		audio.call_deferred("queue_free")
 

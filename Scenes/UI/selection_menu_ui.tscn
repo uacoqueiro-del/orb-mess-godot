@@ -1,10 +1,12 @@
 [gd_scene format=3 uid="uid://c17wdaea3dpf6"]
 
 [ext_resource type="Script" uid="uid://gscdjrlh07gf" path="res://Scenes/UI/selection_menu_ui.gd" id="1_fofc6"]
+[ext_resource type="FontFile" uid="uid://b7c4fdpl7mrp4" path="res://Assets/AmaticSC-Bold.ttf" id="2_t8y08"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_u0ya7"]
-font_size = 98
-outline_size = 28
+font = ExtResource("2_t8y08")
+font_size = 148
+outline_size = 32
 outline_color = Color(0.18, 0.18, 0.18, 1)
 
 [node name="SelectionMenuUi" type="CanvasLayer" unique_id=637315559 node_paths=PackedStringArray("title", "menu_button", "win_lose_button")]
@@ -54,10 +56,12 @@ alignment = 1
 
 [node name="Menu" type="Button" parent="UI/VBoxContainer/HBoxContainer" unique_id=1340019575]
 layout_mode = 2
-theme_override_font_sizes/font_size = 48
+theme_override_fonts/font = ExtResource("2_t8y08")
+theme_override_font_sizes/font_size = 64
 text = "Menu"
 
 [node name="ContinueRestart" type="Button" parent="UI/VBoxContainer/HBoxContainer" unique_id=154620574]
 layout_mode = 2
-theme_override_font_sizes/font_size = 48
+theme_override_fonts/font = ExtResource("2_t8y08")
+theme_override_font_sizes/font_size = 64
 text = "Continue/Restart"

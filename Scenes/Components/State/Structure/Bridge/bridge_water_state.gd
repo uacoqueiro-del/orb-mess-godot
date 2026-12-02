@@ -19,7 +19,7 @@ func exit():
 
 func set_audio(value:bool = true):
 	if value:
-		audio = await SoundSystem.play_3d_sound(water_mesh,SoundSystem.SOUND_ID.WaterFlow,true,-15)
+		audio = await SoundSystem.play_3d_sound(water_mesh,SoundSystem.SOUND_ID.WaterFlow,true,-15,1,"Ambient")
 	else:
 		if audio:
 			audio.call_deferred("queue_free")
