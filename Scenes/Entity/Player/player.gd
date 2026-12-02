@@ -78,6 +78,8 @@ func _physics_process(delta: float) -> void:
 func start_ui_tutorial():
 	if show_ui_tutorial:
 		ui_animation.play("start")
+	else:
+		ui_animation.play("hide")
 
 func rotate_pivot(delta:float):
 	var dir = Vector3(velocity.x, 0, velocity.z)
@@ -126,8 +128,16 @@ func detec_ground(delta:float):
 			velocity += water_force
 		elif collider.is_in_group('Lava'):
 			if touched_lava and not touched_lava_iframe:
+				touched_lava_iframe = true
+				if ui_animation.current_animation == "fire_hit":
+					ui_animation.stop()
+					ui_animation.play("fire_hit")
+					SoundSystem.play_global_sound(SoundSystem.SOUND_ID.FireHit,-7.5,1,"Vfx")
 				Global.lose()
 			else:
+				if ui_animation.current_animation != "fire_hit":
+					ui_animation.play("fire_hit")
+					SoundSystem.play_global_sound(SoundSystem.SOUND_ID.FireHit,-7.5,1,"Vfx")
 				touched_lava_iframe = true
 				touched_lava = true
 				velocity.y += lava_impulse * delta

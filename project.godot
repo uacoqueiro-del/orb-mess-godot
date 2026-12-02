@@ -17,7 +17,7 @@ config/icon="res://Assets/icon.svg"
 
 [audio]
 
-buses/default_bus_layout=""
+buses/default_bus_layout="uid://b65k7sys75yxn"
 
 [autoload]
 

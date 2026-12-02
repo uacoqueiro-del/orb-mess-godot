@@ -3,7 +3,7 @@ extends Node
 
 enum SOUND_ID { 
 	CollectedKey, UsingOrb, DoorOpening, 
-	FireExplosion, FireLavaSound,
+	FireExplosion, FireLavaSound, FireHit,
 	PlantSpawn, PlantHit, PlantRoot,
 	WaterFlow, WaterSplash , WaterGeyser,
 	WindBlow, WindGuts, WindBlowwing
@@ -15,6 +15,7 @@ const SOUND_INSTANCE := {
 	
 	SOUND_ID.FireExplosion : preload("uid://d22pieruxxfrw"),
 	SOUND_ID.FireLavaSound : preload("uid://bt3jey2cbkstp"),
+	SOUND_ID.FireHit : preload("uid://b65di1xe5ov0b"),
 
 	SOUND_ID.PlantSpawn : preload("uid://dfnq5alptqva6"),
 	SOUND_ID.PlantHit : preload("uid://cu0x681gvy21c"),
@@ -30,8 +31,9 @@ const SOUND_INSTANCE := {
 	
 }
 
-func play_3d_sound(at:Node3D,id:SOUND_ID,loop:bool = false,volume:float = 0.0, pitch:float = 1.0) -> AudioStreamPlayer3D:
+func play_3d_sound(at:Node3D,id:SOUND_ID,loop:bool = false,volume:float = 0.0, pitch:float = 1.0,bus_id:String = "Vfx") -> AudioStreamPlayer3D:
 	var audio := AudioStreamPlayer3D.new()
+	audio.bus = bus_id
 	get_tree().current_scene.call_deferred("add_child",audio)
 	if loop:
 		var sound = SOUND_INSTANCE[id] as AudioStreamMP3
@@ -50,8 +52,9 @@ func play_3d_sound(at:Node3D,id:SOUND_ID,loop:bool = false,volume:float = 0.0, p
 		audio.call_deferred("queue_free")
 	return audio
 
-func play_global_sound(id:SOUND_ID,volume:float = -7.5, pitch:float = 1.0):
+func play_global_sound(id:SOUND_ID,volume:float = -7.5, pitch:float = 1.0,bus_id:String = "Vfx"):
 	var audio := AudioStreamPlayer.new()
+	audio.bus = bus_id
 	get_tree().current_scene.call_deferred("add_child",audio)
 	audio.stream = SOUND_INSTANCE[id]
 	audio.volume_db = volume

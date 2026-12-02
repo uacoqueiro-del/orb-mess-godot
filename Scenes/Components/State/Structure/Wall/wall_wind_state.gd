@@ -12,7 +12,7 @@ const WIND_TIMER:= 12.5
 var audio : AudioStreamPlayer3D
 func set_audio(value:bool):
 	if value:
-		audio = await SoundSystem.play_3d_sound(wind_area,SoundSystem.SOUND_ID.WindGuts,true,25)
+		audio = await SoundSystem.play_3d_sound(wind_area,SoundSystem.SOUND_ID.WindGuts,true,25,1,"Ambient")
 	else:
 		audio.call_deferred("queue_free")
 
