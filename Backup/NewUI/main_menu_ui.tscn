@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://dw5fkaunuarp1" path="res://Scenes/Menus/level_button.gd" id="4_up22a"]
 [ext_resource type="Texture2D" uid="uid://dhkpa8kcnsnde" path="res://Assets/Fundo GDR (1).png" id="6_cjuum"]
 [ext_resource type="Texture2D" uid="uid://dny1pq4rehx4s" path="res://Assets/brasao-pucminas-2025_COR.png" id="8_301jn"]
+[ext_resource type="AudioStream" uid="uid://bumf4tongwqm7" path="res://Assets/Sounds/TrilhaSonora.mp3.mp3" id="9_nytc4"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_u0ya7"]
 font_size = 98
@@ -308,7 +309,7 @@ expand_mode = 3
 stretch_mode = 5
 
 [node name="TextureRect2" type="TextureRect" parent="Visual" unique_id=1639232984]
-custom_minimum_size = Vector2(240, 240)
+custom_minimum_size = Vector2(320, 320)
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -324,6 +325,7 @@ expand_mode = 3
 stretch_mode = 5
 
 [node name="Sound" type="AudioStreamPlayer" parent="." unique_id=108124740]
+stream = ExtResource("9_nytc4")
 autoplay = true
 
 [connection signal="pressed" from="MainMenu/VBoxContainer/Start" to="MainMenu" method="_on_start_pressed"]
